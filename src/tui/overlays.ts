@@ -492,8 +492,9 @@ export class Overlays {
         height: visible + (options.detail ? 12 : 6),
         cancel: () => resolve(undefined),
         build: (body, close) => {
+          let reading: ScrollBoxRenderable | undefined;
           if (options.detail) {
-            const reading = new ScrollBoxRenderable(this.renderer,{maxHeight:6,scrollX:false});
+            reading = new ScrollBoxRenderable(this.renderer,{maxHeight:6,scrollX:false});
             reading.add(new TextRenderable(this.renderer,{content:options.detail,wrapMode:"char",fg:this.theme.text}));
             body.add(reading);
           }
@@ -510,6 +511,10 @@ export class Overlays {
               if (key.name === "escape") {
                 close();
                 resolve(undefined);
+                return;
+              }
+              if (reading && (key.name === "pageup" || key.name === "pagedown")) {
+                reading.scrollBy(key.name === "pageup" ? -5 : 5);
                 return;
               }
               list.key(key, true);

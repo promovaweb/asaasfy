@@ -1,9 +1,12 @@
 /** Browse paginated Asaas collections with shared filtering, selection and totals. */
+import { formatMoney, formatDate } from "../cli/render.ts";
+import { paymentCustomers } from "./payment-data.ts";
 import { describeOperation } from "../asaas/catalog.ts";
 import { executeOperation } from "../asaas/execute.ts";
 import {
   accountFiles,
   choices,
+  connection,
   withDetail,
   describeRows,
   clear,
@@ -22,6 +25,19 @@ export function createRecords(id: "payments" | "customers"): Screen {
     generation = 0,
     selected = 0;
   let rows: Record<string, unknown>[] = [];
+  let names = new Map<string, string>();
+  let fields: [string, unknown][] = [];
+  function open(ctx: ScreenContext) {
+    if (!payments || detail || !ready || !fields.length) return;
+    move(0);
+    void ctx.choose({
+      title: "Payment details",
+      detail: fields
+        .map(([label, value]) => label + "  " + (value ?? "—"))
+        .join("\n"),
+      items: ["Close"],
+    });
+  }
   let ready = false;
   let detail: ReturnType<typeof section> | undefined;
   let box: ReturnType<typeof section>;
@@ -52,9 +68,14 @@ export function createRecords(id: "payments" | "customers"): Screen {
         const value = Number(row.value ?? 0);
         const cells = payments
           ? [
-              String(row.description ?? row.customer ?? "—"),
-              String(row.id),
-              value.toFixed(2),
+              String(row.description ?? "").trim() ||
+                String(row.billingType ?? "—"),
+              names.get(String(row.customer)) ?? "—",
+              formatDate(String(row.dueDate ?? "—")),
+              typeof row.value === "number" ? formatMoney(row.value) : "—",
+              typeof row.netValue === "number"
+                ? formatMoney(row.netValue)
+                : "—",
               badge,
             ]
           : [
@@ -65,12 +86,14 @@ export function createRecords(id: "payments" | "customers"): Screen {
             ];
         return { row, cells, value };
       })
-      .filter(({ cells }) =>
-        cells.some((cell) =>
-          (typeof cell === "string" ? cell : cell.text)
-            .toLowerCase()
-            .includes(filter.toLowerCase()),
-        ),
+      .filter(
+        ({ cells, row }) =>
+          String(row.id).toLowerCase().includes(filter.toLowerCase()) ||
+          cells.some((cell) =>
+            (typeof cell === "string" ? cell : cell.text)
+              .toLowerCase()
+              .includes(filter.toLowerCase()),
+          ),
       );
     box.title =
       " " +
@@ -84,26 +107,36 @@ export function createRecords(id: "payments" | "customers"): Screen {
     function select(i: number) {
       selected = Math.max(0, i);
       const row = items[i]?.row;
-      describeRows(
-        ctx,
-        detail,
-        row
-          ? [
-              ["Customer", row.customer],
-              ["Amount", "BRL " + Number(row.value).toFixed(2)],
-              ["Due date", row.dueDate],
-              ["Billing method", row.billingType],
-              ["Invoice URL", row.invoiceUrl],
-            ]
-          : [],
-      );
+      fields = row
+        ? [
+            ["Customer", names.get(String(row.customer)) ?? row.customer],
+            [
+              "Amount",
+              typeof row.value === "number" ? formatMoney(row.value) : "—",
+            ],
+            [
+              "Net",
+              typeof row.netValue === "number"
+                ? formatMoney(row.netValue)
+                : "—",
+            ],
+            ["Due date", formatDate(String(row.dueDate ?? "—"))],
+            ["Billing method", row.billingType],
+            ["Invoice URL", row.invoiceUrl],
+            ["ID", row.id],
+          ]
+        : [];
+      describeRows(ctx, detail, fields);
     }
+    const amountColumn = ctx.renderer.width < 80 ? { width: 9 } : { weight: 18 };
     const columns = payments
       ? [
-          { title: "Description", weight: 35 },
-          { title: "ID", weight: 19 },
-          { title: "BRL", weight: 19, align: "right" as const },
-          { title: "Status", weight: 27 },
+          { title: "Description", weight: 24 },
+          { title: "Customer", weight: 22 },
+          { title: "Due date", width: 11 },
+          { title: "Amount", ...amountColumn, align: "right" as const },
+          { title: "Net", ...amountColumn, align: "right" as const },
+          { title: "Status", weight: 22 },
         ]
       : [
           { title: "Name", weight: 28 },
@@ -112,7 +145,15 @@ export function createRecords(id: "payments" | "customers"): Screen {
           { title: "Status", weight: 22 },
         ];
     const initial = Math.min(selected, items.length - 1);
-    move = choices(ctx, box, columns, items, initial, select);
+    move = choices(
+      ctx,
+      box,
+      columns,
+      items,
+      initial,
+      select,
+      payments ? () => open(ctx) : undefined,
+    );
     select(initial);
     if (!items.length)
       box.add(
@@ -126,8 +167,8 @@ export function createRecords(id: "payments" | "customers"): Screen {
 
     ctx.status(
       payments
-        ? "Total BRL " +
-            items.reduce((sum, item) => sum + item.value, 0).toFixed(2)
+        ? "Total " +
+            formatMoney(items.reduce((sum, item) => sum + item.value, 0))
         : items.length + (items.length === 1 ? " customer" : " customers"),
     );
   }
@@ -154,6 +195,13 @@ export function createRecords(id: "payments" | "customers"): Screen {
           }
         },
       },
+      {
+        keys: ["return", "enter"],
+        label: "Enter",
+        description: "details",
+        hidden: true,
+        run: open,
+      },
       reload,
       ...movement((d) => move(d)),
     ],
@@ -176,11 +224,22 @@ export function createRecords(id: "payments" | "customers"): Screen {
       clear(box);
       box.add(line(ctx, "… Loading " + id));
       try {
+        const account = connection(ctx).name;
         const result = (await executeOperation(
           describeOperation(payments ? "listar-cobrancas" : "listar-clientes"),
-          { account: ctx.accountName, all: true },
+          { account, all: true },
         )) as { data: Record<string, unknown>[] };
         if (current !== generation) return;
+        const customers = payments
+          ? await paymentCustomers(
+              ctx,
+              account,
+              result.data,
+              () => current === generation,
+            )
+          : new Map<string, string>();
+        if (current !== generation) return;
+        names = customers;
         rows = result.data;
         ready = true;
         render(ctx);

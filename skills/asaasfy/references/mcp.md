@@ -9,15 +9,22 @@
 | --- | --- | --- |
 | `accounts_list` | nenhum | contas com nome, ambiente, rótulo, padrão e chave mascarada; nunca a chave |
 | `account_info` | `account?` | dados comerciais, saldo, status de aprovação, wallet id e taxas |
-| `asaas_operations_search` | `search?`, `group?`, `method?` | operações do catálogo que combinam |
+| `asaas_operations_search` | `search?`, `group?`, `method?`, `offset?`, `limit?` | até 20 operações por chamada (padrão), com id, grupo, command, método, path, resumo e `confirm`; pagine com `offset` |
 | `asaas_operation_describe` | `operation` (id do catálogo ou `"<grupo> <command>"`) | contrato completo: parâmetros, corpo, respostas, texto oficial, guias |
-| `asaas_<grupo>` | `operation`, `account?`, `path?`, `query?`, `body?`, `all?`, `dryRun?`, `confirm?` | corpo da resposta do Asaas, ou o plano |
+| `asaas_<grupo>` | `operation`, `account?`, `path?`, `query?`, `body?`, `all?`, `dryRun?`, `confirm?` (e `saveAs?` em `asaas_subaccounts` com `create`) | corpo da resposta do Asaas, ou o plano |
 | `asaas_request` | `method`, `path`, `account?`, `query?`, `body?`, `dryRun?`, `confirm?` | requisição livre |
 
 Há uma tool `asaas_<grupo>` para cada um dos 34 grupos, com hífen trocado por
 sublinhado: `asaas_payments`, `asaas_pix_transactions`,
 `asaas_mobile_phone_recharges`. O campo `operation` aceita os mesmos nomes de
-command do CLI (`create`, `list`, `pix-qr-code-get`).
+command do CLI (`create`, `list`, `pix-qr-code-get`). A descrição de cada tool
+lista as operações do grupo com método, path, resumo e se pedem
+confirmação, então dá para escolher sem chamar o describe.
+
+Antes de enviar, o Asaasfy confere campos obrigatórios, tipos e valores de
+enum. Um problema volta como `VALIDATION` com a lista em
+`details.problems`, sem chamar a API. Dados de cartão e segredos nunca
+aparecem no plano nem nas respostas.
 
 ## Argumentos
 

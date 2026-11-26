@@ -447,6 +447,8 @@ Nenhum.
 
 Tool MCP `asaas_payment_dunnings` com `operation: "cancel"`.
 
+**Exige confirmação.** Use `--yes` no CLI ou `confirm: true` no MCP.
+
 Permite o cancelamento de uma negativação. Utilize a propriedade `canBeCancelled` retornado no objeto de negativação para verificar se a negativação pode ser cancelada.
 
 Caso a negativação já tenha sido iniciada, ao solicitar o cancelamento a negativação ficará com o status de `AWAITING_CANCELLATION` até que seja efetivamente cancelada (`CANCELLED`).

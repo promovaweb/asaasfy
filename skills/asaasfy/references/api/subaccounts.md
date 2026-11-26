@@ -23,6 +23,8 @@ Para entender a criação e as diferenças entre os modelos BaaS e não-BaaS, co
 
 Tool MCP `asaas_subaccounts` com `operation: "create"`.
 
+**Exige confirmação.** Use `--yes` no CLI ou `confirm: true` no MCP.
+
 Cria uma nova subconta vinculada à conta-pai autenticada.
 
 A conta-pai que realiza a criação deve ser pessoa jurídica (CNPJ).

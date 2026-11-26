@@ -30,7 +30,7 @@
 
 ## O que é
 
-O Asaasfy cobre as 221 operações dos 34 grupos da API do Asaas em um único
+O Asaasfy cobre as 217 operações dos 34 grupos da API do Asaas em um único
 binário, com o catálogo gerado da documentação oficial. Ele serve a quem
 integra o Asaas e não quer montar requisição à mão, alternar entre painel,
 documentação e Postman, nem espalhar chaves de API em arquivos `.env`.
@@ -203,7 +203,7 @@ nada. A chave nunca aparece nesse plano.
 
 ### Confirmação
 
-As 56 operações que movem dinheiro, revertem valores ou apagam dados exigem
+As 59 operações que movem dinheiro, revertem valores ou apagam dados exigem
 `--yes`:
 
 ```bash

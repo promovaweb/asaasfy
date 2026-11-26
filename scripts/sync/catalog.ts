@@ -1,4 +1,5 @@
 /** Projects OpenAPI request and response schemas into runtime catalog entries. */
+import { responseHasMore } from "./contract";
 import type { download } from "./fetch";
 import type { Schema, ApiOperation } from "./page";
 import type { Name } from "./names";
@@ -109,7 +110,19 @@ export function operation(
   const prose = description
     .split("\n")
     .find((line) => /^[\p{L}\d]/u.test(line));
+  // Some list contracts omit offset and limit while the answer still carries
+  // hasMore. Both signals enable `--all`; the sync reports the divergence.
+  const pagination = {
+    fromQuery: ["offset", "limit"].every((key) =>
+      queryParams.some((p) => p.name === key),
+    ),
+    fromResponse: responseHasMore(
+      responses.find((r) => r.status === "200")?.schemaRef ?? null,
+      schemas,
+    ),
+  };
   return {
+    pagination,
     id: op.operationId,
     ...name,
     title: page.title,
@@ -126,9 +139,7 @@ export function operation(
     queryParams,
     requestBody,
     responses,
-    paginated: ["offset", "limit"].every((key) =>
-      queryParams.some((p) => p.name === key),
-    ),
+    paginated: pagination.fromQuery || pagination.fromResponse,
     deprecated: op.deprecated ?? false,
     relatedGuides: [
       ...new Set(

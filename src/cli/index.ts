@@ -12,6 +12,7 @@ import { ExitCode, exitCodeName } from "../app/exit-codes.ts";
 import { readSettings, getPath } from "../config/settings.ts";
 import { skillText } from "../skill/index.ts";
 import { renderHelp } from "./help.ts";
+import { renderObject } from "./render.ts";
 import { root } from "./commands.ts";
 import { color, forceColors } from "./format.ts";
 import { generateOpenCli } from "./opencli.ts";
@@ -101,8 +102,14 @@ export async function runCli(argv: readonly string[]): Promise<number> {
       await printErrorJson(commandName, appError);
     } else {
       await writeError(`${color.error("error")} ${appError.message} ${color.dim(`[${appError.code} ${exitCodeName(appError.code)}]`)}`);
-      if (appError.code === ExitCode.CONFIRMATION_REQUIRED && appError.details) await writeError(JSON.stringify(appError.details, null, 2));
-      if (appError.code === ExitCode.USAGE) await writeError(color.dim(`Use "${commandName} --help".`));
+      if (appError.code === ExitCode.CONFIRMATION_REQUIRED && appError.details) {
+        await writeError(renderObject(appError.details));
+        await writeError(color.dim("Run again with --yes to confirm."));
+      }
+      if (appError.code === ExitCode.USAGE) {
+        const help = typeof appError.details?.helpCommand === "string" ? appError.details.helpCommand : commandName;
+        await writeError(color.dim(`Use "${help} --help".`));
+      }
     }
     return appError.code;
   }

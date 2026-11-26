@@ -45,17 +45,33 @@ export interface Catalog {
     docUrl: string;
   }[];
   operations: Operation[];
+  /**
+   * Old operation ids kept working after the sync collapsed two pages of the
+   * same route into one operation: `{ oldId: { id, group, command } }`, where
+   * `id` is the canonical operation and `command` the old CLI name (or null).
+   */
+  aliases?: Record<string, { id: string; group: string; command: string | null }>;
 }
 
 export const catalog: Catalog = source;
 
 /** Look up an operation by its source id or qualified CLI command. */
 export function describeOperation(id: string): Operation {
-  const operation = catalog.operations.find(
-    (op) => op.id === id || `${op.group} ${op.command}` === id,
+  const find = (key: string) =>
+    catalog.operations.find((op) => op.id === key || `${op.group} ${op.command}` === key);
+  const alias = Object.entries(catalog.aliases ?? {}).find(
+    ([oldId, target]) => oldId === id || (target.command !== null && `${target.group} ${target.command}` === id),
   );
+  const operation = find(id) ?? (alias ? find(alias[1].id) : undefined);
   if (!operation) throw error.notFound("Unknown operation.", { id });
   return operation;
+}
+
+/** Old CLI command names that resolve to the given canonical operation. */
+export function commandAliases(operation: Operation): string[] {
+  return Object.values(catalog.aliases ?? {})
+    .filter((a) => a.id === operation.id && a.command !== null && a.command !== operation.command)
+    .map((a) => a.command as string);
 }
 
 /** Search operation metadata without returning the full schemas. */

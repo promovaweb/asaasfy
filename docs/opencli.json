@@ -3,7 +3,7 @@
   "opencli": "0.1",
   "info": {
     "title": "Asaasfy",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "summary": "CLI, TUI e servidor MCP para 100% da API do Asaas, com multiconta e cofre cifrado",
     "description": "CLI, TUI e servidor MCP para 100% da API do Asaas, com multiconta e cofre cifrado Without arguments it opens the TUI; \"asaasfy mcp\" starts the MCP server over stdio; any other command runs as a CLI with text or --json output.",
     "contact": {
@@ -78,7 +78,7 @@
       },
       {
         "name": "--account",
-        "description": "Select a saved Asaas account.",
+        "description": "Select a saved Asaas account. Defaults to accounts.default, then ASAASFY_ACCOUNT and then the only saved account.",
         "aliases": [
           "-a"
         ],
@@ -354,6 +354,10 @@
           {
             "name": "info",
             "description": "Show commercial information, balance, status, wallet and fees.",
+            "examples": [
+              "asaasfy account info",
+              "asaasfy account info --json"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -1029,6 +1033,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy customers create --name Example --cpf-cnpj 00000000000 --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -1195,6 +1202,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy customers list --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -1265,6 +1275,9 @@
                 "name": "--yes",
                 "description": "Confirm this operation."
               }
+            ],
+            "examples": [
+              "asaasfy customers get id_000000000000 --dry-run"
             ],
             "exitCodes": [
               {
@@ -1631,6 +1644,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy customers update id_000000000000 --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -1701,6 +1717,9 @@
                 "name": "--yes",
                 "description": "Confirm this operation."
               }
+            ],
+            "examples": [
+              "asaasfy customers delete id_000000000000 --dry-run"
             ],
             "exitCodes": [
               {
@@ -1787,6 +1806,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy customers restore id_000000000000 --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -1856,7 +1878,42 @@
               {
                 "name": "--yes",
                 "description": "Confirm this operation."
+              },
+              {
+                "name": "--all",
+                "description": "Fetch every remaining page."
+              },
+              {
+                "name": "--offset",
+                "description": "Pagination offset (query, integer, optional).",
+                "arguments": [
+                  {
+                    "name": "value",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--limit",
+                "description": "Pagination limit (query, integer, optional).",
+                "arguments": [
+                  {
+                    "name": "value",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
               }
+            ],
+            "examples": [
+              "asaasfy customers notifications-list id_000000000000 --dry-run"
             ],
             "exitCodes": [
               {
@@ -2193,6 +2250,9 @@
                   }
                 ]
               }
+            ],
+            "examples": [
+              "asaasfy payments create --customer cus_000000000000 --billing-type BOLETO --value 129.90 --due-date 2026-12-01 --dry-run"
             ],
             "exitCodes": [
               {
@@ -2612,6 +2672,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy payments list --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -3026,6 +3089,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy payments create-with-credit-card --customer cus_000000000000 --billing-type BOLETO --value 129.90 --due-date 2026-12-01 --remote-ip example --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -3110,6 +3176,9 @@
                   }
                 ]
               }
+            ],
+            "examples": [
+              "asaasfy payments capture-authorized id_000000000000 --dry-run"
             ],
             "exitCodes": [
               {
@@ -3266,6 +3335,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy payments pay-with-credit-card id_000000000000 --credit-card [] --credit-card-holder-info [] --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -3393,6 +3465,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy payments pay-with-card id_000000000000 --card-type CREDIT --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -3463,6 +3538,9 @@
                 "name": "--yes",
                 "description": "Confirm this operation."
               }
+            ],
+            "examples": [
+              "asaasfy payments billing-info-get id_000000000000 --dry-run"
             ],
             "exitCodes": [
               {
@@ -3535,6 +3613,9 @@
                 "description": "Confirm this operation."
               }
             ],
+            "examples": [
+              "asaasfy payments viewing-info-get id_000000000000 --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -3605,6 +3686,9 @@
                 "name": "--yes",
                 "description": "Confirm this operation."
               }
+            ],
+            "examples": [
+              "asaasfy payments get id_000000000000 --dry-run"
             ],
             "exitCodes": [
               {
@@ -3859,6 +3943,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy payments update id_000000000000 --billing-type BOLETO --value 129.90 --due-date 2026-12-01 --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -3929,6 +4016,9 @@
                 "name": "--yes",
                 "description": "Confirm this operation."
               }
+            ],
+            "examples": [
+              "asaasfy payments delete id_000000000000 --dry-run"
             ],
             "exitCodes": [
               {
@@ -4015,6 +4105,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy payments restore id_000000000000 --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -4085,6 +4178,9 @@
                 "name": "--yes",
                 "description": "Confirm this operation."
               }
+            ],
+            "examples": [
+              "asaasfy payments status-get id_000000000000 --dry-run"
             ],
             "exitCodes": [
               {
@@ -4157,6 +4253,9 @@
                 "description": "Confirm this operation."
               }
             ],
+            "examples": [
+              "asaasfy payments identification-field-get id_000000000000 --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -4227,6 +4326,9 @@
                 "name": "--yes",
                 "description": "Confirm this operation."
               }
+            ],
+            "examples": [
+              "asaasfy payments pix-qr-code-get id_000000000000 --dry-run"
             ],
             "exitCodes": [
               {
@@ -4355,6 +4457,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy payments receive-in-cash id_000000000000 --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -4439,6 +4544,9 @@
                   }
                 ]
               }
+            ],
+            "examples": [
+              "asaasfy payments undo-received-in-cash id_000000000000 --dry-run"
             ],
             "exitCodes": [
               {
@@ -4560,6 +4668,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy payments simulate --value 129.90 --billing-types [] --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -4623,6 +4734,9 @@
                 "name": "--yes",
                 "description": "Confirm this operation."
               }
+            ],
+            "examples": [
+              "asaasfy payments limits-get --dry-run"
             ],
             "exitCodes": [
               {
@@ -4959,6 +5073,9 @@
                   }
                 ]
               }
+            ],
+            "examples": [
+              "asaasfy lean-payments create --customer cus_000000000000 --billing-type BOLETO --value 129.90 --due-date 2026-12-01 --dry-run"
             ],
             "exitCodes": [
               {
@@ -5378,6 +5495,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy lean-payments list --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -5792,6 +5912,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy lean-payments create-with-credit-card --customer cus_000000000000 --billing-type BOLETO --value 129.90 --due-date 2026-12-01 --remote-ip example --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -5877,6 +6000,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy lean-payments capture-authorized id_000000000000 --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -5947,6 +6073,9 @@
                 "name": "--yes",
                 "description": "Confirm this operation."
               }
+            ],
+            "examples": [
+              "asaasfy lean-payments get id_000000000000 --dry-run"
             ],
             "exitCodes": [
               {
@@ -6033,6 +6162,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy lean-payments update id_000000000000 --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -6103,6 +6235,9 @@
                 "name": "--yes",
                 "description": "Confirm this operation."
               }
+            ],
+            "examples": [
+              "asaasfy lean-payments delete id_000000000000 --dry-run"
             ],
             "exitCodes": [
               {
@@ -6188,6 +6323,9 @@
                   }
                 ]
               }
+            ],
+            "examples": [
+              "asaasfy lean-payments restore id_000000000000 --dry-run"
             ],
             "exitCodes": [
               {
@@ -6316,6 +6454,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy lean-payments receive-in-cash id_000000000000 --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -6400,6 +6541,9 @@
                   }
                 ]
               }
+            ],
+            "examples": [
+              "asaasfy lean-payments undo-received-in-cash id_000000000000 --dry-run"
             ],
             "exitCodes": [
               {
@@ -6548,6 +6692,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy payment-documents create id_000000000000 --available-after-payment true --type INVOICE --file example --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -6617,7 +6764,42 @@
               {
                 "name": "--yes",
                 "description": "Confirm this operation."
+              },
+              {
+                "name": "--all",
+                "description": "Fetch every remaining page."
+              },
+              {
+                "name": "--offset",
+                "description": "Pagination offset (query, integer, optional).",
+                "arguments": [
+                  {
+                    "name": "value",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--limit",
+                "description": "Pagination limit (query, integer, optional).",
+                "arguments": [
+                  {
+                    "name": "value",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
               }
+            ],
+            "examples": [
+              "asaasfy payment-documents list id_000000000000 --dry-run"
             ],
             "exitCodes": [
               {
@@ -6737,6 +6919,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy payment-documents update id_000000000000 documentId --available-after-payment true --type INVOICE --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -6813,6 +6998,9 @@
                 "description": "Confirm this operation."
               }
             ],
+            "examples": [
+              "asaasfy payment-documents get id_000000000000 documentId --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -6888,6 +7076,9 @@
                 "name": "--yes",
                 "description": "Confirm this operation."
               }
+            ],
+            "examples": [
+              "asaasfy payment-documents delete id_000000000000 documentId --dry-run"
             ],
             "exitCodes": [
               {
@@ -7183,6 +7374,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy installments create --installment-count 1 --customer cus_000000000000 --billing-type BOLETO --due-date 2026-12-01 --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -7278,6 +7472,9 @@
                   }
                 ]
               }
+            ],
+            "examples": [
+              "asaasfy installments list --dry-run"
             ],
             "exitCodes": [
               {
@@ -7651,6 +7848,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy installments create-with-credit-card --installment-count 1 --customer cus_000000000000 --value 129.90 --billing-type BOLETO --due-date 2026-12-01 --credit-card [] --credit-card-holder-info [] --remote-ip example --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -7721,6 +7921,9 @@
                 "name": "--yes",
                 "description": "Confirm this operation."
               }
+            ],
+            "examples": [
+              "asaasfy installments get id_000000000000 --dry-run"
             ],
             "exitCodes": [
               {
@@ -7793,6 +7996,9 @@
                 "description": "Confirm this operation."
               }
             ],
+            "examples": [
+              "asaasfy installments delete id_000000000000 --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -7864,6 +8070,10 @@
                 "description": "Confirm this operation."
               },
               {
+                "name": "--all",
+                "description": "Fetch every remaining page."
+              },
+              {
                 "name": "--status",
                 "description": "Filtrar por status das cobranças (query, string, optional).",
                 "arguments": [
@@ -7876,7 +8086,38 @@
                     }
                   }
                 ]
+              },
+              {
+                "name": "--offset",
+                "description": "Pagination offset (query, integer, optional).",
+                "arguments": [
+                  {
+                    "name": "value",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--limit",
+                "description": "Pagination limit (query, integer, optional).",
+                "arguments": [
+                  {
+                    "name": "value",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
               }
+            ],
+            "examples": [
+              "asaasfy installments payments-list id_000000000000 --dry-run"
             ],
             "exitCodes": [
               {
@@ -7977,6 +8218,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy installments payment-book-get id_000000000000 --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -8076,6 +8320,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy installments splits-update id_000000000000 --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -8146,6 +8393,9 @@
                 "name": "--yes",
                 "description": "Confirm this operation."
               }
+            ],
+            "examples": [
+              "asaasfy installments payments-delete id_000000000000 --dry-run"
             ],
             "exitCodes": [
               {
@@ -8455,6 +8705,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy subscriptions create --customer cus_000000000000 --billing-type BOLETO --value 129.90 --next-due-date example --cycle WEEKLY --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -8676,6 +8929,9 @@
                   }
                 ]
               }
+            ],
+            "examples": [
+              "asaasfy subscriptions list --dry-run"
             ],
             "exitCodes": [
               {
@@ -9021,6 +9277,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy subscriptions create-with-credit-card --customer cus_000000000000 --billing-type BOLETO --value 129.90 --next-due-date example --cycle WEEKLY --credit-card [] --credit-card-holder-info [] --remote-ip example --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -9091,6 +9350,9 @@
                 "name": "--yes",
                 "description": "Confirm this operation."
               }
+            ],
+            "examples": [
+              "asaasfy subscriptions get id_000000000000 --dry-run"
             ],
             "exitCodes": [
               {
@@ -9359,6 +9621,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy subscriptions update id_000000000000 --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -9429,6 +9694,9 @@
                 "name": "--yes",
                 "description": "Confirm this operation."
               }
+            ],
+            "examples": [
+              "asaasfy subscriptions delete id_000000000000 --dry-run"
             ],
             "exitCodes": [
               {
@@ -9571,6 +9839,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy subscriptions credit-card-update id_000000000000 --credit-card [] --credit-card-holder-info [] --remote-ip example --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -9642,6 +9913,10 @@
                 "description": "Confirm this operation."
               },
               {
+                "name": "--all",
+                "description": "Fetch every remaining page."
+              },
+              {
                 "name": "--status",
                 "description": "Filtrar por status das cobranças (query, string, optional).",
                 "arguments": [
@@ -9654,7 +9929,38 @@
                     }
                   }
                 ]
+              },
+              {
+                "name": "--offset",
+                "description": "Pagination offset (query, integer, optional).",
+                "arguments": [
+                  {
+                    "name": "value",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--limit",
+                "description": "Pagination limit (query, integer, optional).",
+                "arguments": [
+                  {
+                    "name": "value",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
               }
+            ],
+            "examples": [
+              "asaasfy subscriptions payments-list id_000000000000 --dry-run"
             ],
             "exitCodes": [
               {
@@ -9782,6 +10088,9 @@
                   }
                 ]
               }
+            ],
+            "examples": [
+              "asaasfy subscriptions payment-book-get id_000000000000 --dry-run"
             ],
             "exitCodes": [
               {
@@ -10008,6 +10317,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy subscriptions invoice-settings-create id_000000000000 --taxes [] --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -10079,6 +10391,9 @@
                 "description": "Confirm this operation."
               }
             ],
+            "examples": [
+              "asaasfy subscriptions invoice-settings-get id_000000000000 --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -10149,6 +10464,9 @@
                 "name": "--yes",
                 "description": "Confirm this operation."
               }
+            ],
+            "examples": [
+              "asaasfy subscriptions invoice-settings-delete id_000000000000 --dry-run"
             ],
             "exitCodes": [
               {
@@ -10318,6 +10636,9 @@
                   }
                 ]
               }
+            ],
+            "examples": [
+              "asaasfy subscriptions invoice-settings-update id_000000000000 --taxes [] --dry-run"
             ],
             "exitCodes": [
               {
@@ -10491,6 +10812,9 @@
                   }
                 ]
               }
+            ],
+            "examples": [
+              "asaasfy subscriptions invoices-list id_000000000000 --dry-run"
             ],
             "exitCodes": [
               {
@@ -10786,6 +11110,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy payment-links create --name Example --billing-type BOLETO --charge-type DETACHED --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -10937,6 +11264,9 @@
                   }
                 ]
               }
+            ],
+            "examples": [
+              "asaasfy payment-links list --dry-run"
             ],
             "exitCodes": [
               {
@@ -11219,6 +11549,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy payment-links update id_000000000000 --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -11290,6 +11623,9 @@
                 "description": "Confirm this operation."
               }
             ],
+            "examples": [
+              "asaasfy payment-links get id_000000000000 --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -11360,6 +11696,9 @@
                 "name": "--yes",
                 "description": "Confirm this operation."
               }
+            ],
+            "examples": [
+              "asaasfy payment-links delete id_000000000000 --dry-run"
             ],
             "exitCodes": [
               {
@@ -11445,6 +11784,9 @@
                   }
                 ]
               }
+            ],
+            "examples": [
+              "asaasfy payment-links restore id_000000000000 --dry-run"
             ],
             "exitCodes": [
               {
@@ -11559,6 +11901,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy payment-links images-create id_000000000000 --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -11628,7 +11973,42 @@
               {
                 "name": "--yes",
                 "description": "Confirm this operation."
+              },
+              {
+                "name": "--all",
+                "description": "Fetch every remaining page."
+              },
+              {
+                "name": "--offset",
+                "description": "Pagination offset (query, integer, optional).",
+                "arguments": [
+                  {
+                    "name": "value",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--limit",
+                "description": "Pagination limit (query, integer, optional).",
+                "arguments": [
+                  {
+                    "name": "value",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
               }
+            ],
+            "examples": [
+              "asaasfy payment-links images-list id_000000000000 --dry-run"
             ],
             "exitCodes": [
               {
@@ -11706,6 +12086,9 @@
                 "description": "Confirm this operation."
               }
             ],
+            "examples": [
+              "asaasfy payment-links images-get paymentLinkId imageId --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -11781,6 +12164,9 @@
                 "name": "--yes",
                 "description": "Confirm this operation."
               }
+            ],
+            "examples": [
+              "asaasfy payment-links images-delete paymentLinkId imageId --dry-run"
             ],
             "exitCodes": [
               {
@@ -11871,6 +12257,9 @@
                   }
                 ]
               }
+            ],
+            "examples": [
+              "asaasfy payment-links images-set-main paymentLinkId imageId --dry-run"
             ],
             "exitCodes": [
               {
@@ -12110,6 +12499,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy checkouts create --billing-types CREDIT_CARD --charge-types DETACHED --callback [] --items [] --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -12194,6 +12586,9 @@
                   }
                 ]
               }
+            ],
+            "examples": [
+              "asaasfy checkouts cancel id_000000000000 --dry-run"
             ],
             "exitCodes": [
               {
@@ -12349,6 +12744,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy credit-card tokenize --customer cus_000000000000 --credit-card [] --credit-card-holder-info [] --remote-ip example --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -12441,6 +12839,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy credit-card pre-authorization-config-update --days-to-expire 1 --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -12504,6 +12905,9 @@
                 "name": "--yes",
                 "description": "Confirm this operation."
               }
+            ],
+            "examples": [
+              "asaasfy credit-card pre-authorization-config-get --dry-run"
             ],
             "exitCodes": [
               {
@@ -12595,6 +12999,9 @@
                 "name": "--yes",
                 "description": "Confirm this operation."
               }
+            ],
+            "examples": [
+              "asaasfy anticipations get id_000000000000 --dry-run"
             ],
             "exitCodes": [
               {
@@ -12715,6 +13122,9 @@
                   }
                 ]
               }
+            ],
+            "examples": [
+              "asaasfy anticipations create --dry-run"
             ],
             "exitCodes": [
               {
@@ -12854,6 +13264,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy anticipations list --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -12960,6 +13373,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy anticipations simulate --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -13052,6 +13468,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy anticipations configurations-update --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -13116,6 +13535,9 @@
                 "description": "Confirm this operation."
               }
             ],
+            "examples": [
+              "asaasfy anticipations configurations-get --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -13179,6 +13601,9 @@
                 "name": "--yes",
                 "description": "Confirm this operation."
               }
+            ],
+            "examples": [
+              "asaasfy anticipations limits-get --dry-run"
             ],
             "exitCodes": [
               {
@@ -13264,6 +13689,9 @@
                   }
                 ]
               }
+            ],
+            "examples": [
+              "asaasfy anticipations cancel id_000000000000 --dry-run"
             ],
             "exitCodes": [
               {
@@ -13354,7 +13782,42 @@
               {
                 "name": "--yes",
                 "description": "Confirm this operation."
+              },
+              {
+                "name": "--all",
+                "description": "Fetch every remaining page."
+              },
+              {
+                "name": "--offset",
+                "description": "Pagination offset (query, integer, optional).",
+                "arguments": [
+                  {
+                    "name": "value",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--limit",
+                "description": "Pagination limit (query, integer, optional).",
+                "arguments": [
+                  {
+                    "name": "value",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
               }
+            ],
+            "examples": [
+              "asaasfy refunds list id_000000000000 --dry-run"
             ],
             "exitCodes": [
               {
@@ -13440,6 +13903,9 @@
                   }
                 ]
               }
+            ],
+            "examples": [
+              "asaasfy refunds bank-slip-create id_000000000000 --dry-run"
             ],
             "exitCodes": [
               {
@@ -13539,6 +14005,9 @@
                   }
                 ]
               }
+            ],
+            "examples": [
+              "asaasfy refunds installment-create id_000000000000 --dry-run"
             ],
             "exitCodes": [
               {
@@ -13667,6 +14136,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy refunds lean-payment-create id_000000000000 --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -13794,6 +14266,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy refunds payment-create id_000000000000 --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -13912,6 +14387,9 @@
                   }
                 ]
               }
+            ],
+            "examples": [
+              "asaasfy chargebacks dispute id_000000000000 --files example --dry-run"
             ],
             "exitCodes": [
               {
@@ -14093,6 +14571,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy chargebacks list --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -14163,6 +14644,9 @@
                 "name": "--yes",
                 "description": "Confirm this operation."
               }
+            ],
+            "examples": [
+              "asaasfy chargebacks get id_000000000000 --dry-run"
             ],
             "exitCodes": [
               {
@@ -14254,6 +14738,9 @@
                 "name": "--yes",
                 "description": "Confirm this operation."
               }
+            ],
+            "examples": [
+              "asaasfy splits paid-get id_000000000000 --dry-run"
             ],
             "exitCodes": [
               {
@@ -14435,6 +14922,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy splits paid-list --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -14505,6 +14995,9 @@
                 "name": "--yes",
                 "description": "Confirm this operation."
               }
+            ],
+            "examples": [
+              "asaasfy splits received-get id_000000000000 --dry-run"
             ],
             "exitCodes": [
               {
@@ -14686,6 +15179,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy splits received-list --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -14826,6 +15322,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy escrow default-create --days-to-expire 1 --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -14910,6 +15409,9 @@
                   }
                 ]
               }
+            ],
+            "examples": [
+              "asaasfy escrow finish id_000000000000 --dry-run"
             ],
             "exitCodes": [
               {
@@ -15038,6 +15540,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy escrow subaccount-update id_000000000000 --days-to-expire 1 --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -15109,6 +15614,9 @@
                 "description": "Confirm this operation."
               }
             ],
+            "examples": [
+              "asaasfy escrow subaccount-get id_000000000000 --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -15172,6 +15680,9 @@
                 "name": "--yes",
                 "description": "Confirm this operation."
               }
+            ],
+            "examples": [
+              "asaasfy escrow default-get --dry-run"
             ],
             "exitCodes": [
               {
@@ -15243,6 +15754,9 @@
                 "name": "--yes",
                 "description": "Confirm this operation."
               }
+            ],
+            "examples": [
+              "asaasfy escrow payment-get id_000000000000 --dry-run"
             ],
             "exitCodes": [
               {
@@ -15461,6 +15975,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy notifications update id_000000000000 --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -15566,6 +16083,9 @@
                   }
                 ]
               }
+            ],
+            "examples": [
+              "asaasfy notifications batch-update --customer cus_000000000000 --dry-run"
             ],
             "exitCodes": [
               {
@@ -15693,6 +16213,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy credit-bureau-report create --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -15817,6 +16340,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy credit-bureau-report list --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -15887,6 +16413,9 @@
                 "name": "--yes",
                 "description": "Confirm this operation."
               }
+            ],
+            "examples": [
+              "asaasfy credit-bureau-report get id_000000000000 --dry-run"
             ],
             "exitCodes": [
               {
@@ -16168,6 +16697,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy payment-dunnings create --payment example --type CREDIT_BUREAU --customer-name example --customer-cpf-cnpj example --customer-primary-phone example --customer-postal-code example --customer-address example --customer-address-number example --customer-province example --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -16334,6 +16866,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy payment-dunnings list --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -16426,6 +16961,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy payment-dunnings simulate --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -16496,6 +17034,9 @@
                 "name": "--yes",
                 "description": "Confirm this operation."
               }
+            ],
+            "examples": [
+              "asaasfy payment-dunnings get id_000000000000 --dry-run"
             ],
             "exitCodes": [
               {
@@ -16600,6 +17141,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy payment-dunnings history-list id_000000000000 --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -16703,6 +17247,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy payment-dunnings partial-payments-list id_000000000000 --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -16798,6 +17345,9 @@
                   }
                 ]
               }
+            ],
+            "examples": [
+              "asaasfy payment-dunnings eligible-payments-list --dry-run"
             ],
             "exitCodes": [
               {
@@ -16898,6 +17448,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy payment-dunnings documents-upload id_000000000000 --documents example --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -16982,6 +17535,9 @@
                   }
                 ]
               }
+            ],
+            "examples": [
+              "asaasfy payment-dunnings cancel id_000000000000 --dry-run"
             ],
             "exitCodes": [
               {
@@ -17277,6 +17833,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy invoices create --service-description example --observations example --value 129.90 --deductions 1 --effective-date example --municipal-service-name example --taxes [] --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -17470,6 +18029,9 @@
                   }
                 ]
               }
+            ],
+            "examples": [
+              "asaasfy invoices list --dry-run"
             ],
             "exitCodes": [
               {
@@ -17668,6 +18230,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy invoices update id_000000000000 --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -17738,6 +18303,9 @@
                 "name": "--yes",
                 "description": "Confirm this operation."
               }
+            ],
+            "examples": [
+              "asaasfy invoices get id_000000000000 --dry-run"
             ],
             "exitCodes": [
               {
@@ -17823,6 +18391,9 @@
                   }
                 ]
               }
+            ],
+            "examples": [
+              "asaasfy invoices authorize id_000000000000 --dry-run"
             ],
             "exitCodes": [
               {
@@ -17923,6 +18494,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy invoices cancel id_000000000000 --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -18006,6 +18580,9 @@
                 "name": "--yes",
                 "description": "Confirm this operation."
               }
+            ],
+            "examples": [
+              "asaasfy fiscal-info municipal-options-list --dry-run"
             ],
             "exitCodes": [
               {
@@ -18337,6 +18914,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy fiscal-info update --email financeiro@example.com --simples-nacional true --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -18400,6 +18980,9 @@
                 "name": "--yes",
                 "description": "Confirm this operation."
               }
+            ],
+            "examples": [
+              "asaasfy fiscal-info get --dry-run"
             ],
             "exitCodes": [
               {
@@ -18511,6 +19094,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy fiscal-info services-list --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -18621,6 +19207,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy fiscal-info nbs-codes-list --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -18712,6 +19301,9 @@
                   }
                 ]
               }
+            ],
+            "examples": [
+              "asaasfy fiscal-info national-portal-update --enabled true --dry-run"
             ],
             "exitCodes": [
               {
@@ -18837,6 +19429,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy fiscal-info federal-service-codes-list --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -18960,6 +19555,9 @@
                   }
                 ]
               }
+            ],
+            "examples": [
+              "asaasfy fiscal-info operation-indicator-codes-list --dry-run"
             ],
             "exitCodes": [
               {
@@ -19099,6 +19697,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy fiscal-info tax-classification-codes-list --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -19223,6 +19824,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy fiscal-info tax-situation-codes-list --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -19334,6 +19938,9 @@
                   }
                 ]
               }
+            ],
+            "examples": [
+              "asaasfy pix address-keys-create --type EVP --dry-run"
             ],
             "exitCodes": [
               {
@@ -19459,6 +20066,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy pix address-keys-list --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -19530,6 +20140,9 @@
                 "description": "Confirm this operation."
               }
             ],
+            "examples": [
+              "asaasfy pix address-keys-get id_000000000000 --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -19600,6 +20213,9 @@
                 "name": "--yes",
                 "description": "Confirm this operation."
               }
+            ],
+            "examples": [
+              "asaasfy pix address-keys-delete id_000000000000 --dry-run"
             ],
             "exitCodes": [
               {
@@ -19791,6 +20407,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy pix static-qr-code-create --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -19862,6 +20481,9 @@
                 "description": "Confirm this operation."
               }
             ],
+            "examples": [
+              "asaasfy pix static-qr-code-delete id_000000000000 --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -19925,6 +20547,9 @@
                 "name": "--yes",
                 "description": "Confirm this operation."
               }
+            ],
+            "examples": [
+              "asaasfy pix token-bucket-get --dry-run"
             ],
             "exitCodes": [
               {
@@ -20017,6 +20642,9 @@
                   }
                 ]
               }
+            ],
+            "examples": [
+              "asaasfy pix external-key-get --dry-run"
             ],
             "exitCodes": [
               {
@@ -20172,6 +20800,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy pix-transactions pay-qr-code --qr-code [] --value 129.90 --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -20292,6 +20923,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy pix-transactions decode-qr-code --payload example --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -20362,6 +20996,9 @@
                 "name": "--yes",
                 "description": "Confirm this operation."
               }
+            ],
+            "examples": [
+              "asaasfy pix-transactions get id_000000000000 --dry-run"
             ],
             "exitCodes": [
               {
@@ -20501,6 +21138,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy pix-transactions list --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -20585,6 +21225,9 @@
                   }
                 ]
               }
+            ],
+            "examples": [
+              "asaasfy pix-transactions cancel id_000000000000 --dry-run"
             ],
             "exitCodes": [
               {
@@ -20838,6 +21481,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy pix-automatic authorizations-create --frequency WEEKLY --contract-id example --start-date example --customer-id example --immediate-qr-code [] --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -20976,6 +21622,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy pix-automatic authorizations-list --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -21046,6 +21695,9 @@
                 "name": "--yes",
                 "description": "Confirm this operation."
               }
+            ],
+            "examples": [
+              "asaasfy pix-automatic authorizations-get id_000000000000 --dry-run"
             ],
             "exitCodes": [
               {
@@ -21118,6 +21770,9 @@
                 "description": "Confirm this operation."
               }
             ],
+            "examples": [
+              "asaasfy pix-automatic authorizations-delete id_000000000000 --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -21189,6 +21844,9 @@
                 "description": "Confirm this operation."
               }
             ],
+            "examples": [
+              "asaasfy pix-automatic payment-instructions-list id_000000000000 --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -21253,6 +21911,10 @@
                 "description": "Confirm this operation."
               },
               {
+                "name": "--all",
+                "description": "Fetch every remaining page."
+              },
+              {
                 "name": "--authorization-id",
                 "description": "Filtrar pelo identificador único da autorização da instrução (query, string, optional).",
                 "arguments": [
@@ -21307,7 +21969,38 @@
                     }
                   }
                 ]
+              },
+              {
+                "name": "--offset",
+                "description": "Pagination offset (query, integer, optional).",
+                "arguments": [
+                  {
+                    "name": "value",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--limit",
+                "description": "Pagination limit (query, integer, optional).",
+                "arguments": [
+                  {
+                    "name": "value",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
               }
+            ],
+            "examples": [
+              "asaasfy pix-automatic payment-instructions-get --dry-run"
             ],
             "exitCodes": [
               {
@@ -21407,6 +22100,9 @@
                   }
                 ]
               }
+            ],
+            "examples": [
+              "asaasfy pix-automatic payment-instructions-retry id_000000000000 --due-date 2026-12-01 --dry-run"
             ],
             "exitCodes": [
               {
@@ -21566,6 +22262,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy pix-recurring list --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -21636,6 +22335,9 @@
                 "name": "--yes",
                 "description": "Confirm this operation."
               }
+            ],
+            "examples": [
+              "asaasfy pix-recurring get id_000000000000 --dry-run"
             ],
             "exitCodes": [
               {
@@ -21721,6 +22423,9 @@
                   }
                 ]
               }
+            ],
+            "examples": [
+              "asaasfy pix-recurring cancel id_000000000000 --dry-run"
             ],
             "exitCodes": [
               {
@@ -21825,6 +22530,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy pix-recurring items-list id_000000000000 --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -21909,6 +22617,9 @@
                   }
                 ]
               }
+            ],
+            "examples": [
+              "asaasfy pix-recurring items-cancel id_000000000000 --dry-run"
             ],
             "exitCodes": [
               {
@@ -22134,6 +22845,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy transfers create --value 129.90 --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -22196,6 +22910,10 @@
               {
                 "name": "--yes",
                 "description": "Confirm this operation."
+              },
+              {
+                "name": "--all",
+                "description": "Fetch every remaining page."
               },
               {
                 "name": "--date-created-ge",
@@ -22266,7 +22984,38 @@
                     }
                   }
                 ]
+              },
+              {
+                "name": "--offset",
+                "description": "Pagination offset (query, integer, optional).",
+                "arguments": [
+                  {
+                    "name": "value",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--limit",
+                "description": "Pagination limit (query, integer, optional).",
+                "arguments": [
+                  {
+                    "name": "value",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
               }
+            ],
+            "examples": [
+              "asaasfy transfers list --dry-run"
             ],
             "exitCodes": [
               {
@@ -22388,6 +23137,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy transfers create-to-asaas-account --value 129.90 --wallet-id example --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -22459,6 +23211,9 @@
                 "description": "Confirm this operation."
               }
             ],
+            "examples": [
+              "asaasfy transfers get id_000000000000 --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -22529,6 +23284,9 @@
                 "name": "--yes",
                 "description": "Confirm this operation."
               }
+            ],
+            "examples": [
+              "asaasfy transfers cancel id_000000000000 --dry-run"
             ],
             "exitCodes": [
               {
@@ -22754,6 +23512,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy bill create --identification-field example --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -22864,6 +23625,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy bill list --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -22970,6 +23734,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy bill simulate --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -23040,6 +23807,9 @@
                 "name": "--yes",
                 "description": "Confirm this operation."
               }
+            ],
+            "examples": [
+              "asaasfy bill get id_000000000000 --dry-run"
             ],
             "exitCodes": [
               {
@@ -23125,6 +23895,9 @@
                   }
                 ]
               }
+            ],
+            "examples": [
+              "asaasfy bill cancel id_000000000000 --dry-run"
             ],
             "exitCodes": [
               {
@@ -23252,6 +24025,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy mobile-phone-recharges create --value 129.90 --phone-number example --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -23348,6 +24124,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy mobile-phone-recharges list --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -23418,6 +24197,9 @@
                 "name": "--yes",
                 "description": "Confirm this operation."
               }
+            ],
+            "examples": [
+              "asaasfy mobile-phone-recharges get id_000000000000 --dry-run"
             ],
             "exitCodes": [
               {
@@ -23504,6 +24286,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy mobile-phone-recharges cancel id_000000000000 --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -23574,6 +24359,9 @@
                 "name": "--yes",
                 "description": "Confirm this operation."
               }
+            ],
+            "examples": [
+              "asaasfy mobile-phone-recharges provider-get phoneNumber --dry-run"
             ],
             "exitCodes": [
               {
@@ -23733,6 +24521,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy financial-transactions list --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -23816,6 +24607,9 @@
                 "name": "--yes",
                 "description": "Confirm this operation."
               }
+            ],
+            "examples": [
+              "asaasfy finance balance-get --dry-run"
             ],
             "exitCodes": [
               {
@@ -24035,6 +24829,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy finance payment-statistics-get --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -24098,6 +24895,9 @@
                 "name": "--yes",
                 "description": "Confirm this operation."
               }
+            ],
+            "examples": [
+              "asaasfy finance split-statistics-get --dry-run"
             ],
             "exitCodes": [
               {
@@ -24182,6 +24982,9 @@
                 "name": "--yes",
                 "description": "Confirm this operation."
               }
+            ],
+            "examples": [
+              "asaasfy my-account commercial-info-get --dry-run"
             ],
             "exitCodes": [
               {
@@ -24485,6 +25288,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy my-account commercial-info-update --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -24633,6 +25439,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy my-account payment-checkout-config-update --logo-background-color example --info-background-color example --font-color example --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -24696,6 +25505,9 @@
                 "name": "--yes",
                 "description": "Confirm this operation."
               }
+            ],
+            "examples": [
+              "asaasfy my-account payment-checkout-config-get --dry-run"
             ],
             "exitCodes": [
               {
@@ -24761,6 +25573,9 @@
                 "description": "Confirm this operation."
               }
             ],
+            "examples": [
+              "asaasfy my-account account-number-get --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -24824,6 +25639,9 @@
                 "name": "--yes",
                 "description": "Confirm this operation."
               }
+            ],
+            "examples": [
+              "asaasfy my-account fees-get --dry-run"
             ],
             "exitCodes": [
               {
@@ -24889,6 +25707,9 @@
                 "description": "Confirm this operation."
               }
             ],
+            "examples": [
+              "asaasfy my-account status-get --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -24951,7 +25772,42 @@
               {
                 "name": "--yes",
                 "description": "Confirm this operation."
+              },
+              {
+                "name": "--all",
+                "description": "Fetch every remaining page."
+              },
+              {
+                "name": "--offset",
+                "description": "Pagination offset (query, integer, optional).",
+                "arguments": [
+                  {
+                    "name": "value",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--limit",
+                "description": "Pagination limit (query, integer, optional).",
+                "arguments": [
+                  {
+                    "name": "value",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
               }
+            ],
+            "examples": [
+              "asaasfy my-account wallet-id-get --dry-run"
             ],
             "exitCodes": [
               {
@@ -25031,6 +25887,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy my-account delete --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -25085,6 +25944,9 @@
           {
             "name": "opening-permission-get",
             "description": "Retorna a situação da consulta mais recente ao BC Protege+.",
+            "aliases": [
+              "bc-protege-status"
+            ],
             "options": [
               {
                 "name": "--dry-run",
@@ -25094,6 +25956,9 @@
                 "name": "--yes",
                 "description": "Confirm this operation."
               }
+            ],
+            "examples": [
+              "asaasfy my-account opening-permission-get --dry-run"
             ],
             "exitCodes": [
               {
@@ -25149,6 +26014,9 @@
           {
             "name": "opening-permission-query",
             "description": "Solicita uma nova consulta ao BC Protege+.",
+            "aliases": [
+              "bc-protege-query"
+            ],
             "options": [
               {
                 "name": "--dry-run",
@@ -25173,147 +26041,8 @@
                 ]
               }
             ],
-            "exitCodes": [
-              {
-                "code": 0,
-                "description": "SUCCESS: Operation completed."
-              },
-              {
-                "code": 1,
-                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
-              },
-              {
-                "code": 2,
-                "description": "USAGE: Invalid arguments, options or subcommand."
-              },
-              {
-                "code": 3,
-                "description": "CONFIG: settings.json missing, invalid or unknown key."
-              },
-              {
-                "code": 4,
-                "description": "CREDENTIALS: credentials.json unreadable, master key missing or credential not found."
-              },
-              {
-                "code": 5,
-                "description": "NETWORK_OR_API: Network failure or unexpected API response."
-              },
-              {
-                "code": 6,
-                "description": "NOT_FOUND: Requested resource does not exist."
-              },
-              {
-                "code": 10,
-                "description": "CONFIRMATION_REQUIRED: Explicit confirmation required."
-              },
-              {
-                "code": 11,
-                "description": "AUTHENTICATION: Asaas authentication failed."
-              },
-              {
-                "code": 12,
-                "description": "VALIDATION: Asaas rejected the input."
-              },
-              {
-                "code": 13,
-                "description": "RATE_LIMIT: Asaas rate limit exceeded."
-              },
-              {
-                "code": 14,
-                "description": "SERVICE: Asaas service unavailable."
-              }
-            ]
-          },
-          {
-            "name": "bc-protege-status",
-            "description": "Returns the status of the most recent BC Protege+ query.",
-            "options": [
-              {
-                "name": "--dry-run",
-                "description": "Show the request without sending it."
-              },
-              {
-                "name": "--yes",
-                "description": "Confirm this operation."
-              }
-            ],
-            "exitCodes": [
-              {
-                "code": 0,
-                "description": "SUCCESS: Operation completed."
-              },
-              {
-                "code": 1,
-                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
-              },
-              {
-                "code": 2,
-                "description": "USAGE: Invalid arguments, options or subcommand."
-              },
-              {
-                "code": 3,
-                "description": "CONFIG: settings.json missing, invalid or unknown key."
-              },
-              {
-                "code": 4,
-                "description": "CREDENTIALS: credentials.json unreadable, master key missing or credential not found."
-              },
-              {
-                "code": 5,
-                "description": "NETWORK_OR_API: Network failure or unexpected API response."
-              },
-              {
-                "code": 6,
-                "description": "NOT_FOUND: Requested resource does not exist."
-              },
-              {
-                "code": 10,
-                "description": "CONFIRMATION_REQUIRED: Explicit confirmation required."
-              },
-              {
-                "code": 11,
-                "description": "AUTHENTICATION: Asaas authentication failed."
-              },
-              {
-                "code": 12,
-                "description": "VALIDATION: Asaas rejected the input."
-              },
-              {
-                "code": 13,
-                "description": "RATE_LIMIT: Asaas rate limit exceeded."
-              },
-              {
-                "code": 14,
-                "description": "SERVICE: Asaas service unavailable."
-              }
-            ]
-          },
-          {
-            "name": "bc-protege-query",
-            "description": "Requests a new query to BC Protege+.",
-            "options": [
-              {
-                "name": "--dry-run",
-                "description": "Show the request without sending it."
-              },
-              {
-                "name": "--yes",
-                "description": "Confirm this operation."
-              },
-              {
-                "name": "--body",
-                "description": "Entire JSON body, @file or - for stdin.",
-                "arguments": [
-                  {
-                    "name": "value",
-                    "required": true,
-                    "arity": {
-                      "minimum": 1,
-                      "maximum": 1
-                    }
-                  }
-                ]
-              }
+            "examples": [
+              "asaasfy my-account opening-permission-query --dry-run"
             ],
             "exitCodes": [
               {
@@ -25539,6 +26268,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy webhooks create --name Example --url example --email financeiro@example.com --interrupted true --enabled true --events PAYMENT_AUTHORIZED --send-type NON_SEQUENTIALLY --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -25635,6 +26367,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy webhooks list --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -25705,6 +26440,9 @@
                 "name": "--yes",
                 "description": "Confirm this operation."
               }
+            ],
+            "examples": [
+              "asaasfy webhooks get id_000000000000 --dry-run"
             ],
             "exitCodes": [
               {
@@ -25889,6 +26627,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy webhooks update id_000000000000 --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -25959,6 +26700,9 @@
                 "name": "--yes",
                 "description": "Confirm this operation."
               }
+            ],
+            "examples": [
+              "asaasfy webhooks delete id_000000000000 --dry-run"
             ],
             "exitCodes": [
               {
@@ -26044,6 +26788,9 @@
                   }
                 ]
               }
+            ],
+            "examples": [
+              "asaasfy webhooks remove-backoff id_000000000000 --dry-run"
             ],
             "exitCodes": [
               {
@@ -26134,6 +26881,20 @@
                 "arguments": [
                   {
                     "name": "value",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--save-as",
+                "description": "Save the subaccount's one-time API key as a named account. Requires the request to run.",
+                "arguments": [
+                  {
+                    "name": "name",
                     "required": true,
                     "arity": {
                       "minimum": 1,
@@ -26381,6 +27142,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy subaccounts create --name Example --email financeiro@example.com --cpf-cnpj 00000000000 --mobile-phone example --income-value 1 --address example --address-number example --province example --postal-code example --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -26465,6 +27229,9 @@
                   }
                 ]
               }
+            ],
+            "examples": [
+              "asaasfy subaccounts resend-activation-link id_000000000000 --dry-run"
             ],
             "exitCodes": [
               {
@@ -26618,6 +27385,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy subaccounts list --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -26688,6 +27458,9 @@
                 "name": "--yes",
                 "description": "Confirm this operation."
               }
+            ],
+            "examples": [
+              "asaasfy subaccounts get id_000000000000 --dry-run"
             ],
             "exitCodes": [
               {
@@ -26802,6 +27575,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy subaccounts access-tokens-create id_000000000000 --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -26872,6 +27648,9 @@
                 "name": "--yes",
                 "description": "Confirm this operation."
               }
+            ],
+            "examples": [
+              "asaasfy subaccounts access-tokens-list id_000000000000 --dry-run"
             ],
             "exitCodes": [
               {
@@ -27005,6 +27784,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy subaccounts access-tokens-update id_000000000000 accessTokenId --name Example --enabled true --expiration-date example --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -27081,6 +27863,9 @@
                 "description": "Confirm this operation."
               }
             ],
+            "examples": [
+              "asaasfy subaccounts access-tokens-delete id_000000000000 accessTokenId --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -27151,6 +27936,9 @@
                 "name": "--yes",
                 "description": "Confirm this operation."
               }
+            ],
+            "examples": [
+              "asaasfy subaccounts delete id_000000000000 --dry-run"
             ],
             "exitCodes": [
               {
@@ -27235,6 +28023,9 @@
                 "name": "--yes",
                 "description": "Confirm this operation."
               }
+            ],
+            "examples": [
+              "asaasfy account-documents list --dry-run"
             ],
             "exitCodes": [
               {
@@ -27349,6 +28140,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy account-documents upload id_000000000000 --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -27419,6 +28213,9 @@
                 "name": "--yes",
                 "description": "Confirm this operation."
               }
+            ],
+            "examples": [
+              "asaasfy account-documents get id_000000000000 --dry-run"
             ],
             "exitCodes": [
               {
@@ -27519,6 +28316,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy account-documents update id_000000000000 --document-file example --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -27589,6 +28389,9 @@
                 "name": "--yes",
                 "description": "Confirm this operation."
               }
+            ],
+            "examples": [
+              "asaasfy account-documents delete id_000000000000 --dry-run"
             ],
             "exitCodes": [
               {
@@ -27688,6 +28491,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy sandbox approve-account --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -27772,6 +28578,9 @@
                   }
                 ]
               }
+            ],
+            "examples": [
+              "asaasfy sandbox confirm-payment id_000000000000 --dry-run"
             ],
             "exitCodes": [
               {
@@ -27858,6 +28667,9 @@
                 ]
               }
             ],
+            "examples": [
+              "asaasfy sandbox force-overdue id_000000000000 --dry-run"
+            ],
             "exitCodes": [
               {
                 "code": 0,
@@ -27912,6 +28724,9 @@
           {
             "name": "confirm-payment-refund",
             "description": "Esse endpoint confirma o estorno pendente de uma cobrança de boleto ou Pix no ambiente sandbox.",
+            "aliases": [
+              "confirm-refund"
+            ],
             "arguments": [
               {
                 "name": "id",
@@ -27942,6 +28757,9 @@
                   }
                 ]
               }
+            ],
+            "examples": [
+              "asaasfy sandbox confirm-payment-refund id_000000000000 --dry-run"
             ],
             "exitCodes": [
               {
@@ -27997,6 +28815,9 @@
           {
             "name": "fail-payment-refund",
             "description": "Esse endpoint simula a falha do estorno pendente de uma cobrança de boleto ou Pix no ambiente sandbox.",
+            "aliases": [
+              "fail-refund"
+            ],
             "arguments": [
               {
                 "name": "id",
@@ -28028,175 +28849,8 @@
                 ]
               }
             ],
-            "exitCodes": [
-              {
-                "code": 0,
-                "description": "SUCCESS: Operation completed."
-              },
-              {
-                "code": 1,
-                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
-              },
-              {
-                "code": 2,
-                "description": "USAGE: Invalid arguments, options or subcommand."
-              },
-              {
-                "code": 3,
-                "description": "CONFIG: settings.json missing, invalid or unknown key."
-              },
-              {
-                "code": 4,
-                "description": "CREDENTIALS: credentials.json unreadable, master key missing or credential not found."
-              },
-              {
-                "code": 5,
-                "description": "NETWORK_OR_API: Network failure or unexpected API response."
-              },
-              {
-                "code": 6,
-                "description": "NOT_FOUND: Requested resource does not exist."
-              },
-              {
-                "code": 10,
-                "description": "CONFIRMATION_REQUIRED: Explicit confirmation required."
-              },
-              {
-                "code": 11,
-                "description": "AUTHENTICATION: Asaas authentication failed."
-              },
-              {
-                "code": 12,
-                "description": "VALIDATION: Asaas rejected the input."
-              },
-              {
-                "code": 13,
-                "description": "RATE_LIMIT: Asaas rate limit exceeded."
-              },
-              {
-                "code": 14,
-                "description": "SERVICE: Asaas service unavailable."
-              }
-            ]
-          },
-          {
-            "name": "confirm-refund",
-            "description": "This endpoint confirms the pending refund of a bank slip or Pix charge in the sandbox environment.",
-            "arguments": [
-              {
-                "name": "id",
-                "description": "Unique payment identifier in Asaas",
-                "required": true
-              }
-            ],
-            "options": [
-              {
-                "name": "--dry-run",
-                "description": "Show the request without sending it."
-              },
-              {
-                "name": "--yes",
-                "description": "Confirm this operation."
-              },
-              {
-                "name": "--body",
-                "description": "Entire JSON body, @file or - for stdin.",
-                "arguments": [
-                  {
-                    "name": "value",
-                    "required": true,
-                    "arity": {
-                      "minimum": 1,
-                      "maximum": 1
-                    }
-                  }
-                ]
-              }
-            ],
-            "exitCodes": [
-              {
-                "code": 0,
-                "description": "SUCCESS: Operation completed."
-              },
-              {
-                "code": 1,
-                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
-              },
-              {
-                "code": 2,
-                "description": "USAGE: Invalid arguments, options or subcommand."
-              },
-              {
-                "code": 3,
-                "description": "CONFIG: settings.json missing, invalid or unknown key."
-              },
-              {
-                "code": 4,
-                "description": "CREDENTIALS: credentials.json unreadable, master key missing or credential not found."
-              },
-              {
-                "code": 5,
-                "description": "NETWORK_OR_API: Network failure or unexpected API response."
-              },
-              {
-                "code": 6,
-                "description": "NOT_FOUND: Requested resource does not exist."
-              },
-              {
-                "code": 10,
-                "description": "CONFIRMATION_REQUIRED: Explicit confirmation required."
-              },
-              {
-                "code": 11,
-                "description": "AUTHENTICATION: Asaas authentication failed."
-              },
-              {
-                "code": 12,
-                "description": "VALIDATION: Asaas rejected the input."
-              },
-              {
-                "code": 13,
-                "description": "RATE_LIMIT: Asaas rate limit exceeded."
-              },
-              {
-                "code": 14,
-                "description": "SERVICE: Asaas service unavailable."
-              }
-            ]
-          },
-          {
-            "name": "fail-refund",
-            "description": "This endpoint simulates the failure of the pending refund of a bank slip or Pix charge in the sandbox environment.",
-            "arguments": [
-              {
-                "name": "id",
-                "description": "Unique payment identifier in Asaas",
-                "required": true
-              }
-            ],
-            "options": [
-              {
-                "name": "--dry-run",
-                "description": "Show the request without sending it."
-              },
-              {
-                "name": "--yes",
-                "description": "Confirm this operation."
-              },
-              {
-                "name": "--body",
-                "description": "Entire JSON body, @file or - for stdin.",
-                "arguments": [
-                  {
-                    "name": "value",
-                    "required": true,
-                    "arity": {
-                      "minimum": 1,
-                      "maximum": 1
-                    }
-                  }
-                ]
-              }
+            "examples": [
+              "asaasfy sandbox fail-payment-refund id_000000000000 --dry-run"
             ],
             "exitCodes": [
               {
@@ -28320,6 +28974,9 @@
                   }
                 ]
               }
+            ],
+            "examples": [
+              "asaasfy receivables contractual-effect-restrictions-get id_000000000000 --dry-run"
             ],
             "exitCodes": [
               {
@@ -29139,12 +29796,11 @@
       }
     ],
     "examples": [
-      "asaasfy",
-      "asaasfy about --json",
-      "asaasfy config set output.format json",
-      "asaasfy credentials set openai.api_key",
-      "asaasfy mcp",
-      "asaasfy --skill"
+      "asaasfy accounts add promovaweb",
+      "asaasfy account info",
+      "asaasfy payments list --all",
+      "asaasfy payments create --customer cus_000000000000 --billing-type BOLETO --value 129.90 --due-date 2026-12-01 --dry-run",
+      "asaasfy mcp"
     ],
     "exitCodes": [
       {

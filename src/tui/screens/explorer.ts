@@ -155,6 +155,7 @@ export function createExplorer(): Screen {
         clear(detail);
         detail.title = " Plan ";
         detail.borderColor = ctx.theme.warn;
+        if (op.method !== "GET") detail.add(line(ctx, "All writes require confirmation before sending.", ctx.theme.warn));
         detail.add(line(ctx, display(plan)));
         pending = inputs;
         ctx.status("Review plan · execute again to send");

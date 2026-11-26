@@ -4,7 +4,7 @@ import { mkdtempSync, rmSync, readFileSync, statSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { MASTER_KEY_VARIABLE, HOME_VARIABLE, paths } from "../src/config/paths.ts";
-import { convertValue, writeSettings, readSettings, getPath, setPath, removePath, flatten } from "../src/config/settings.ts";
+import { convertValue, updateSettings, writeSettings, readSettings, getPath, setPath, removePath, flatten } from "../src/config/settings.ts";
 import { setCredential, listCredentials, mask, getCredential, removeCredential, vaultStatus, validateName } from "../src/config/credentials.ts";
 import { encrypt, decrypt } from "../src/config/crypto.ts";
 import { AppError } from "../src/app/errors.ts";
@@ -44,6 +44,24 @@ describe("settings", () => {
     expect(convertValue("output.colors", "1")).toBe(true);
     expect(() => convertValue("tui.theme", "purple")).toThrow(/accepts only/);
     expect(convertValue("free.key", "x")).toBe("x");
+  });
+
+  test("commits a settings mutation atomically and discards skipped or failed edits", () => {
+    expect(updateSettings(settings => setPath(settings, "free.value", 1))).toBe(paths.settings());
+    const before = readFileSync(paths.settings(), "utf8");
+    updateSettings(settings => {
+      setPath(settings, "free.value", 2);
+      return false;
+    });
+    expect(readFileSync(paths.settings(), "utf8")).toBe(before);
+    expect(() => updateSettings(settings => {
+      setPath(settings, "free.value", 3);
+      throw new Error("cancelled edit");
+    })).toThrow("cancelled edit");
+    expect(readFileSync(paths.settings(), "utf8")).toBe(before);
+    writeSettings({ replaced: true });
+    expect(JSON.parse(readFileSync(paths.settings(), "utf8"))).toEqual({ replaced: true });
+    expect(statSync(paths.settings()).mode & 0o777).toBe(0o600);
   });
 
   test("removes and flattens", () => {

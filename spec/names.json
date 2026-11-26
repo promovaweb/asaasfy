@@ -1,4 +1,5 @@
 {
+  "acceptedWarnings": [],
   "adicionar-uma-imagem-a-um-link-de-pagamentos": {
     "command": "images-create",
     "confirm": false,
@@ -8,6 +9,28 @@
     "command": "create",
     "confirm": false,
     "group": "invoices"
+  },
+  "aliases": {
+    "check-bc-protege-status": {
+      "command": "bc-protege-status",
+      "group": "my-account",
+      "id": "verificar-situacao-do-bc-protege"
+    },
+    "confirm-refund": {
+      "command": "confirm-refund",
+      "group": "sandbox",
+      "id": "confirmar-estorno"
+    },
+    "fail-refund": {
+      "command": "fail-refund",
+      "group": "sandbox",
+      "id": "falhar-estorno"
+    },
+    "request-new-bc-protege-query": {
+      "command": "bc-protege-query",
+      "group": "my-account",
+      "id": "solicitar-nova-consulta-ao-bc-protege"
+    }
   },
   "aprovar-conta": {
     "command": "approve-account",
@@ -121,7 +144,7 @@
   },
   "cancelar-negativacao": {
     "command": "cancel",
-    "confirm": false,
+    "confirm": true,
     "group": "payment-dunnings"
   },
   "cancelar-pagamento-de-contas": {
@@ -131,7 +154,7 @@
   },
   "cancelar-um-checkout": {
     "command": "cancel",
-    "confirm": false,
+    "confirm": true,
     "group": "checkouts"
   },
   "cancelar-uma-autorizacao-pix-automatico": {
@@ -141,7 +164,7 @@
   },
   "cancelar-uma-nota-fiscal": {
     "command": "cancel",
-    "confirm": false,
+    "confirm": true,
     "group": "invoices"
   },
   "cancelar-uma-recarga-de-celular": {
@@ -189,6 +212,7 @@
     "confirm": true,
     "group": "sandbox"
   },
+  "confirmExceptions": [],
   "confirmar-estorno": {
     "command": "confirm-payment-refund",
     "confirm": true,
@@ -316,7 +340,7 @@
   },
   "criar-subconta": {
     "command": "create",
-    "confirm": false,
+    "confirm": true,
     "group": "subaccounts"
   },
   "criar-um-link-de-pagamentos": {

@@ -90,6 +90,14 @@ do `CLISPEC.md` e mude o status da spec para `done`.
   números em commands; acrescente a família na tabela.
 - Segredos nunca passam por argument, log, erro, `--json` sem `--reveal`,
   tool MCP ou frame da TUI. Leia com `getCredential()`.
+- Exceção registrada no Asaasfy (spec 0008, achado 18): a tela de contas da
+  TUI revela a chave inteira só pela tecla `v`, num diálogo que a pessoa
+  abre e fecha, porque o produto gerencia as credenciais pela TUI. Nenhum
+  outro frame, log ou resposta mostra a chave.
+- Exceção registrada no Asaasfy (spec 0008, achado 27): os temas `night` e
+  `day` e a multisseleção do `TUI.md` do Hub ficam fora; vale a regra do
+  Termfy de cores só pelos slots ANSI. O Explorer pede uma confirmação a
+  mais em toda escrita (achado 25), além do `confirm` do catálogo.
 - Stdout recebe dados; stderr recebe progresso e avisos. Em `mcp`, stdout é
   do JSON-RPC.
 - Um arquivo por command, por screen e por grupo de tools. Registro central

@@ -40,6 +40,7 @@ import { manifest } from "../app/manifest.ts";
 import { readSettings, getPath } from "../config/settings.ts";
 import { glyphs, terminalTheme, resolveTheme, type Theme } from "./theme.ts";
 import { currentIcons, shortcutBadge, withIcon, type IconSet } from "./icons.ts";
+import { recentLimit } from "./recent-activity.ts";
 import { activateFocused, clickable } from "./pointer.ts";
 import { Overlays, type HelpSection, type PaletteEntry } from "./overlays.ts";
 import { connection } from "./domain.ts";
@@ -544,7 +545,7 @@ export async function mountTui(renderer: CliRenderer, options: TuiOptions = {}, 
   // Layout: recompose on width class change; replace the screen when too small.
   let previousGrid = "";
   const applySize = () => {
-    const grid = String(renderer.width >= 100) + String(renderer.height < 20) + String(renderer.width >= 100 && renderer.height >= 26);
+    const grid = String(renderer.width >= 100) + String(renderer.height < 20) + String(renderer.width >= 100 && renderer.height >= 26) + recentLimit(renderer.width, renderer.height);
     const gridChanged = previousGrid !== grid;
     previousGrid = grid;
     const space = spacing(layoutFor(renderer.width));

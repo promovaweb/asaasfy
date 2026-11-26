@@ -32,6 +32,7 @@ asaasfy [-a <conta>] <grupo> <command> [argumentos de path] [options] [--json]
 | `--dry-run` | mostra conta, ambiente, método, URL, query e corpo, sem enviar e sem a chave |
 | `--yes` | autoriza operação marcada com confirmação |
 | `--json` | envelope `{ ok, command, data }` ou `{ ok, command, error }` |
+| `--save-as <nome>` | só em `subaccounts create`: grava a chave da subconta criada como conta nomeada, sem mostrá-la |
 
 ## Confirmação
 
@@ -43,7 +44,13 @@ marcadas está nas referências de cada grupo (linha "Exige confirmação").
 
 ## Saída
 
-- Texto: resumo legível em stdout; progresso e avisos em stderr.
+- Texto: listas em tabela com as colunas úteis de cada grupo e objetos em
+  chave e valor por seção; valores em `R$ 129,90` e datas em `26/11/2026`.
+  Progresso e avisos vão para stderr.
+- Validação: campos obrigatórios, tipos e enums são conferidos antes do
+  envio; um problema sai com o código 12 e a lista em `error.details.problems`.
+- `--all` para em página repetida ou depois de 100 páginas
+  (`asaasfy config set api.maxPages <n>` muda o limite).
 - `--json`: em sucesso, `data` traz o corpo original do Asaas; em erro,
   `error` traz `code`, `name`, `message` e `details` (com os `errors` do
   Asaas quando houver).

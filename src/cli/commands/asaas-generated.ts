@@ -1,11 +1,13 @@
 /** Generate typed command options and dispatch catalog operations. */
 import { basename } from "node:path";
 import { ExitCode } from "../../app/exit-codes.ts";
-import { table } from "../format.ts";
+import { blocks, color } from "../format.ts";
 import { error } from "../../app/errors.ts";
-import { catalog, type Field, type Operation } from "../../asaas/catalog.ts";
+import { manifest } from "../../app/manifest.ts";
+import { catalog, type Field, type Operation, commandAliases } from "../../asaas/catalog.ts";
 import { executeOperation } from "../../asaas/execute.ts";
 import { readStdin } from "../input.ts";
+import { renderObject, renderResult, type RenderOptions } from "../render.ts";
 import type {
   Command,
   Context,
@@ -13,28 +15,13 @@ import type {
   Result,
 } from "../registry.ts";
 
-/** Return both the original machine-readable value and a short text representation. */
-export function result(data: unknown): Result {
-  return {
-    data,
-    text: () => {
-      const items = Array.isArray(data)
-        ? data
-        : (data as { data?: unknown } | null)?.data;
-      if (Array.isArray(items))
-        return items.length
-          ? items.map((item) => JSON.stringify(item)).join("\n")
-          : "(empty)";
-      if (data && typeof data === "object")
-        return table(
-          Object.entries(data).map(([key, value]) => [
-            key,
-            typeof value === "string" ? value : JSON.stringify(value),
-          ]),
-        );
-      return String(data ?? "");
-    },
-  };
+/**
+ * Returns the machine-readable value and the text built from it. Listings go
+ * through the column set of the group; everything else becomes key/value
+ * sections. `--json` keeps the original payload.
+ */
+export function result(data: unknown, options: RenderOptions = {}): Result {
+  return { data, text: () => renderResult(data, options) };
 }
 
 /** Describe a named option with a required value. */
@@ -60,6 +47,54 @@ export const bodyOption = option(
   "body",
   "Entire JSON body, @file or - for stdin.",
 );
+
+/** Option that stores the one-time key returned by `subaccounts create`. */
+const saveAsOption: OptionDefinition = {
+  name: "--save-as",
+  description:
+    "Save the subaccount's one-time API key as a named account. Requires the request to run.",
+  argument: { name: "name" },
+};
+
+/** Values used by the generated examples so the line reads like real data. */
+const SAMPLE: Record<string, string> = {
+  id: "id_000000000000",
+  customer: "cus_000000000000",
+  cpfCnpj: "00000000000",
+  email: "financeiro@example.com",
+  name: "Example",
+  description: "Example",
+  value: "129.90",
+  dueDate: "2026-12-01",
+  billingType: "BOLETO",
+};
+
+function sample(field: Field): string {
+  if (field.enum?.length) {
+    const values = field.enum.map((value) => String(value));
+    return values.find((value) => !["UNDEFINED", "UNKNOWN", "NONE"].includes(value)) ?? values[0]!;
+  }
+  if (field.type === "boolean") return "true";
+  if (["number", "integer"].includes(field.type)) return SAMPLE[field.name] ?? "1";
+  if (["array", "object"].includes(field.type)) return "[]";
+  const value = SAMPLE[field.name] ?? "example";
+  return /^[\w@.:-]+$/.test(value) ? value : `"${value}"`;
+}
+
+/** Builds the shortest safe example: required arguments and fields, then dry-run. */
+function example(
+  op: Operation,
+  pathParams: readonly string[],
+  entries: ReturnType<typeof fields>,
+): string {
+  const parts = [manifest.bin, op.group, op.command, ...pathParams.map((name) => SAMPLE[name] ?? name)];
+  for (const { field, key } of entries) {
+    if (!field.required) continue;
+    parts.push(`--${key}`, sample(field));
+  }
+  parts.push("--dry-run");
+  return parts.join(" ");
+}
 
 function json(value: string) {
   try {
@@ -156,6 +191,7 @@ export function operationCommand(op: Operation): Command {
     (m) => m[1]!,
   );
   const multipart = op.requestBody?.contentType === "multipart/form-data";
+  const savesKey = op.group === "subaccounts" && op.command === "create";
   return {
     name: op.command,
     exitCodes: requestExitCodes,
@@ -174,6 +210,7 @@ export function operationCommand(op: Operation): Command {
       ...(op.paginated
         ? [{ name: "--all", description: "Fetch every remaining page." }]
         : []),
+      ...(savesKey ? [saveAsOption] : []),
       ...entries.map(({ field, key, location }) => {
         const kind = [
           location,
@@ -189,7 +226,12 @@ export function operationCommand(op: Operation): Command {
         );
       }),
     ],
+    examples: [example(op, argumentsList, entries)],
     async run({ args, options }: Context) {
+      const saveAs =
+        typeof options["save-as"] === "string" ? options["save-as"] : undefined;
+      if (saveAs !== undefined && options["dry-run"] === true)
+        throw error.usage("--save-as cannot be combined with --dry-run.");
       const query: Record<string, unknown> = Object.create(null);
       const body: Record<string, unknown> = Object.create(null);
       for (const { field, key, location } of entries) {
@@ -211,17 +253,26 @@ export function operationCommand(op: Operation): Command {
           : Object.keys(body).length
             ? body
             : undefined;
-      return result(
-        await executeOperation(op, {
-          account: options.account as string,
-          path: Object.fromEntries(argumentsList.map((n, i) => [n, args[i]])),
-          query,
-          body: whole,
-          all: options.all === true,
-          confirm: options.yes === true,
-          dryRun: options["dry-run"] === true,
-        }),
-      );
+      const response = await executeOperation(op, {
+        account: options.account as string,
+        saveAs,
+        path: Object.fromEntries(argumentsList.map((n, i) => [n, args[i]])),
+        query,
+        body: whole,
+        all: options.all === true,
+        confirm: options.yes === true,
+        dryRun: options["dry-run"] === true,
+      });
+      if (saveAs === undefined) return result(response, { group: op.group });
+      const saved = response as { saved: boolean; account: { name: string } };
+      return {
+        data: saved,
+        text: () =>
+          blocks(
+            `${color.ok("✓")} Saved as ${saved.account.name}. The one-time key is now in the vault and is never printed.`,
+            renderObject(saved.account),
+          ),
+      };
     },
   };
 }
@@ -235,6 +286,11 @@ export function generatedCommands(): Command[] {
       description: g.title,
       subcommands: catalog.operations
         .filter((op) => op.group === g.slug)
-        .map(operationCommand),
+        .map((op) => {
+          // Old names from collapsed duplicate pages keep working as aliases.
+          const aliases = commandAliases(op);
+          const command = operationCommand(op);
+          return aliases.length ? { ...command, aliases } : command;
+        }),
     }));
 }

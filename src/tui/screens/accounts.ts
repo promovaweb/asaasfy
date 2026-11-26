@@ -23,6 +23,18 @@ import type { Screen, ScreenContext } from "../screen.ts";
 export function createAccounts(): Screen {
   let selected = "";
   let move = (_delta: number) => {};
+  let fields: [string, unknown][] = [];
+  function open(ctx: ScreenContext) {
+    if (ctx.layout() === "wide" || !selected) return;
+    move(0);
+    void ctx.choose({
+      title: "Account details",
+      detail: fields
+        .map(([label, value]) => label + "  " + (value ?? "—"))
+        .join("\n"),
+      items: ["Close"],
+    });
+  }
   function requireName() {
     if (!selected) throw new Error("Add an account first.");
     return selected;
@@ -146,6 +158,13 @@ export function createAccounts(): Screen {
           }
         },
       },
+      {
+        keys: ["return", "enter"],
+        label: "Enter",
+        description: "details",
+        hidden: true,
+        run: open,
+      },
       ...movement((d) => move(d)),
     ],
     mount(ctx) {
@@ -161,26 +180,26 @@ export function createAccounts(): Screen {
         const select = (i: number) => {
           const account = accounts[i];
           selected = account?.name ?? "";
-          describeRows(
-            ctx,
-            detail,
-            account
-              ? [
-                  ["Account", account.name],
-                  ["Environment", account.environment],
-                  ["Label", account.label],
-                  ["Added at", account.addedAt],
-                  ["Default", account.default ? "● default" : "○ available"],
-                ]
-              : [],
-          );
+          fields = account
+            ? [
+                ["Account", account.name],
+                ["Environment", account.environment],
+                ["Label", account.label],
+                ["Added at", account.addedAt],
+                ["Default", account.default ? "● default" : "○ available"],
+              ]
+            : [];
+          describeRows(ctx, detail, fields);
         };
         move = choices(
           ctx,
           box,
           [
             { title: "Name", weight: 17 },
-            { title: ctx.layout() === "compact" ? "Env" : "Environment", weight: 22 },
+            {
+              title: ctx.layout() === "compact" ? "Env" : "Environment",
+              weight: 22,
+            },
             { title: "Label", weight: 15 },
             { title: "Masked key", weight: 26 },
             { title: "Default", weight: 20 },
@@ -204,6 +223,7 @@ export function createAccounts(): Screen {
           })),
           index,
           select,
+          () => open(ctx),
         );
         select(index);
         if (!selected)

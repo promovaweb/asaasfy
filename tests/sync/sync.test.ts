@@ -7,6 +7,7 @@ import { join, basename } from "node:path";
 import { download, referenceIndex, guideIndex } from "../../scripts/sync/fetch";
 import { indexPages } from "../../scripts/sync/llms";
 import { merge } from "../../scripts/sync/merge";
+import { readNames } from "../../scripts/sync/names";
 import { parsePage } from "../../scripts/sync/page";
 
 const directory = join(import.meta.dir, "../fixtures/sync");
@@ -48,10 +49,11 @@ test("OpenAPI extraction preserves callout titles and resolves ReadMe links", as
 test("merge keeps the first conflicting schema and existing names, and rejects collisions", async () => {
   const pages = await download(read);
   const saved = { group: "customers", command: "register", confirm: true };
-  const model = merge(pages, { criar: saved });
-  expect(model.names.criar).toEqual(saved);
-  expect(model.names.consultar?.command).toBe("get");
+  const model = merge(pages, readNames({ criar: saved }));
+  expect(model.names.names.criar).toEqual(saved);
+  expect(model.names.names.consultar?.command).toBe("get");
   expect(model.warnings).toHaveLength(1);
+  expect(model.warnings[0]).toStartWith("Conflicting schema Customer");
   expect(model.openapi.components.schemas.Customer?.required).toEqual([
     "address",
   ]);
@@ -61,9 +63,9 @@ test("merge keeps the first conflicting schema and existing names, and rejects c
     "address",
     "address.street",
   ]);
-  expect(() => merge(pages, { criar: { ...saved, command: "get" } })).toThrow(
-    "collision",
-  );
+  expect(() =>
+    merge(pages, readNames({ criar: { ...saved, command: "get" } })),
+  ).toThrow("collision");
 });
 
 test("cached CLI checks do not write, detect drift and prune removed generated pages on sync", async () => {
@@ -91,7 +93,22 @@ test("cached CLI checks do not write, detect drift and prune removed generated p
     expect(run("--check").exitCode).toBe(1);
     expect(await catalog.exists()).toBe(false);
     expect(run().exitCode).toBe(0);
+    // The fixture documents Customer twice with different shapes, so the first
+    // run reports a new warning and the check keeps failing until it is
+    // reviewed and listed as accepted.
+    const first = await Bun.file(join(root, "spec/sync-report.json")).json();
+    expect(first.warnings).toHaveLength(1);
+    expect(run("--check").exitCode).toBe(1);
+    const namesFile = await Bun.file(join(root, "spec/names.json")).json();
+    await Bun.write(
+      join(root, "spec/names.json"),
+      JSON.stringify({ ...namesFile, acceptedWarnings: first.warnings }, null, 2) + "\n",
+    );
+    expect(run().exitCode).toBe(0);
     const report = await Bun.file(join(root, "spec/sync-report.json")).text();
+    expect((await Bun.file(join(root, "spec/sync-report.json")).json()).accepted).toEqual(
+      first.warnings,
+    );
     expect(run("--check").exitCode).toBe(0);
     expect(await Bun.file(join(root, "spec/sync-report.json")).text()).toBe(
       report,

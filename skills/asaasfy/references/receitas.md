@@ -129,12 +129,14 @@ Filtros com colchetes na API (`paymentDate[ge]`) viram `--payment-date-ge`; os d
 ## 10. Subconta BaaS
 
 ```bash
-asaasfy -a matriz subaccounts create --body @subconta.json --json
+asaasfy -a matriz subaccounts create --body @subconta.json --save-as subconta-loja-1 --yes --json
 ```
 
-A resposta traz a `apiKey` da subconta uma única vez. Cadastre-a logo como
-conta nomeada (`printf '%s' "$KEY" | asaasfy accounts add subconta-loja-1 --stdin`)
-e envie os documentos pela própria subconta (`account-documents *`).
+A resposta do Asaas traz a `apiKey` da subconta uma única vez. Com
+`--save-as` (ou `saveAs` no MCP), o Asaasfy grava a chave no cofre com esse
+nome e no ambiente da conta que criou, e devolve só os metadados. O nome é
+conferido antes do envio. Depois, envie os documentos pela própria subconta
+(`asaasfy -a subconta-loja-1 account-documents *`).
 
 ## 11. Simular eventos no sandbox
 

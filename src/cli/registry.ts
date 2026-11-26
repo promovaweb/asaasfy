@@ -24,6 +24,11 @@ export interface ArgumentDefinition {
   variadic?: boolean;
   /** Closed list of accepted values. */
   values?: readonly string[];
+  /**
+   * Dynamic completion set resolved by the hidden `__complete` command at
+   * completion time, e.g. saved account names or catalog operation ids.
+   */
+  completion?: string;
 }
 
 /** Named option (`--flag` or `--key value`). */
@@ -39,6 +44,8 @@ export interface OptionDefinition {
     values?: readonly string[];
     /** For options with an optional value (`--skill [topic]`). */
     optional?: boolean;
+    /** Dynamic completion set resolved by `__complete` when completing. */
+    completion?: string;
   };
   /** Available in every subcommand (OpenCLI `recursive`). */
   recursive?: boolean;

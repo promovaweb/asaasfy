@@ -24,15 +24,15 @@ exports[`home with 1 accounts at 60x16 1`] = `
  → Review active account
  ╭─────────────────╮ ╭────────────────╮ ╭─────────────────╮
  │1 ⌂ Account      │ │2 ◈ Accounts    │ │3 ≡ Payments     │
- │BRL 12.00        │ │1 saved         │ │2 total          │
+ │R$ 12,00         │ │1 saved         │ │2 total          │
  ╰─────────────────╯ ╰────────────────╯ ╰─────────────────╯
  ╭─────────────────╮ ╭────────────────╮ ╭─────────────────╮
  │4 ≡ Customers    │ │5 ❯ Pix         │ │6 ≡ Explorer     │
- │1 total          │ │25 operations   │ │221 operations   │
+ │1 total          │ │25 operations   │ │217 operations   │
  ╰─────────────────╯ ╰────────────────╯ ╰─────────────────╯
  ╭─────────────────╮
  │7 ↻ Sync         │
- │2026-11-24       │
+ │24/11/2026       │
  ╰─────────────────╯
 
  r reload  Enter open  │  ? help  q quit       ^K commands"
@@ -57,9 +57,28 @@ exports[`accounts with 1 accounts at 60x16 1`] = `
  1 account  a add  │  ? help  q quit           ^K commands"
 `;
 
+exports[`account with 1 accounts at 60x16 1`] = `
+" ▌ Asaasfy  v<VERSION>  c alpha · SANDBOX  › Account
+ ╭─ Identity ────────────────────────────────────────────╮█
+ │ Name      Sample business                             │█
+ │ CNPJ/CPF  12.345.678/0001-90                          │█
+ │ Email     contact@example.test                        │█
+ │ Phone     (11) 98765-4321                             │█
+ │ Address   Main St, 10, Santos/SP, 11000-000           │█
+ │ Site      example.test                                │
+ ╰───────────────────────────────────────────────────────╯
+ ╭─ Status ──────────────────────────────────────────────╮
+ │ Approval  ━━━━━━──  3/4 · 75%                         │
+ │ Documents    ✓ APPROVED                               │
+ │ Commercial   ✓ APPROVED                               │
+ │ Bank account ✓ APPROVED                               │
+ │ General      ! PENDING                                │
+ alpha · sandbox  │  ? help  q quit            ^K commands"
+`;
+
 exports[`explorer with 1 accounts at 60x16 1`] = `
 " ▌ Asaasfy  v<VERSION>  c alpha · SANDBOX  › Explorer
- ╭─ Catalog · 221/221 ────────────────────────────────────╮
+ ╭─ Catalog · 217/217 ────────────────────────────────────╮
  │   Method Action                             Access    ▀│
  │ account-documents · 5                                  │
  │ ▌ GET    list                               ○ read     │
@@ -79,9 +98,9 @@ exports[`explorer with 1 accounts at 60x16 1`] = `
 exports[`payments with 1 accounts at 60x16 1`] = `
 " ▌ Asaasfy  v<VERSION>  c alpha · SANDBOX  › Payments
  ╭─ Payments · 2/2 ───────────────────────────────────────╮
- │   Description       ID              BRL Status         │
- │ ▌ Invoice one       p1            10.00 ✓ RECEIVED     │
- │   Invoice two       p2            25.00 ! OVERDUE      │
+ │   De...on Cu...er Due date     Amount      Net Status  │
+ │ ▌ In...ne Ad...va 20/11/2026 R$ 10,00  R$ 9,25 ✓...ED  │
+ │   BOLETO  Li...ma 21/11/2026 R$ 25,00 R$ 24,25 !...UE  │
  │                                                        │
  │                                                        │
  │                                                        │
@@ -92,7 +111,26 @@ exports[`payments with 1 accounts at 60x16 1`] = `
  │                                                        │
  │                                                        │
  ╰────────────────────────────────────────────────────────╯
- Total BRL 35.00  │  ? help  q quit            ^K commands"
+ Total R$ 35,00  │  ? help  q quit             ^K commands"
+`;
+
+exports[`payments with 1 accounts at 60x16: detail 1`] = `
+" ▌ Asaasfy  v<VERSION>  c alpha · SANDBOX  › Payments
+ ╭╭─ ≡ Payment details ──────────────────────────────────╮╮
+ ││                                                      ││
+ ││  Customer  Ada Silva                              █  ││
+ ││  Amount  R$ 10,00                                 █  ││
+ ││  Net  R$ 9,25                                     █  ││
+ ││  Due date  20/11/2026                             █  ││
+ ││  Billing method  PIX                              █  ││
+ ││  Invoice URL  https://example.test/invoices/p1       ││
+ ││  › Close                                             ││
+ ││  ↑↓ move · Enter choose · Esc cancel                 ││
+ ││                                                      ││
+ │╰──────────────────────────────────────────────────────╯│
+ │                                                        │
+ ╰────────────────────────────────────────────────────────╯
+ Total R$ 35,00  │  ? help  q quit             ^K commands"
 `;
 
 exports[`customers with 1 accounts at 60x16 1`] = `
@@ -143,17 +181,17 @@ exports[`home with 1 accounts at 64x20 1`] = `
  → Review active account
  ╭──────────────────╮ ╭──────────────────╮ ╭──────────────────╮
  │1 ⌂ Account       │ │2 ◈ Accounts      │ │3 ≡ Payments      │
- │BRL 12.00         │ │1 saved           │ │2 total           │
+ │R$ 12,00          │ │1 saved           │ │2 total           │
  │sandbox · pending │ │Active: alpha     │ │1 overdue         │
  ╰──────────────────╯ ╰──────────────────╯ ╰──────────────────╯
  ╭──────────────────╮ ╭──────────────────╮ ╭──────────────────╮
  │4 ≡ Customers     │ │5 ❯ Pix           │ │6 ≡ Explorer      │
- │1 total           │ │25 operations     │ │221 operations    │
+ │1 total           │ │25 operations     │ │217 operations    │
  │Sample customer   │ │4 groups          │ │34 groups         │
  ╰──────────────────╯ ╰──────────────────╯ ╰──────────────────╯
  ╭──────────────────╮
  │7 ↻ Sync          │
- │2026-11-24        │
+ │24/11/2026        │
  │API 3.0.0         │
  ╰──────────────────╯
 
@@ -183,10 +221,33 @@ exports[`accounts with 1 accounts at 64x20 1`] = `
  1 account  a add  u default  │  ? help  q quit    ^K commands"
 `;
 
+exports[`account with 1 accounts at 64x20 1`] = `
+" ▌ Asaasfy  v<VERSION>  c alpha · SANDBOX  › Account
+
+ ╭─ Identity ────────────────────────────────────────────────╮█
+ │ Name      Sample business                                 │█
+ │ CNPJ/CPF  12.345.678/0001-90                              │█
+ │ Email     contact@example.test                            │█
+ │ Phone     (11) 98765-4321                                 │█
+ │ Address   Main St, 10, Santos/SP, 11000-000               │█
+ │ Site      example.test                                    │█
+ ╰───────────────────────────────────────────────────────────╯█
+ ╭─ Status ──────────────────────────────────────────────────╮█
+ │ Approval  ━━━━━━──  3/4 · 75%                             │
+ │ Documents    ✓ APPROVED                                   │
+ │ Commercial   ✓ APPROVED                                   │
+ │ Bank account ✓ APPROVED                                   │
+ │ General      ! PENDING                                    │
+ ╰───────────────────────────────────────────────────────────╯
+ ╭─ Balance ─────────────────────────────────────────────────╮
+ │ R$ 12,00                                                  │
+ alpha · sandbox  r reload  │  ? help  q quit      ^K commands"
+`;
+
 exports[`explorer with 1 accounts at 64x20 1`] = `
 " ▌ Asaasfy  v<VERSION>  c alpha · SANDBOX  › Explorer
 
- ╭─ Catalog · 221/221 ────────────────────────────────────────╮
+ ╭─ Catalog · 217/217 ────────────────────────────────────────╮
  │   Method Action                                 Access    ▀│
  │ account-documents · 5                                      │
  │ ▌ GET    list                                   ○ read     │
@@ -210,9 +271,9 @@ exports[`payments with 1 accounts at 64x20 1`] = `
 " ▌ Asaasfy  v<VERSION>  c alpha · SANDBOX  › Payments
 
  ╭─ Payments · 2/2 ───────────────────────────────────────────╮
- │   Description        ID                BRL Status          │
- │ ▌ Invoice one        p1              10.00 ✓ RECEIVED      │
- │   Invoice two        p2              25.00 ! OVERDUE       │
+ │   De...ion Customer Due date     Amount      Net Status    │
+ │ ▌ In...one Ad...lva 20/11/2026 R$ 10,00  R$ 9,25 ✓ ...VED  │
+ │   BOLETO   Lia Lima 21/11/2026 R$ 25,00 R$ 24,25 ! ...DUE  │
  │                                                            │
  │                                                            │
  │                                                            │
@@ -226,7 +287,30 @@ exports[`payments with 1 accounts at 64x20 1`] = `
  │                                                            │
  │                                                            │
  ╰────────────────────────────────────────────────────────────╯
- Total BRL 35.00  / filter  │  ? help  q quit      ^K commands"
+ Total R$ 35,00  / filter  │  ? help  q quit       ^K commands"
+`;
+
+exports[`payments with 1 accounts at 64x20: detail 1`] = `
+" ▌ Asaasfy  v<VERSION>  c alpha · SANDBOX  › Payments
+
+ ╭╭─ ≡ Payment details ──────────────────────────────────────╮╮
+ ││                                                          ││
+ ││  Customer  Ada Silva                                  █  ││
+ ││  Amount  R$ 10,00                                     █  ││
+ ││  Net  R$ 9,25                                         █  ││
+ ││  Due date  20/11/2026                                 █  ││
+ ││  Billing method  PIX                                  █  ││
+ ││  Invoice URL  https://example.test/invoices/p1           ││
+ ││  › Close                                                 ││
+ ││  ↑↓ move · Enter choose · Esc cancel                     ││
+ ││                                                          ││
+ │╰──────────────────────────────────────────────────────────╯│
+ │                                                            │
+ │                                                            │
+ │                                                            │
+ │                                                            │
+ ╰────────────────────────────────────────────────────────────╯
+ Total R$ 35,00  / filter  │  ? help  q quit       ^K commands"
 `;
 
 exports[`customers with 1 accounts at 64x20 1`] = `
@@ -285,17 +369,17 @@ exports[`home with 1 accounts at 80x24 1`] = `
    → Review active account
    ╭──────────────────────╮ ╭─────────────────────╮ ╭──────────────────────╮
    │ 1 ⌂ Account          │ │ 2 ◈ Accounts        │ │ 3 ≡ Payments         │
-   │ BRL 12.00            │ │ 1 saved             │ │ 2 total              │
+   │ R$ 12,00             │ │ 1 saved             │ │ 2 total              │
    │ sandbox · pending    │ │ Active: alpha       │ │ 1 overdue            │
    ╰──────────────────────╯ ╰─────────────────────╯ ╰──────────────────────╯
    ╭──────────────────────╮ ╭─────────────────────╮ ╭──────────────────────╮
    │ 4 ≡ Customers        │ │ 5 ❯ Pix             │ │ 6 ≡ Explorer         │
-   │ 1 total              │ │ 25 operations       │ │ 221 operations       │
+   │ 1 total              │ │ 25 operations       │ │ 217 operations       │
    │ Sample customer      │ │ 4 groups            │ │ 34 groups            │
    ╰──────────────────────╯ ╰─────────────────────╯ ╰──────────────────────╯
    ╭──────────────────────╮
    │ 7 ↻ Sync             │
-   │ 2026-11-24           │
+   │ 24/11/2026           │
    │ API 3.0.0            │
    ╰──────────────────────╯
 
@@ -333,10 +417,37 @@ exports[`accounts with 1 accounts at 80x24 1`] = `
    1 account  a add  u default  t test  │  ? help  q quit        ^K commands"
 `;
 
+exports[`account with 1 accounts at 80x24 1`] = `
+"   ▌ Asaasfy  v<VERSION>  c alpha · SANDBOX  › Account
+
+   ╭─ Identity ────────────────────────────────────────────────────────────╮█
+   │ Name      Sample business                                             │█
+   │ CNPJ/CPF  12.345.678/0001-90                                          │█
+   │ Email     contact@example.test                                        │█
+   │ Phone     (11) 98765-4321                                             │█
+   │ Address   Main St, 10, Santos/SP, 11000-000                           │█
+   │ Site      example.test                                                │█
+   ╰───────────────────────────────────────────────────────────────────────╯█
+   ╭─ Status ──────────────────────────────────────────────────────────────╮█
+   │ Approval  ━━━━━━──  3/4 · 75%                                         │█
+   │ Documents    ✓ APPROVED                                               │█
+   │ Commercial   ✓ APPROVED                                               │█
+   │ Bank account ✓ APPROVED                                               │▀
+   │ General      ! PENDING                                                │
+   ╰───────────────────────────────────────────────────────────────────────╯
+   ╭─ Balance ─────────────────────────────────────────────────────────────╮
+   │ R$ 12,00                                                              │
+   ╰───────────────────────────────────────────────────────────────────────╯
+   ╭─ Wallet ID ───────────────────────────────────────────────────────────╮
+   │ sample-wallet                                                         │
+
+   alpha · sandbox  r reload  │  ? help  q quit                  ^K commands"
+`;
+
 exports[`explorer with 1 accounts at 80x24 1`] = `
 "   ▌ Asaasfy  v<VERSION>  c alpha · SANDBOX  › Explorer
 
-   ╭─ Catalog · 221/221 ────────╮╭─ Operation ──────────────────────────────╮
+   ╭─ Catalog · 217/217 ────────╮╭─ Operation ──────────────────────────────╮
    │   Method Action Access    █││ GET /v3/myAccount/documents              │
    │ account-documents · 5      ││ Verificar documentos pendentes           │
    │ ▌ GET    list   ○ read     ││ Lista os documentos necessários para a   │
@@ -364,9 +475,9 @@ exports[`payments with 1 accounts at 80x24 1`] = `
 "   ▌ Asaasfy  v<VERSION>  c alpha · SANDBOX  › Payments
 
    ╭─ Payments · 2/2 ───────────────────────────────────────────────────────╮
-   │   Description            ID                     BRL Status             │
-   │ ▌ Invoice one            p1                   10.00 ✓ RECEIVED         │
-   │   Invoice two            p2                   25.00 ! OVERDUE          │
+   │   Description  Customer    Due date      Amount       Net Status       │
+   │ ▌ Invoice one  Ada Silva   20/11/2026  R$ 10,00   R$ 9,25 ✓ RECEIVED   │
+   │   BOLETO       Lia Lima    21/11/2026  R$ 25,00  R$ 24,25 ! OVERDUE    │
    │                                                                        │
    │                                                                        │
    │                                                                        │
@@ -384,7 +495,34 @@ exports[`payments with 1 accounts at 80x24 1`] = `
    │                                                                        │
    ╰────────────────────────────────────────────────────────────────────────╯
 
-   Total BRL 35.00  / filter  r reload  │  ? help  q quit        ^K commands"
+   Total R$ 35,00  / filter  r reload  │  ? help  q quit         ^K commands"
+`;
+
+exports[`payments with 1 accounts at 80x24: detail 1`] = `
+"   ▌ Asaasfy  v<VERSION>  c alpha · SANDBOX  › Payments
+
+   ╭─ Payments · 2/2 ───────────────────────────────────────────────────────╮
+   │╭─ ≡ Payment details ──────────────────────────────────────────────────╮│
+   ││                                                                      ││
+   ││  Customer  Ada Silva                                              █  ││
+   ││  Amount  R$ 10,00                                                 █  ││
+   ││  Net  R$ 9,25                                                     █  ││
+   ││  Due date  20/11/2026                                             █  ││
+   ││  Billing method  PIX                                              █  ││
+   ││  Invoice URL  https://example.test/invoices/p1                       ││
+   ││  › Close                                                             ││
+   ││  ↑↓ move · Enter choose · Esc cancel                                 ││
+   ││                                                                      ││
+   │╰──────────────────────────────────────────────────────────────────────╯│
+   │                                                                        │
+   │                                                                        │
+   │                                                                        │
+   │                                                                        │
+   │                                                                        │
+   │                                                                        │
+   ╰────────────────────────────────────────────────────────────────────────╯
+
+   Total R$ 35,00  / filter  r reload  │  ? help  q quit         ^K commands"
 `;
 
 exports[`customers with 1 accounts at 80x24 1`] = `
@@ -453,29 +591,29 @@ exports[`home with 1 accounts at 100x30 1`] = `
    → Review active account
    ╭─────────────────────╮ ╭────────────────────╮ ╭─────────────────────╮ ╭────────────────────╮
    │ 1 ⌂ Account         │ │ 2 ◈ Accounts       │ │ 3 ≡ Payments        │ │ 4 ≡ Customers      │
-   │ BRL 12.00           │ │ 1 saved            │ │ 2 total             │ │ 1 total            │
+   │ R$ 12,00            │ │ 1 saved            │ │ 2 total             │ │ 1 total            │
    │ sandbox · pending   │ │ Active: alpha      │ │ 1 overdue           │ │ Sample customer    │
    ╰─────────────────────╯ ╰────────────────────╯ ╰─────────────────────╯ ╰────────────────────╯
    ╭─────────────────────╮ ╭────────────────────╮ ╭─────────────────────╮
    │ 5 ❯ Pix             │ │ 6 ≡ Explorer       │ │ 7 ↻ Sync            │
-   │ 25 operations       │ │ 221 operations     │ │ 2026-11-24          │
+   │ 25 operations       │ │ 217 operations     │ │ 24/11/2026          │
    │ 4 groups            │ │ 34 groups          │ │ API 3.0.0           │
    ╰─────────────────────╯ ╰────────────────────╯ ╰─────────────────────╯
    ╭─ Account health · alpha ───────────╮  ╭─ Payments by status ───────────────────────────────╮
-   │ Balance   BRL 12.00                │  │ STATUS      DISTRIBUTION     COUNT       AMOUNT    │
-   │ Approval  ━━━━────  2/4 · 50%      │  │ PENDING                       0   BRL 0.00         │
-   │ Documents    ! PENDING             │  │ RECEIVED    ━━━━━━━━━━━━      1   BRL 10.00        │
-   │ Commercial   ✓ APPROVED            │  │ CONFIRMED                     0   BRL 0.00         │
-   │ Bank account ✓ APPROVED            │  │ OVERDUE     ━━━━━━━━━━━━      1   BRL 25.00        │
-   │ General      ! PENDING             │  │ REFUNDED                      0   BRL 0.00         │
-   │                                    │  │ All payments   2   BRL 35.00                       │
-   │                                    │  │                                                    │
-   │                                    │  │                                                    │
-   │                                    │  │                                                    │
-   │                                    │  │                                                    │
-   │                                    │  │                                                    │
-   │                                    │  │                                                    │
+   │ Balance   R$ 12,00                 │  │ STATUS      DISTRIBUTION     COUNT       AMOUNT    │
+   │ Approval  ━━━━━━──  3/4 · 75%      │  │ PENDING                       0   R$ 0,00          │
+   │ Documents    ✓ APPROVED            │  │ RECEIVED    ━━━━━━━━━━━━      1   R$ 10,00         │
+   │ Commercial   ✓ APPROVED            │  │ CONFIRMED                     0   R$ 0,00          │
+   │ Bank account ✓ APPROVED            │  │ OVERDUE     ━━━━━━━━━━━━      1   R$ 25,00         │
+   │ General      ! PENDING             │  │ REFUNDED                      0   R$ 0,00          │
+   │                                    │  │ All payments   2   R$ 35,00                        │
    ╰────────────────────────────────────╯  ╰────────────────────────────────────────────────────╯
+
+
+
+
+
+
 
    r reload  Enter open  │  ? help  q quit                                           ^K commands"
 `;
@@ -513,10 +651,43 @@ exports[`accounts with 1 accounts at 100x30 1`] = `
    1 account  a add  u default  t test  r rename  v reveal  │  ? help  q quit        ^K commands"
 `;
 
+exports[`account with 1 accounts at 100x30 1`] = `
+"   ▌ Asaasfy  v<VERSION>  c alpha · SANDBOX  › Account
+
+   ╭─ Identity ────────────────────────────────────────────────────────────────────────────────╮█
+   │ Name      Sample business                                                                 │█
+   │ CNPJ/CPF  12.345.678/0001-90                                                              │█
+   │ Email     contact@example.test                                                            │█
+   │ Phone     (11) 98765-4321                                                                 │█
+   │ Address   Main St, 10, Santos/SP, 11000-000                                               │█
+   │ Site      example.test                                                                    │█
+   ╰───────────────────────────────────────────────────────────────────────────────────────────╯█
+   ╭─ Status ──────────────────────────────────────────────────────────────────────────────────╮█
+   │ Approval  ━━━━━━──  3/4 · 75%                                                             │█
+   │ Documents    ✓ APPROVED                                                                   │█
+   │ Commercial   ✓ APPROVED                                                                   │█
+   │ Bank account ✓ APPROVED                                                                   │█
+   │ General      ! PENDING                                                                    │█
+   ╰───────────────────────────────────────────────────────────────────────────────────────────╯█
+   ╭─ Balance ─────────────────────────────────────────────────────────────────────────────────╮█
+   │ R$ 12,00                                                                                  │█
+   ╰───────────────────────────────────────────────────────────────────────────────────────────╯█
+   ╭─ Wallet ID ───────────────────────────────────────────────────────────────────────────────╮█
+   │ sample-wallet                                                                             │█
+   ╰───────────────────────────────────────────────────────────────────────────────────────────╯█
+   ╭─ Fees ────────────────────────────────────────────────────────────────────────────────────╮
+   │ Pix                     R$ 0,00                                                           │
+   │ Bank slip               R$ 1,20                                                           │
+   │ Credit card (1x)        2,99% + R$ 0,30                                                   │
+   │ Credit card (2–6x)      3% + R$ 0,30                                                      │
+
+   alpha · sandbox  r reload  │  ? help  q quit                                      ^K commands"
+`;
+
 exports[`explorer with 1 accounts at 100x30 1`] = `
 "   ▌ Asaasfy  v<VERSION>  c alpha · SANDBOX  › Explorer
 
-   ╭─ Catalog · 221/221 ────────────────╮╭─ Operation ──────────────────────────────────────────╮
+   ╭─ Catalog · 217/217 ────────────────╮╭─ Operation ──────────────────────────────────────────╮
    │   Method Action         Access    █││ GET /v3/myAccount/documents                          │
    │ account-documents · 5             █││ Verificar documentos pendentes                       │
    │ ▌ GET    list           ○ read     ││ Lista os documentos necessários para a aprovação     │
@@ -550,9 +721,9 @@ exports[`payments with 1 accounts at 100x30 1`] = `
 "   ▌ Asaasfy  v<VERSION>  c alpha · SANDBOX  › Payments
 
    ╭─ Payments · 2/2 ───────────────────────────────────────────────────────────────────────────╮
-   │   Description                   ID                            BRL Status                   │
-   │ ▌ Invoice one                   p1                          10.00 ✓ RECEIVED               │
-   │   Invoice two                   p2                          25.00 ! OVERDUE                │
+   │   Description       Customer        Due date         Amount           Net Status           │
+   │ ▌ Invoice one       Ada Silva       20/11/2026     R$ 10,00       R$ 9,25 ✓ RECEIVED       │
+   │   BOLETO            Lia Lima        21/11/2026     R$ 25,00      R$ 24,25 ! OVERDUE        │
    │                                                                                            │
    │                                                                                            │
    │                                                                                            │
@@ -576,7 +747,40 @@ exports[`payments with 1 accounts at 100x30 1`] = `
    │                                                                                            │
    ╰────────────────────────────────────────────────────────────────────────────────────────────╯
 
-   Total BRL 35.00  / filter  r reload  │  ? help  q quit                            ^K commands"
+   Total R$ 35,00  / filter  r reload  │  ? help  q quit                             ^K commands"
+`;
+
+exports[`payments with 1 accounts at 100x30: detail 1`] = `
+"   ▌ Asaasfy  v<VERSION>  c alpha · SANDBOX  › Payments
+
+   ╭─ Payments · 2/2 ───────────────────────────────────────────────────────────────────────────╮
+   │   Description       Customer        Due date         Amount           Net Status           │
+   │ ▌ Invoice one       Ada Silva       20/11/2026     R$ 10,00       R$ 9,25 ✓ RECEIVED       │
+   │   BOLETO ╭─ ≡ Payment details ──────────────────────────────────────────────────╮UE        │
+   │          │                                                                      │          │
+   │          │  Customer  Ada Silva                                              █  │          │
+   │          │  Amount  R$ 10,00                                                 █  │          │
+   │          │  Net  R$ 9,25                                                     █  │          │
+   │          │  Due date  20/11/2026                                             █  │          │
+   │          │  Billing method  PIX                                              █  │          │
+   │          │  Invoice URL  https://example.test/invoices/p1                       │          │
+   │          │  › Close                                                             │          │
+   │          │  ↑↓ move · Enter choose · Esc cancel                                 │          │
+   │          │                                                                      │          │
+   │          ╰──────────────────────────────────────────────────────────────────────╯          │
+   │                                                                                            │
+   │                                                                                            │
+   │                                                                                            │
+   │                                                                                            │
+   │                                                                                            │
+   │                                                                                            │
+   │                                                                                            │
+   │                                                                                            │
+   │                                                                                            │
+   │                                                                                            │
+   ╰────────────────────────────────────────────────────────────────────────────────────────────╯
+
+   Total R$ 35,00  / filter  r reload  │  ? help  q quit                             ^K commands"
 `;
 
 exports[`customers with 1 accounts at 100x30 1`] = `
@@ -653,31 +857,31 @@ exports[`home with 1 accounts at 120x32 1`] = `
    → Review active account
    ╭─────────────────────────╮ ╭──────────────────────────╮ ╭─────────────────────────╮ ╭─────────────────────────╮
    │ 1 ⌂ Account             │ │ 2 ◈ Accounts             │ │ 3 ≡ Payments            │ │ 4 ≡ Customers           │
-   │ BRL 12.00               │ │ 1 saved                  │ │ 2 total                 │ │ 1 total                 │
+   │ R$ 12,00                │ │ 1 saved                  │ │ 2 total                 │ │ 1 total                 │
    │ sandbox · pending       │ │ Active: alpha            │ │ 1 overdue               │ │ Sample customer         │
    ╰─────────────────────────╯ ╰──────────────────────────╯ ╰─────────────────────────╯ ╰─────────────────────────╯
    ╭─────────────────────────╮ ╭──────────────────────────╮ ╭─────────────────────────╮
    │ 5 ❯ Pix                 │ │ 6 ≡ Explorer             │ │ 7 ↻ Sync                │
-   │ 25 operations           │ │ 221 operations           │ │ 2026-11-24              │
+   │ 25 operations           │ │ 217 operations           │ │ 24/11/2026              │
    │ 4 groups                │ │ 34 groups                │ │ API 3.0.0               │
    ╰─────────────────────────╯ ╰──────────────────────────╯ ╰─────────────────────────╯
    ╭─ Account health · alpha ───────────────────╮  ╭─ Payments by status ───────────────────────────────────────────╮
-   │ Balance   BRL 12.00                        │  │ STATUS      DISTRIBUTION     COUNT       AMOUNT                │
-   │ Approval  ━━━━────  2/4 · 50%              │  │ PENDING                       0   BRL 0.00                     │
-   │ Documents    ! PENDING                     │  │ RECEIVED    ━━━━━━━━━━━━      1   BRL 10.00                    │
-   │ Commercial   ✓ APPROVED                    │  │ CONFIRMED                     0   BRL 0.00                     │
-   │ Bank account ✓ APPROVED                    │  │ OVERDUE     ━━━━━━━━━━━━      1   BRL 25.00                    │
-   │ General      ! PENDING                     │  │ REFUNDED                      0   BRL 0.00                     │
-   │                                            │  │ All payments   2   BRL 35.00                                   │
-   │                                            │  │                                                                │
-   │                                            │  │                                                                │
-   │                                            │  │                                                                │
-   │                                            │  │                                                                │
-   │                                            │  │                                                                │
-   │                                            │  │                                                                │
-   │                                            │  │                                                                │
-   │                                            │  │                                                                │
+   │ Balance   R$ 12,00                         │  │ STATUS      DISTRIBUTION     COUNT       AMOUNT                │
+   │ Approval  ━━━━━━──  3/4 · 75%              │  │ PENDING                       0   R$ 0,00                      │
+   │ Documents    ✓ APPROVED                    │  │ RECEIVED    ━━━━━━━━━━━━      1   R$ 10,00                     │
+   │ Commercial   ✓ APPROVED                    │  │ CONFIRMED                     0   R$ 0,00                      │
+   │ Bank account ✓ APPROVED                    │  │ OVERDUE     ━━━━━━━━━━━━      1   R$ 25,00                     │
+   │ General      ! PENDING                     │  │ REFUNDED                      0   R$ 0,00                      │
+   │                                            │  │ All payments   2   R$ 35,00                                    │
    ╰────────────────────────────────────────────╯  ╰────────────────────────────────────────────────────────────────╯
+   ╭─ Latest payments ────────────────────────────────────╮ ╭─ Recent statement ───────────────────────────────────╮
+   │ 20/11/2026  Ada Silva      R$ 10,00      RECEIVED    │ │ 21/11/2026  Sale deposit               R$ 9,25       │
+   │ 21/11/2026  Lia Lima       R$ 25,00      OVERDUE     │ ╰──────────────────────────────────────────────────────╯
+   ╰──────────────────────────────────────────────────────╯
+
+
+
+
 
    r reload  Enter open  │  ? help  q quit                                                               ^K commands"
 `;
@@ -717,10 +921,45 @@ exports[`accounts with 1 accounts at 120x32 1`] = `
    1 account  a add  u default  t test  r rename  v reveal  d remove  │  ? help  q quit                  ^K commands"
 `;
 
+exports[`account with 1 accounts at 120x32 1`] = `
+"   ▌ Asaasfy  v<VERSION>  c alpha · SANDBOX  › Account
+
+   ╭─ Identity ────────────────────────────────────────────╮ ╭─ Status ─────────────────────────────────────────────╮
+   │ Name      Sample business                             │ │ Approval  ━━━━━━──  3/4 · 75%                        │
+   │ CNPJ/CPF  12.345.678/0001-90                          │ │ Documents    ✓ APPROVED                              │
+   │ Email     contact@example.test                        │ │ Commercial   ✓ APPROVED                              │
+   │ Phone     (11) 98765-4321                             │ │ Bank account ✓ APPROVED                              │
+   │ Address   Main St, 10, Santos/SP, 11000-000           │ │ General      ! PENDING                               │
+   │ Site      example.test                                │ │                                                      │
+   ╰───────────────────────────────────────────────────────╯ ╰──────────────────────────────────────────────────────╯
+   ╭─ Balance ─────────────────────────────────────────────╮ ╭─ Wallet ID ──────────────────────────────────────────╮
+   │ R$ 12,00                                              │ │ sample-wallet                                        │
+   ╰───────────────────────────────────────────────────────╯ ╰──────────────────────────────────────────────────────╯
+   ╭─ Fees ─────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+   │ Pix                     R$ 0,00                                                                                │
+   │ Bank slip               R$ 1,20                                                                                │
+   │ Credit card (1x)        2,99% + R$ 0,30                                                                        │
+   │ Credit card (2–6x)      3% + R$ 0,30                                                                           │
+   │ Debit card              1%                                                                                     │
+   │ TED transfer            R$ 3,00                                                                                │
+   │ Pix transfer            R$ 1,00                                                                                │
+   │ Message notification    R$ 0,10                                                                                │
+   │ Free transfers / month  30                                                                                     │
+   ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+
+
+
+
+
+
+   alpha · sandbox  r reload  │  ? help  q quit                                                          ^K commands"
+`;
+
 exports[`explorer with 1 accounts at 120x32 1`] = `
 "   ▌ Asaasfy  v<VERSION>  c alpha · SANDBOX  › Explorer
 
-   ╭─ Catalog · 221/221 ────────────────────────╮╭─ Operation ──────────────────────────────────────────────────────╮
+   ╭─ Catalog · 217/217 ────────────────────────╮╭─ Operation ──────────────────────────────────────────────────────╮
    │   Method Action                 Access    █││ GET /v3/myAccount/documents                                      │
    │ account-documents · 5                     █││ Verificar documentos pendentes                                   │
    │ ▌ GET    list                   ○ read    ▀││ Lista os documentos necessários para a aprovação cadastral da    │
@@ -756,20 +995,20 @@ exports[`payments with 1 accounts at 120x32 1`] = `
 "   ▌ Asaasfy  v<VERSION>  c alpha · SANDBOX  › Payments
 
    ╭─ Payments · 2/2 ────────────────────────────────────────────────────╮  ╭─ Payment details ─────────────────────╮
-   │   Description           ID                   BRL Status             │  │ Customer                              │
-   │ ▌ Invoice one           p1                 10.00 ✓ RECEIVED         │  │ c1                                    │
-   │   Invoice two           p2                 25.00 ! OVERDUE          │  │ Amount                                │
-   │                                                                     │  │ BRL 10.00                             │
+   │   Description Customer    Due date     Amount      Net Status       │  │ Customer                              │
+   │ ▌ Invoice one Ada Silva   20/11/2026 R$ 10,00  R$ 9,25 ✓ RECEIVED   │  │ Ada Silva                             │
+   │   BOLETO      Lia Lima    21/11/2026 R$ 25,00 R$ 24,25 ! OVERDUE    │  │ Amount                                │
+   │                                                                     │  │ R$ 10,00                              │
+   │                                                                     │  │ Net                                   │
+   │                                                                     │  │ R$ 9,25                               │
    │                                                                     │  │ Due date                              │
-   │                                                                     │  │ 2026-11-20                            │
+   │                                                                     │  │ 20/11/2026                            │
    │                                                                     │  │ Billing method                        │
    │                                                                     │  │ PIX                                   │
    │                                                                     │  │ Invoice URL                           │
    │                                                                     │  │ https://example.test/invoices/p1      │
-   │                                                                     │  │                                       │
-   │                                                                     │  │                                       │
-   │                                                                     │  │                                       │
-   │                                                                     │  │                                       │
+   │                                                                     │  │ ID                                    │
+   │                                                                     │  │ p1                                    │
    │                                                                     │  │                                       │
    │                                                                     │  │                                       │
    │                                                                     │  │                                       │
@@ -784,7 +1023,7 @@ exports[`payments with 1 accounts at 120x32 1`] = `
    │                                                                     │  │                                       │
    ╰─────────────────────────────────────────────────────────────────────╯  ╰───────────────────────────────────────╯
 
-   Total BRL 35.00  / filter  r reload  │  ? help  q quit                                                ^K commands"
+   Total R$ 35,00  / filter  r reload  │  ? help  q quit                                                 ^K commands"
 `;
 
 exports[`customers with 1 accounts at 120x32 1`] = `
@@ -863,31 +1102,31 @@ exports[`home with 1 accounts at 130x32 1`] = `
    → Review active account
    ╭────────────────────────────╮ ╭────────────────────────────╮ ╭───────────────────────────╮ ╭────────────────────────────╮
    │ 1 ⌂ Account                │ │ 2 ◈ Accounts               │ │ 3 ≡ Payments              │ │ 4 ≡ Customers              │
-   │ BRL 12.00                  │ │ 1 saved                    │ │ 2 total                   │ │ 1 total                    │
+   │ R$ 12,00                   │ │ 1 saved                    │ │ 2 total                   │ │ 1 total                    │
    │ sandbox · pending          │ │ Active: alpha              │ │ 1 overdue                 │ │ Sample customer            │
    ╰────────────────────────────╯ ╰────────────────────────────╯ ╰───────────────────────────╯ ╰────────────────────────────╯
    ╭────────────────────────────╮ ╭────────────────────────────╮ ╭───────────────────────────╮
    │ 5 ❯ Pix                    │ │ 6 ≡ Explorer               │ │ 7 ↻ Sync                  │
-   │ 25 operations              │ │ 221 operations             │ │ 2026-11-24                │
+   │ 25 operations              │ │ 217 operations             │ │ 24/11/2026                │
    │ 4 groups                   │ │ 34 groups                  │ │ API 3.0.0                 │
    ╰────────────────────────────╯ ╰────────────────────────────╯ ╰───────────────────────────╯
    ╭─ Account health · alpha ───────────────────────╮  ╭─ Payments by status ─────────────────────────────────────────────────╮
-   │ Balance   BRL 12.00                            │  │ STATUS      DISTRIBUTION     COUNT       AMOUNT                      │
-   │ Approval  ━━━━────  2/4 · 50%                  │  │ PENDING                       0   BRL 0.00                           │
-   │ Documents    ! PENDING                         │  │ RECEIVED    ━━━━━━━━━━━━      1   BRL 10.00                          │
-   │ Commercial   ✓ APPROVED                        │  │ CONFIRMED                     0   BRL 0.00                           │
-   │ Bank account ✓ APPROVED                        │  │ OVERDUE     ━━━━━━━━━━━━      1   BRL 25.00                          │
-   │ General      ! PENDING                         │  │ REFUNDED                      0   BRL 0.00                           │
-   │                                                │  │ All payments   2   BRL 35.00                                         │
-   │                                                │  │                                                                      │
-   │                                                │  │                                                                      │
-   │                                                │  │                                                                      │
-   │                                                │  │                                                                      │
-   │                                                │  │                                                                      │
-   │                                                │  │                                                                      │
-   │                                                │  │                                                                      │
-   │                                                │  │                                                                      │
+   │ Balance   R$ 12,00                             │  │ STATUS      DISTRIBUTION     COUNT       AMOUNT                      │
+   │ Approval  ━━━━━━──  3/4 · 75%                  │  │ PENDING                       0   R$ 0,00                            │
+   │ Documents    ✓ APPROVED                        │  │ RECEIVED    ━━━━━━━━━━━━      1   R$ 10,00                           │
+   │ Commercial   ✓ APPROVED                        │  │ CONFIRMED                     0   R$ 0,00                            │
+   │ Bank account ✓ APPROVED                        │  │ OVERDUE     ━━━━━━━━━━━━      1   R$ 25,00                           │
+   │ General      ! PENDING                         │  │ REFUNDED                      0   R$ 0,00                            │
+   │                                                │  │ All payments   2   R$ 35,00                                          │
    ╰────────────────────────────────────────────────╯  ╰──────────────────────────────────────────────────────────────────────╯
+   ╭─ Latest payments ─────────────────────────────────────────╮ ╭─ Recent statement ────────────────────────────────────────╮
+   │ 20/11/2026  Ada Silva           R$ 10,00      RECEIVED    │ │ 21/11/2026  Sale deposit                    R$ 9,25       │
+   │ 21/11/2026  Lia Lima            R$ 25,00      OVERDUE     │ ╰───────────────────────────────────────────────────────────╯
+   ╰───────────────────────────────────────────────────────────╯
+
+
+
+
 
    r reload  Enter open  │  ? help  q quit                                                                         ^K commands"
 `;
@@ -927,10 +1166,45 @@ exports[`accounts with 1 accounts at 130x32 1`] = `
    1 account  a add  u default  t test  r rename  v reveal  d remove  │  ? help  q quit                            ^K commands"
 `;
 
+exports[`account with 1 accounts at 130x32 1`] = `
+"   ▌ Asaasfy  v<VERSION>  c alpha · SANDBOX  › Account
+
+   ╭─ Identity ─────────────────────────────────────────────────╮ ╭─ Status ──────────────────────────────────────────────────╮
+   │ Name      Sample business                                  │ │ Approval  ━━━━━━──  3/4 · 75%                             │
+   │ CNPJ/CPF  12.345.678/0001-90                               │ │ Documents    ✓ APPROVED                                   │
+   │ Email     contact@example.test                             │ │ Commercial   ✓ APPROVED                                   │
+   │ Phone     (11) 98765-4321                                  │ │ Bank account ✓ APPROVED                                   │
+   │ Address   Main St, 10, Santos/SP, 11000-000                │ │ General      ! PENDING                                    │
+   │ Site      example.test                                     │ │                                                           │
+   ╰────────────────────────────────────────────────────────────╯ ╰───────────────────────────────────────────────────────────╯
+   ╭─ Balance ──────────────────────────────────────────────────╮ ╭─ Wallet ID ───────────────────────────────────────────────╮
+   │ R$ 12,00                                                   │ │ sample-wallet                                             │
+   ╰────────────────────────────────────────────────────────────╯ ╰───────────────────────────────────────────────────────────╯
+   ╭─ Fees ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+   │ Pix                     R$ 0,00                                                                                          │
+   │ Bank slip               R$ 1,20                                                                                          │
+   │ Credit card (1x)        2,99% + R$ 0,30                                                                                  │
+   │ Credit card (2–6x)      3% + R$ 0,30                                                                                     │
+   │ Debit card              1%                                                                                               │
+   │ TED transfer            R$ 3,00                                                                                          │
+   │ Pix transfer            R$ 1,00                                                                                          │
+   │ Message notification    R$ 0,10                                                                                          │
+   │ Free transfers / month  30                                                                                               │
+   ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+
+
+
+
+
+
+   alpha · sandbox  r reload  │  ? help  q quit                                                                    ^K commands"
+`;
+
 exports[`explorer with 1 accounts at 130x32 1`] = `
 "   ▌ Asaasfy  v<VERSION>  c alpha · SANDBOX  › Explorer
 
-   ╭─ Catalog · 221/221 ────────────────────────────╮╭─ Operation ────────────────────────────────────────────────────────────╮
+   ╭─ Catalog · 217/217 ────────────────────────────╮╭─ Operation ────────────────────────────────────────────────────────────╮
    │   Method Action                     Access    █││ GET /v3/myAccount/documents                                            │
    │ account-documents · 5                         █││ Verificar documentos pendentes                                         │
    │ ▌ GET    list                       ○ read    ▀││ Lista os documentos necessários para a aprovação cadastral da conta    │
@@ -966,20 +1240,20 @@ exports[`payments with 1 accounts at 130x32 1`] = `
 "   ▌ Asaasfy  v<VERSION>  c alpha · SANDBOX  › Payments
 
    ╭─ Payments · 2/2 ──────────────────────────────────────────────────────────╮  ╭─ Payment details ─────────────────────────╮
-   │   Description             ID                      BRL Status              │  │ Customer                                  │
-   │ ▌ Invoice one             p1                    10.00 ✓ RECEIVED          │  │ c1                                        │
-   │   Invoice two             p2                    25.00 ! OVERDUE           │  │ Amount                                    │
-   │                                                                           │  │ BRL 10.00                                 │
+   │   Description   Customer    Due date       Amount       Net Status        │  │ Customer                                  │
+   │ ▌ Invoice one   Ada Silva   20/11/2026   R$ 10,00   R$ 9,25 ✓ RECEIVED    │  │ Ada Silva                                 │
+   │   BOLETO        Lia Lima    21/11/2026   R$ 25,00  R$ 24,25 ! OVERDUE     │  │ Amount                                    │
+   │                                                                           │  │ R$ 10,00                                  │
+   │                                                                           │  │ Net                                       │
+   │                                                                           │  │ R$ 9,25                                   │
    │                                                                           │  │ Due date                                  │
-   │                                                                           │  │ 2026-11-20                                │
+   │                                                                           │  │ 20/11/2026                                │
    │                                                                           │  │ Billing method                            │
    │                                                                           │  │ PIX                                       │
    │                                                                           │  │ Invoice URL                               │
    │                                                                           │  │ https://example.test/invoices/p1          │
-   │                                                                           │  │                                           │
-   │                                                                           │  │                                           │
-   │                                                                           │  │                                           │
-   │                                                                           │  │                                           │
+   │                                                                           │  │ ID                                        │
+   │                                                                           │  │ p1                                        │
    │                                                                           │  │                                           │
    │                                                                           │  │                                           │
    │                                                                           │  │                                           │
@@ -994,7 +1268,7 @@ exports[`payments with 1 accounts at 130x32 1`] = `
    │                                                                           │  │                                           │
    ╰───────────────────────────────────────────────────────────────────────────╯  ╰───────────────────────────────────────────╯
 
-   Total BRL 35.00  / filter  r reload  │  ? help  q quit                                                          ^K commands"
+   Total R$ 35,00  / filter  r reload  │  ? help  q quit                                                           ^K commands"
 `;
 
 exports[`customers with 1 accounts at 130x32 1`] = `
@@ -1081,39 +1355,39 @@ exports[`home with 1 accounts at 130x40 1`] = `
    → Review active account
    ╭────────────────────────────╮ ╭────────────────────────────╮ ╭───────────────────────────╮ ╭────────────────────────────╮
    │ 1 ⌂ Account                │ │ 2 ◈ Accounts               │ │ 3 ≡ Payments              │ │ 4 ≡ Customers              │
-   │ BRL 12.00                  │ │ 1 saved                    │ │ 2 total                   │ │ 1 total                    │
+   │ R$ 12,00                   │ │ 1 saved                    │ │ 2 total                   │ │ 1 total                    │
    │ sandbox · pending          │ │ Active: alpha              │ │ 1 overdue                 │ │ Sample customer            │
    ╰────────────────────────────╯ ╰────────────────────────────╯ ╰───────────────────────────╯ ╰────────────────────────────╯
    ╭────────────────────────────╮ ╭────────────────────────────╮ ╭───────────────────────────╮
    │ 5 ❯ Pix                    │ │ 6 ≡ Explorer               │ │ 7 ↻ Sync                  │
-   │ 25 operations              │ │ 221 operations             │ │ 2026-11-24                │
+   │ 25 operations              │ │ 217 operations             │ │ 24/11/2026                │
    │ 4 groups                   │ │ 34 groups                  │ │ API 3.0.0                 │
    ╰────────────────────────────╯ ╰────────────────────────────╯ ╰───────────────────────────╯
    ╭─ Account health · alpha ───────────────────────╮  ╭─ Payments by status ─────────────────────────────────────────────────╮
-   │ Balance   BRL 12.00                            │  │ STATUS      DISTRIBUTION     COUNT       AMOUNT                      │
-   │ Approval  ━━━━────  2/4 · 50%                  │  │ PENDING                       0   BRL 0.00                           │
-   │ Documents    ! PENDING                         │  │ RECEIVED    ━━━━━━━━━━━━      1   BRL 10.00                          │
-   │ Commercial   ✓ APPROVED                        │  │ CONFIRMED                     0   BRL 0.00                           │
-   │ Bank account ✓ APPROVED                        │  │ OVERDUE     ━━━━━━━━━━━━      1   BRL 25.00                          │
-   │ General      ! PENDING                         │  │ REFUNDED                      0   BRL 0.00                           │
-   │                                                │  │ All payments   2   BRL 35.00                                         │
-   │                                                │  │                                                                      │
-   │                                                │  │                                                                      │
-   │                                                │  │                                                                      │
-   │                                                │  │                                                                      │
-   │                                                │  │                                                                      │
-   │                                                │  │                                                                      │
-   │                                                │  │                                                                      │
-   │                                                │  │                                                                      │
-   │                                                │  │                                                                      │
-   │                                                │  │                                                                      │
-   │                                                │  │                                                                      │
-   │                                                │  │                                                                      │
-   │                                                │  │                                                                      │
-   │                                                │  │                                                                      │
-   │                                                │  │                                                                      │
-   │                                                │  │                                                                      │
+   │ Balance   R$ 12,00                             │  │ STATUS      DISTRIBUTION     COUNT       AMOUNT                      │
+   │ Approval  ━━━━━━──  3/4 · 75%                  │  │ PENDING                       0   R$ 0,00                            │
+   │ Documents    ✓ APPROVED                        │  │ RECEIVED    ━━━━━━━━━━━━      1   R$ 10,00                           │
+   │ Commercial   ✓ APPROVED                        │  │ CONFIRMED                     0   R$ 0,00                            │
+   │ Bank account ✓ APPROVED                        │  │ OVERDUE     ━━━━━━━━━━━━      1   R$ 25,00                           │
+   │ General      ! PENDING                         │  │ REFUNDED                      0   R$ 0,00                            │
+   │                                                │  │ All payments   2   R$ 35,00                                          │
    ╰────────────────────────────────────────────────╯  ╰──────────────────────────────────────────────────────────────────────╯
+   ╭─ Latest payments ─────────────────────────────────────────╮ ╭─ Recent statement ────────────────────────────────────────╮
+   │ 20/11/2026  Ada Silva           R$ 10,00      RECEIVED    │ │ 21/11/2026  Sale deposit                    R$ 9,25       │
+   │ 21/11/2026  Lia Lima            R$ 25,00      OVERDUE     │ ╰───────────────────────────────────────────────────────────╯
+   ╰───────────────────────────────────────────────────────────╯
+
+
+
+
+
+
+
+
+
+
+
+
 
    r reload  Enter open  │  ? help  q quit                                                                         ^K commands"
 `;
@@ -1161,10 +1435,53 @@ exports[`accounts with 1 accounts at 130x40 1`] = `
    1 account  a add  u default  t test  r rename  v reveal  d remove  │  ? help  q quit                            ^K commands"
 `;
 
+exports[`account with 1 accounts at 130x40 1`] = `
+"   ▌ Asaasfy  v<VERSION>  c alpha · SANDBOX  › Account
+
+   ╭─ Identity ─────────────────────────────────────────────────╮ ╭─ Status ──────────────────────────────────────────────────╮
+   │ Name      Sample business                                  │ │ Approval  ━━━━━━──  3/4 · 75%                             │
+   │ CNPJ/CPF  12.345.678/0001-90                               │ │ Documents    ✓ APPROVED                                   │
+   │ Email     contact@example.test                             │ │ Commercial   ✓ APPROVED                                   │
+   │ Phone     (11) 98765-4321                                  │ │ Bank account ✓ APPROVED                                   │
+   │ Address   Main St, 10, Santos/SP, 11000-000                │ │ General      ! PENDING                                    │
+   │ Site      example.test                                     │ │                                                           │
+   ╰────────────────────────────────────────────────────────────╯ ╰───────────────────────────────────────────────────────────╯
+   ╭─ Balance ──────────────────────────────────────────────────╮ ╭─ Wallet ID ───────────────────────────────────────────────╮
+   │ R$ 12,00                                                   │ │ sample-wallet                                             │
+   ╰────────────────────────────────────────────────────────────╯ ╰───────────────────────────────────────────────────────────╯
+   ╭─ Fees ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+   │ Pix                     R$ 0,00                                                                                          │
+   │ Bank slip               R$ 1,20                                                                                          │
+   │ Credit card (1x)        2,99% + R$ 0,30                                                                                  │
+   │ Credit card (2–6x)      3% + R$ 0,30                                                                                     │
+   │ Debit card              1%                                                                                               │
+   │ TED transfer            R$ 3,00                                                                                          │
+   │ Pix transfer            R$ 1,00                                                                                          │
+   │ Message notification    R$ 0,10                                                                                          │
+   │ Free transfers / month  30                                                                                               │
+   ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   alpha · sandbox  r reload  │  ? help  q quit                                                                    ^K commands"
+`;
+
 exports[`explorer with 1 accounts at 130x40 1`] = `
 "   ▌ Asaasfy  v<VERSION>  c alpha · SANDBOX  › Explorer
 
-   ╭─ Catalog · 221/221 ────────────────────────────╮╭─ Operation ────────────────────────────────────────────────────────────╮
+   ╭─ Catalog · 217/217 ────────────────────────────╮╭─ Operation ────────────────────────────────────────────────────────────╮
    │   Method Action                     Access    █││ GET /v3/myAccount/documents                                            │
    │ account-documents · 5                         █││ Verificar documentos pendentes                                         │
    │ ▌ GET    list                       ○ read    █││ Lista os documentos necessários para a aprovação cadastral da conta    │
@@ -1208,20 +1525,20 @@ exports[`payments with 1 accounts at 130x40 1`] = `
 "   ▌ Asaasfy  v<VERSION>  c alpha · SANDBOX  › Payments
 
    ╭─ Payments · 2/2 ──────────────────────────────────────────────────────────╮  ╭─ Payment details ─────────────────────────╮
-   │   Description             ID                      BRL Status              │  │ Customer                                  │
-   │ ▌ Invoice one             p1                    10.00 ✓ RECEIVED          │  │ c1                                        │
-   │   Invoice two             p2                    25.00 ! OVERDUE           │  │ Amount                                    │
-   │                                                                           │  │ BRL 10.00                                 │
+   │   Description   Customer    Due date       Amount       Net Status        │  │ Customer                                  │
+   │ ▌ Invoice one   Ada Silva   20/11/2026   R$ 10,00   R$ 9,25 ✓ RECEIVED    │  │ Ada Silva                                 │
+   │   BOLETO        Lia Lima    21/11/2026   R$ 25,00  R$ 24,25 ! OVERDUE     │  │ Amount                                    │
+   │                                                                           │  │ R$ 10,00                                  │
+   │                                                                           │  │ Net                                       │
+   │                                                                           │  │ R$ 9,25                                   │
    │                                                                           │  │ Due date                                  │
-   │                                                                           │  │ 2026-11-20                                │
+   │                                                                           │  │ 20/11/2026                                │
    │                                                                           │  │ Billing method                            │
    │                                                                           │  │ PIX                                       │
    │                                                                           │  │ Invoice URL                               │
    │                                                                           │  │ https://example.test/invoices/p1          │
-   │                                                                           │  │                                           │
-   │                                                                           │  │                                           │
-   │                                                                           │  │                                           │
-   │                                                                           │  │                                           │
+   │                                                                           │  │ ID                                        │
+   │                                                                           │  │ p1                                        │
    │                                                                           │  │                                           │
    │                                                                           │  │                                           │
    │                                                                           │  │                                           │
@@ -1244,7 +1561,7 @@ exports[`payments with 1 accounts at 130x40 1`] = `
    │                                                                           │  │                                           │
    ╰───────────────────────────────────────────────────────────────────────────╯  ╰───────────────────────────────────────────╯
 
-   Total BRL 35.00  / filter  r reload  │  ? help  q quit                                                          ^K commands"
+   Total R$ 35,00  / filter  r reload  │  ? help  q quit                                                           ^K commands"
 `;
 
 exports[`customers with 1 accounts at 130x40 1`] = `
@@ -1359,59 +1676,59 @@ exports[`home with 1 accounts at 200x60 1`] = `
    → Review active account
    ╭─────────────────────────────────────────────╮ ╭────────────────────────────────────────────╮ ╭─────────────────────────────────────────────╮ ╭────────────────────────────────────────────╮
    │ 1 ⌂ Account                                 │ │ 2 ◈ Accounts                               │ │ 3 ≡ Payments                                │ │ 4 ≡ Customers                              │
-   │ BRL 12.00                                   │ │ 1 saved                                    │ │ 2 total                                     │ │ 1 total                                    │
+   │ R$ 12,00                                    │ │ 1 saved                                    │ │ 2 total                                     │ │ 1 total                                    │
    │ sandbox · pending                           │ │ Active: alpha                              │ │ 1 overdue                                   │ │ Sample customer                            │
    ╰─────────────────────────────────────────────╯ ╰────────────────────────────────────────────╯ ╰─────────────────────────────────────────────╯ ╰────────────────────────────────────────────╯
    ╭─────────────────────────────────────────────╮ ╭────────────────────────────────────────────╮ ╭─────────────────────────────────────────────╮
    │ 5 ❯ Pix                                     │ │ 6 ≡ Explorer                               │ │ 7 ↻ Sync                                    │
-   │ 25 operations                               │ │ 221 operations                             │ │ 2026-11-24                                  │
+   │ 25 operations                               │ │ 217 operations                             │ │ 24/11/2026                                  │
    │ 4 groups                                    │ │ 34 groups                                  │ │ API 3.0.0                                   │
    ╰─────────────────────────────────────────────╯ ╰────────────────────────────────────────────╯ ╰─────────────────────────────────────────────╯
    ╭─ Account health · alpha ───────────────────────────────────────────────────╮  ╭─ Payments by status ───────────────────────────────────────────────────────────────────────────────────────────╮
-   │ Balance   BRL 12.00                                                        │  │ STATUS      DISTRIBUTION     COUNT       AMOUNT                                                                │
-   │ Approval  ━━━━────  2/4 · 50%                                              │  │ PENDING                       0   BRL 0.00                                                                     │
-   │ Documents    ! PENDING                                                     │  │ RECEIVED    ━━━━━━━━━━━━      1   BRL 10.00                                                                    │
-   │ Commercial   ✓ APPROVED                                                    │  │ CONFIRMED                     0   BRL 0.00                                                                     │
-   │ Bank account ✓ APPROVED                                                    │  │ OVERDUE     ━━━━━━━━━━━━      1   BRL 25.00                                                                    │
-   │ General      ! PENDING                                                     │  │ REFUNDED                      0   BRL 0.00                                                                     │
-   │                                                                            │  │ All payments   2   BRL 35.00                                                                                   │
-   │                                                                            │  │                                                                                                                │
-   │                                                                            │  │                                                                                                                │
-   │                                                                            │  │                                                                                                                │
-   │                                                                            │  │                                                                                                                │
-   │                                                                            │  │                                                                                                                │
-   │                                                                            │  │                                                                                                                │
-   │                                                                            │  │                                                                                                                │
-   │                                                                            │  │                                                                                                                │
-   │                                                                            │  │                                                                                                                │
-   │                                                                            │  │                                                                                                                │
-   │                                                                            │  │                                                                                                                │
-   │                                                                            │  │                                                                                                                │
-   │                                                                            │  │                                                                                                                │
-   │                                                                            │  │                                                                                                                │
-   │                                                                            │  │                                                                                                                │
-   │                                                                            │  │                                                                                                                │
-   │                                                                            │  │                                                                                                                │
-   │                                                                            │  │                                                                                                                │
-   │                                                                            │  │                                                                                                                │
-   │                                                                            │  │                                                                                                                │
-   │                                                                            │  │                                                                                                                │
-   │                                                                            │  │                                                                                                                │
-   │                                                                            │  │                                                                                                                │
-   │                                                                            │  │                                                                                                                │
-   │                                                                            │  │                                                                                                                │
-   │                                                                            │  │                                                                                                                │
-   │                                                                            │  │                                                                                                                │
-   │                                                                            │  │                                                                                                                │
-   │                                                                            │  │                                                                                                                │
-   │                                                                            │  │                                                                                                                │
-   │                                                                            │  │                                                                                                                │
-   │                                                                            │  │                                                                                                                │
-   │                                                                            │  │                                                                                                                │
-   │                                                                            │  │                                                                                                                │
-   │                                                                            │  │                                                                                                                │
-   │                                                                            │  │                                                                                                                │
+   │ Balance   R$ 12,00                                                         │  │ STATUS      DISTRIBUTION     COUNT       AMOUNT                                                                │
+   │ Approval  ━━━━━━──  3/4 · 75%                                              │  │ PENDING                       0   R$ 0,00                                                                      │
+   │ Documents    ✓ APPROVED                                                    │  │ RECEIVED    ━━━━━━━━━━━━      1   R$ 10,00                                                                     │
+   │ Commercial   ✓ APPROVED                                                    │  │ CONFIRMED                     0   R$ 0,00                                                                      │
+   │ Bank account ✓ APPROVED                                                    │  │ OVERDUE     ━━━━━━━━━━━━      1   R$ 25,00                                                                     │
+   │ General      ! PENDING                                                     │  │ REFUNDED                      0   R$ 0,00                                                                      │
+   │                                                                            │  │ All payments   2   R$ 35,00                                                                                    │
    ╰────────────────────────────────────────────────────────────────────────────╯  ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+   ╭─ Latest payments ───────────────────────────────────────────────────────────────────────────╮ ╭─ Recent statement ──────────────────────────────────────────────────────────────────────────╮
+   │ 20/11/2026  Ada Silva                                             R$ 10,00      RECEIVED    │ │ 21/11/2026  Sale deposit                                                      R$ 9,25       │
+   │ 21/11/2026  Lia Lima                                              R$ 25,00      OVERDUE     │ ╰─────────────────────────────────────────────────────────────────────────────────────────────╯
+   ╰─────────────────────────────────────────────────────────────────────────────────────────────╯
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
    r reload  Enter open  │  ? help  q quit                                                                                                                                               ^K commands"
 `;
@@ -1479,10 +1796,73 @@ exports[`accounts with 1 accounts at 200x60 1`] = `
    1 account  a add  u default  t test  r rename  v reveal  d remove  │  ? help  q quit                                                                                                  ^K commands"
 `;
 
+exports[`account with 1 accounts at 200x60 1`] = `
+"   ▌ Asaasfy  v<VERSION>  c alpha · SANDBOX  › Account
+
+   ╭─ Identity ────────────────────────────────────────────────────────────────────────────────────╮ ╭─ Status ─────────────────────────────────────────────────────────────────────────────────────╮
+   │ Name      Sample business                                                                     │ │ Approval  ━━━━━━──  3/4 · 75%                                                                │
+   │ CNPJ/CPF  12.345.678/0001-90                                                                  │ │ Documents    ✓ APPROVED                                                                      │
+   │ Email     contact@example.test                                                                │ │ Commercial   ✓ APPROVED                                                                      │
+   │ Phone     (11) 98765-4321                                                                     │ │ Bank account ✓ APPROVED                                                                      │
+   │ Address   Main St, 10, Santos/SP, 11000-000                                                   │ │ General      ! PENDING                                                                       │
+   │ Site      example.test                                                                        │ │                                                                                              │
+   ╰───────────────────────────────────────────────────────────────────────────────────────────────╯ ╰──────────────────────────────────────────────────────────────────────────────────────────────╯
+   ╭─ Balance ─────────────────────────────────────────────────────────────────────────────────────╮ ╭─ Wallet ID ──────────────────────────────────────────────────────────────────────────────────╮
+   │ R$ 12,00                                                                                      │ │ sample-wallet                                                                                │
+   ╰───────────────────────────────────────────────────────────────────────────────────────────────╯ ╰──────────────────────────────────────────────────────────────────────────────────────────────╯
+   ╭─ Fees ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+   │ Pix                     R$ 0,00                                                                                                                                                                │
+   │ Bank slip               R$ 1,20                                                                                                                                                                │
+   │ Credit card (1x)        2,99% + R$ 0,30                                                                                                                                                        │
+   │ Credit card (2–6x)      3% + R$ 0,30                                                                                                                                                           │
+   │ Debit card              1%                                                                                                                                                                     │
+   │ TED transfer            R$ 3,00                                                                                                                                                                │
+   │ Pix transfer            R$ 1,00                                                                                                                                                                │
+   │ Message notification    R$ 0,10                                                                                                                                                                │
+   │ Free transfers / month  30                                                                                                                                                                     │
+   ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   alpha · sandbox  r reload  │  ? help  q quit                                                                                                                                          ^K commands"
+`;
+
 exports[`explorer with 1 accounts at 200x60 1`] = `
 "   ▌ Asaasfy  v<VERSION>  c alpha · SANDBOX  › Explorer
 
-   ╭─ Catalog · 221/221 ────────────────────────────────────────────────────────╮╭─ Operation ──────────────────────────────────────────────────────────────────────────────────────────────────────╮
+   ╭─ Catalog · 217/217 ────────────────────────────────────────────────────────╮╭─ Operation ──────────────────────────────────────────────────────────────────────────────────────────────────────╮
    │   Method Action                                                 Access    █││ GET /v3/myAccount/documents                                                                                      │
    │ account-documents · 5                                                     █││ Verificar documentos pendentes                                                                                   │
    │ ▌ GET    list                                                   ○ read    █││ Lista os documentos necessários para a aprovação cadastral da conta autenticada e retorna o \`onboardingUrl\`      │
@@ -1494,7 +1874,7 @@ exports[`explorer with 1 accounts at 200x60 1`] = `
    │   GET    get                                                    ○ read    █││                                                                                                                  │
    │   POST   create                                                 ! write   █││                                                                                                                  │
    │   GET    list                                                   ○ read    █││                                                                                                                  │
-   │   POST   simulate                                               ! write    ││                                                                                                                  │
+   │   POST   simulate                                               ! write   ▀││                                                                                                                  │
    │   PUT    configurations-update                                  ! write    ││                                                                                                                  │
    │   GET    configurations-get                                     ○ read     ││                                                                                                                  │
    │   GET    limits-get                                             ○ read     ││                                                                                                                  │
@@ -1546,20 +1926,20 @@ exports[`payments with 1 accounts at 200x60 1`] = `
 "   ▌ Asaasfy  v<VERSION>  c alpha · SANDBOX  › Payments
 
    ╭─ Payments · 2/2 ─────────────────────────────────────────────────────────────────────────────────────────────────────╮  ╭─ Payment details ────────────────────────────────────────────────────╮
-   │   Description                             ID                                      BRL Status                         │  │ Customer                                                             │
-   │ ▌ Invoice one                             p1                                    10.00 ✓ RECEIVED                     │  │ c1                                                                   │
-   │   Invoice two                             p2                                    25.00 ! OVERDUE                      │  │ Amount                                                               │
-   │                                                                                                                      │  │ BRL 10.00                                                            │
+   │   Description             Customer             Due date              Amount               Net Status                 │  │ Customer                                                             │
+   │ ▌ Invoice one             Ada Silva            20/11/2026          R$ 10,00           R$ 9,25 ✓ RECEIVED             │  │ Ada Silva                                                            │
+   │   BOLETO                  Lia Lima             21/11/2026          R$ 25,00          R$ 24,25 ! OVERDUE              │  │ Amount                                                               │
+   │                                                                                                                      │  │ R$ 10,00                                                             │
+   │                                                                                                                      │  │ Net                                                                  │
+   │                                                                                                                      │  │ R$ 9,25                                                              │
    │                                                                                                                      │  │ Due date                                                             │
-   │                                                                                                                      │  │ 2026-11-20                                                           │
+   │                                                                                                                      │  │ 20/11/2026                                                           │
    │                                                                                                                      │  │ Billing method                                                       │
    │                                                                                                                      │  │ PIX                                                                  │
    │                                                                                                                      │  │ Invoice URL                                                          │
    │                                                                                                                      │  │ https://example.test/invoices/p1                                     │
-   │                                                                                                                      │  │                                                                      │
-   │                                                                                                                      │  │                                                                      │
-   │                                                                                                                      │  │                                                                      │
-   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │ ID                                                                   │
+   │                                                                                                                      │  │ p1                                                                   │
    │                                                                                                                      │  │                                                                      │
    │                                                                                                                      │  │                                                                      │
    │                                                                                                                      │  │                                                                      │
@@ -1602,7 +1982,7 @@ exports[`payments with 1 accounts at 200x60 1`] = `
    │                                                                                                                      │  │                                                                      │
    ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯  ╰──────────────────────────────────────────────────────────────────────╯
 
-   Total BRL 35.00  / filter  r reload  │  ? help  q quit                                                                                                                                ^K commands"
+   Total R$ 35,00  / filter  r reload  │  ? help  q quit                                                                                                                                 ^K commands"
 `;
 
 exports[`customers with 1 accounts at 200x60 1`] = `

@@ -6,9 +6,10 @@
  * derived projects extend `SETTINGS_SCHEMA` and get validation, defaults and
  * automatic documentation in the `config` command help.
  */
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
+import { atomicWrite, withStorageLock } from "../asaas/storage.ts";
 import { manifest } from "../app/manifest.ts";
-import { paths, exists, ensureBaseDir } from "./paths.ts";
+import { paths, exists } from "./paths.ts";
 import { classifyFsError, error } from "../app/errors.ts";
 import { ExitCode } from "../app/exit-codes.ts";
 
@@ -117,16 +118,26 @@ export function readSettings(): Settings {
   return settings;
 }
 
-/** Writes settings.json with two-space indentation. */
+/** Mutate current settings synchronously under the vault lock. Return false to skip the write. */
+export function updateSettings(mutator: (current: Settings) => void | false | Settings): string {
+  return withStorageLock(() => {
+    const path = paths.settings();
+    const current = readSettings();
+    const replacement = mutator(current);
+    if (replacement !== false) {
+      try {
+        atomicWrite(path, `${JSON.stringify(replacement ?? current, null, 2)}\n`);
+      } catch (cause) {
+        throw classifyFsError(cause, ExitCode.CONFIG, `Failed to write ${path}`);
+      }
+    }
+    return path;
+  });
+}
+
+/** Replace the entire settings document with a private, atomically written file. */
 export function writeSettings(settings: Settings): string {
-  ensureBaseDir();
-  const path = paths.settings();
-  try {
-    writeFileSync(path, `${JSON.stringify(settings, null, 2)}\n`, { mode: 0o600 });
-  } catch (e) {
-    throw classifyFsError(e, ExitCode.CONFIG, `Failed to write ${path}`);
-  }
-  return path;
+  return updateSettings(() => settings);
 }
 
 /** Reads a value by dot path. Returns `undefined` when absent. */

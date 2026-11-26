@@ -73,12 +73,12 @@ TUI mostram a chave inteira.
 
 ## Subcontas BaaS
 
-A criação de subconta (`asaasfy subaccounts create`) devolve a chave de API
-da subconta uma única vez. Para operar a subconta pelo Asaasfy, cadastre essa
-chave como uma conta nomeada:
+A criação de subconta devolve a chave de API da subconta uma única vez. Use
+`--save-as` para o Asaasfy gravar essa chave direto no cofre, com o nome
+escolhido e o ambiente da conta que criou:
 
 ```bash
-asaasfy accounts add subconta-loja-1 --stdin
+asaasfy -a matriz subaccounts create --body @subconta.json --save-as subconta-loja-1 --yes
 ```
 
 As chaves de acesso de subcontas também são geridas por

@@ -14,7 +14,7 @@ import {
   convertValue,
   definitionOf,
   setPath,
-  writeSettings,
+  updateSettings,
   readSettings,
   getPath,
   removePath,
@@ -72,9 +72,11 @@ const set: Command = {
   run: (ctx) => {
     const [key, text] = ctx.args as [string, string];
     const value = convertValue(key, text);
-    const settings = readSettings();
-    setPath(settings, key, value);
-    const file = writeSettings(settings);
+    // Read, change and write inside the storage lock so concurrent
+    // processes (accounts use, other config set) never lose an update.
+    const file = updateSettings((settings) => {
+      setPath(settings, key, value);
+    });
     const unknownKey = definitionOf(key) === undefined;
     return {
       data: { key, value, file, unknownKey },
@@ -92,9 +94,13 @@ const unset: Command = {
   examples: [`${manifest.bin} config unset telemetry.enabled`],
   run: (ctx) => {
     const key = ctx.args[0] as string;
-    const settings = exists(paths.settings()) ? readSettings() : {};
-    const removed = removePath(settings, key);
-    if (removed) writeSettings(settings);
+    let removed = false;
+    if (exists(paths.settings())) {
+      updateSettings((settings) => {
+        removed = removePath(settings, key);
+        return removed ? undefined : false;
+      });
+    }
     return {
       data: { key, removed },
       text: () => (removed ? `${color.ok("✓")} ${key} removed` : `${color.warn("•")} ${key} was not stored`),

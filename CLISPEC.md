@@ -149,7 +149,7 @@ grava:
 | --- | --- |
 | `spec/asaas-openapi.json` | OpenAPI 3 único, com paths e schemas de todas as páginas |
 | `spec/catalog.json` | uma entrada por operação: id, grupo, command, método, path, parâmetros, corpo, respostas, texto da página, guias relacionados, flags de confirmação |
-| `spec/names.json` | nomes estáveis de grupo e command por `operationId`, editáveis à mão e preservados entre sincronizações |
+| `spec/names.json` | nomes estáveis de grupo e command por `operationId`, aliases das rotas fundidas, exceções de confirmação e avisos aceitos; editável à mão e preservado entre sincronizações |
 | `spec/sync-report.json` e `spec/CHANGES.md` | operações novas, removidas e alteradas na última sincronização |
 | `skills/asaasfy/references/api/<group>.md` | referência completa do grupo, gerada do catálogo |
 | `skills/asaasfy/references/guias/<slug>.md` | guias oficiais em português, convertidos para Markdown limpo |
@@ -172,15 +172,22 @@ As skills ficam em `skills/` e são instaladas com
 
 | Spec | Status | Assunto |
 | --- | --- | --- |
-| [0001](specs/0001-catalogo-multiconta-tui-mcp.md) | in-progress | guarda-chuva da 0.1.0 e contrato do catálogo |
+| [0001](specs/0001-catalogo-multiconta-tui-mcp.md) | done | guarda-chuva da 0.1.0 e contrato do catálogo |
 | [0002](specs/0002-sincronizacao-documentacao.md) | done | sincronização com a documentação do Asaas |
 | [0003](specs/0003-contas-e-cliente-http.md) | done | contas nomeadas e cliente HTTP |
 | [0004](specs/0004-commands-gerados.md) | done | commands gerados do catálogo e família `api` |
 | [0005](specs/0005-mcp.md) | done | servidor MCP |
 | [0006](specs/0006-tui.md) | done | TUI: Home, conta, contas, listas e explorador |
-| [0007](specs/0007-skills.md) | in-progress | skills `asaasfy` e `asaasfy-sync` |
+| [0007](specs/0007-skills.md) | done | skills `asaasfy` e `asaasfy-sync` |
+| [0008](specs/0008-acabamento-0-2-0.md) | done | acabamento da 0.2.0: segurança, saída legível, TUI com dados reais |
 
 ## Notes
+
+- A tela `accounts` revela a chave só pela tecla `v`, em diálogo; é a única
+  exceção à regra de segredos (spec 0008).
+- O Explorer confirma toda escrita, além das operações marcadas com
+  `confirm` no catálogo.
+- Temas da TUI: só os slots ANSI do terminal, sem `night` e `day`.
 
 - Commands, options e chaves JSON em inglês; textos de ajuda, TUI e skills em
   português, como nos demais binários Termfy da Promovaweb.

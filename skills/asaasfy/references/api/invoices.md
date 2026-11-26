@@ -509,6 +509,8 @@ Nenhum.
 
 Tool MCP `asaas_invoices` com `operation: "cancel"`.
 
+**Exige confirmação.** Use `--yes` no CLI ou `confirm: true` no MCP.
+
 Solicita o cancelamento de uma Nota Fiscal de Serviço (NFS-e).
 
 O cancelamento junto à prefeitura depende das regras do município e do estado atual da nota. Antes da operação, consulte `supportsCancellation` em [Listar configurações municipais](https://docs.asaas.com/reference/listar-configuracoes-municipais) para verificar se a prefeitura permite cancelamento automático via integração.

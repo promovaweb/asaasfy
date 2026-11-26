@@ -123,9 +123,21 @@ sem o conteúdo das chaves.
 
 Sem `--from-env`, se a chave anterior veio da variável, remova essa variável
 do shell após a rotação: `unset {{BIN}}_MASTER_KEY`. Ela tem prioridade sobre
-o arquivo nas próximas execuções. Não execute gravações no cofre durante a
-rotação. Os dois arquivos são preparados antes da substituição; falhas de
+o arquivo nas próximas execuções. A rotação e as demais gravações do cofre usam o mesmo lock entre processos. Os dois arquivos são preparados antes da substituição; falhas de
 gravação comuns restauram a chave anterior por substituição atômica. Se essa
 restauração também falhar, os arquivos de recuperação ficam na pasta
 `.rotate-*` indicada pelo erro; a cópia `previous.key` mantém permissão 0600. Como são dois arquivos, uma
 interrupção do processo entre as substituições exige recuperação de backup.
+
+### Transporte e paginação do Asaas
+
+| Configuração | Comportamento |
+| --- | --- |
+| `ASAASFY_API_BASE` | Substitui a base de sandbox e produção. Aceita HTTPS ou HTTP em `127.0.0.1` e `localhost`, inclusive com porta. |
+| `api.maxPages` | Limite de páginas por execução de `--all`. O padrão é 100. Para ajustá-lo, use por exemplo `asaasfy config set api.maxPages 50`. |
+
+O cliente recusa o envio autenticado quando o diagnóstico
+`BUN_CONFIG_VERBOSE_FETCH` está ativo. A paginação encerra com erro ao
+atingir o limite com páginas restantes ou receber uma página sem avanço.
+Uma chave com prefixo de sandbox ou produção exige o ambiente correspondente.
+`credentials status` sinaliza erro se o cofre estiver ilegível ou faltar a chave.

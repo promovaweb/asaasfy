@@ -78,7 +78,7 @@
 | `asaasfy payment-links images-delete` | DELETE | `/v3/paymentLinks/{paymentLinkId}/images/{imageId}` | Remove uma imagem vinculada a um Link de Pagamento. | sim |
 | `asaasfy payment-links images-set-main` | PUT | `/v3/paymentLinks/{paymentLinkId}/images/{imageId}/setAsMain` | Define uma imagem já vinculada a um Link de Pagamento como imagem principal. | não |
 | `asaasfy checkouts create` | POST | `/v3/checkouts` | Cria um novo Checkout Asaas para disponibilizar uma página de pagamento hospedada pelo Asaas. | não |
-| `asaasfy checkouts cancel` | POST | `/v3/checkouts/{id}/cancel` | Cancela um Checkout pelo ID. | não |
+| `asaasfy checkouts cancel` | POST | `/v3/checkouts/{id}/cancel` | Cancela um Checkout pelo ID. | sim |
 | `asaasfy credit-card tokenize` | POST | `/v3/creditCard/tokenizeCreditCard` | Cria um token para reutilizar um cartão de crédito em transações futuras do mesmo cliente, sem realizar uma cobrança. | não |
 | `asaasfy credit-card pre-authorization-config-update` | POST | `/v3/creditCard/preAuthorization/config` | Salva ou atualiza a quantidade de dias de validade das novas pré-autorizações de cartão de crédito da conta. | não |
 | `asaasfy credit-card pre-authorization-config-get` | GET | `/v3/creditCard/preAuthorization/config` | Recupera a configuração vigente do prazo de expiração das pré-autorizações de cartão de crédito da conta. | não |
@@ -121,13 +121,13 @@
 | `asaasfy payment-dunnings partial-payments-list` | GET | `/v3/paymentDunnings/{id}/partialPayments` | Retorna uma lista paginada com os pagamentos recebidos por meio da renegociação da dívida. | não |
 | `asaasfy payment-dunnings eligible-payments-list` | GET | `/v3/paymentDunnings/paymentsAvailableForDunning` | Retorna uma lista paginada de cobranças possíveis de negativação em conjunto com uma simulação de valores para cada tipo de negativação. | não |
 | `asaasfy payment-dunnings documents-upload` | POST | `/v3/paymentDunnings/{id}/documents` | Permite o reenvio dos documentos de uma negativação em caso de negação. | não |
-| `asaasfy payment-dunnings cancel` | POST | `/v3/paymentDunnings/{id}/cancel` | Permite o cancelamento de uma negativação. | não |
+| `asaasfy payment-dunnings cancel` | POST | `/v3/paymentDunnings/{id}/cancel` | Permite o cancelamento de uma negativação. | sim |
 | `asaasfy invoices create` | POST | `/v3/invoices` | Cria uma Nota Fiscal de Serviço (NFS-e) e agenda sua emissão para a data informada em `effectiveDate`. | não |
 | `asaasfy invoices list` | GET | `/v3/invoices` | Lista as notas fiscais cadastradas na conta conforme os filtros informados. | não |
 | `asaasfy invoices update` | PUT | `/v3/invoices/{id}` | Atualiza os dados de uma Nota Fiscal de Serviço (NFS-e) ainda não emitida. | não |
 | `asaasfy invoices get` | GET | `/v3/invoices/{id}` | Recupera os dados de uma Nota Fiscal de Serviço (NFS-e) pelo ID. | não |
 | `asaasfy invoices authorize` | POST | `/v3/invoices/{id}/authorize` | Antecipa o processamento de emissão de uma Nota Fiscal de Serviço (NFS-e) já agendada. | não |
-| `asaasfy invoices cancel` | POST | `/v3/invoices/{id}/cancel` | Solicita o cancelamento de uma Nota Fiscal de Serviço (NFS-e). | não |
+| `asaasfy invoices cancel` | POST | `/v3/invoices/{id}/cancel` | Solicita o cancelamento de uma Nota Fiscal de Serviço (NFS-e). | sim |
 | `asaasfy fiscal-info municipal-options-list` | GET | `/v3/fiscalInfo/municipalOptions` | Recupera as exigências fiscais do município vinculado ao CNPJ da conta para emissão de Nota Fiscal de Serviço (NFS-e). | não |
 | `asaasfy fiscal-info update` | POST | `/v3/fiscalInfo/` | Cria ou atualiza as informações fiscais da conta utilizadas na emissão de Nota Fiscal de Serviço (NFS-e). | não |
 | `asaasfy fiscal-info get` | GET | `/v3/fiscalInfo/` | Recupera as informações fiscais atualmente cadastradas na conta. | não |
@@ -193,15 +193,13 @@
 | `asaasfy my-account delete` | DELETE | `/v3/myAccount/` | Encerra definitivamente a subconta BaaS autenticada. | sim |
 | `asaasfy my-account opening-permission-get` | GET | `/v3/myAccount/accountOpeningPermission/` | Retorna a situação da consulta mais recente ao BC Protege+. | não |
 | `asaasfy my-account opening-permission-query` | POST | `/v3/myAccount/accountOpeningPermission/query` | Solicita uma nova consulta ao BC Protege+. | não |
-| `asaasfy my-account bc-protege-status` | GET | `/v3/myAccount/accountOpeningPermission/` | Returns the status of the most recent BC Protege+ query. | não |
-| `asaasfy my-account bc-protege-query` | POST | `/v3/myAccount/accountOpeningPermission/query` | Requests a new query to BC Protege+. | não |
 | `asaasfy webhooks create` | POST | `/v3/webhooks` | Cria um novo Webhook na conta Asaas autenticada para enviar notificações dos eventos configurados à URL informada. | não |
 | `asaasfy webhooks list` | GET | `/v3/webhooks` | Endpoint para listar todos os Webhooks cadastrados na sua conta. | não |
 | `asaasfy webhooks get` | GET | `/v3/webhooks/{id}` | Este endpoint recupera um único webhook de acordo com o ID informado. | não |
 | `asaasfy webhooks update` | PUT | `/v3/webhooks/{id}` | Utilize este endpoint para atualizar informações de um webhook já cadastrado. | não |
 | `asaasfy webhooks delete` | DELETE | `/v3/webhooks/{id}` | Este endpoint remove um webhook. | sim |
 | `asaasfy webhooks remove-backoff` | POST | `/v3/webhooks/{id}/removeBackoff` | Utilize este endpoint para remover a penalização de todos os webhooks penalizados de uma configuração. | não |
-| `asaasfy subaccounts create` | POST | `/v3/accounts` | Cria uma nova subconta vinculada à conta-pai autenticada. | não |
+| `asaasfy subaccounts create` | POST | `/v3/accounts` | Cria uma nova subconta vinculada à conta-pai autenticada. | sim |
 | `asaasfy subaccounts resend-activation-link` | POST | `/v3/accounts/{id}/resendActivationLink` | Reenvia o link de redefinição de senha da subconta não-BaaS. | não |
 | `asaasfy subaccounts list` | GET | `/v3/accounts` | Lista as subcontas vinculadas à conta Asaas autenticada conforme os filtros informados. | não |
 | `asaasfy subaccounts get` | GET | `/v3/accounts/{id}` | Recupera os dados de uma subconta vinculada à conta Asaas autenticada pelo ID. | não |
@@ -220,6 +218,18 @@
 | `asaasfy sandbox force-overdue` | POST | `/v3/sandbox/payment/{id}/overdue` | Esse endpoint força o vencimento de uma cobrança no ambiente sandbox. | não |
 | `asaasfy sandbox confirm-payment-refund` | POST | `/v3/sandbox/payment/{id}/refund/confirm` | Esse endpoint confirma o estorno pendente de uma cobrança de boleto ou Pix no ambiente sandbox. | sim |
 | `asaasfy sandbox fail-payment-refund` | POST | `/v3/sandbox/payment/{id}/refund/fail` | Esse endpoint simula a falha do estorno pendente de uma cobrança de boleto ou Pix no ambiente sandbox. | não |
-| `asaasfy sandbox confirm-refund` | POST | `/v3/sandbox/payment/{id}/refund/confirm` | This endpoint confirms the pending refund of a bank slip or Pix charge in the sandbox environment. | sim |
-| `asaasfy sandbox fail-refund` | POST | `/v3/sandbox/payment/{id}/refund/fail` | This endpoint simulates the failure of the pending refund of a bank slip or Pix charge in the sandbox environment. | não |
 | `asaasfy receivables contractual-effect-restrictions-get` | GET | `/v3/payments/{id}/contractualEffectRestrictions` | Recupera os efeitos de contrato que estão bloqueando a antecipação de uma cobrança pelo ID. | não |
+
+## Aliases preservados
+
+O Asaas publica algumas rotas em duas páginas. O catálogo mantém uma
+operação canônica por rota (método e path) e registra o id antigo e o
+command antigo em `aliases`, para que o histórico de quem já usa o
+catálogo continue rastreável.
+
+| Id antigo | Command antigo | Operação canônica |
+| --- | --- | --- |
+| `check-bc-protege-status` | `asaasfy my-account bc-protege-status` | `asaasfy my-account opening-permission-get` (`verificar-situacao-do-bc-protege`) |
+| `confirm-refund` | `asaasfy sandbox confirm-refund` | `asaasfy sandbox confirm-payment-refund` (`confirmar-estorno`) |
+| `fail-refund` | `asaasfy sandbox fail-refund` | `asaasfy sandbox fail-payment-refund` (`falhar-estorno`) |
+| `request-new-bc-protege-query` | `asaasfy my-account bc-protege-query` | `asaasfy my-account opening-permission-query` (`solicitar-nova-consulta-ao-bc-protege`) |

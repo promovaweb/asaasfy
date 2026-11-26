@@ -2,6 +2,63 @@
 
 Formato baseado em Keep a Changelog. Versões seguem SemVer.
 
+## [0.2.0] - 2026-11-26
+
+Acabamento depois do primeiro uso com conta real e de uma auditoria
+independente com 27 achados.
+
+### Segurança
+
+- O transporte desliga o diagnóstico HTTP do Bun e recusa enviar a chave
+  com `BUN_CONFIG_VERBOSE_FETCH` ativo.
+- Plano, dry-run, erros e respostas MCP ocultam número, CCV e token de
+  cartão e outros segredos por caminho; taxas públicas de cartão continuam
+  visíveis.
+- `ASAASFY_API_BASE` só aceita HTTPS ou HTTP em loopback.
+- Cofre e settings gravam com trava entre processos e substituição
+  atômica; cadastros simultâneos não perdem contas.
+
+### Corrigido
+
+- `invoices cancel`, `checkouts cancel`, `payment-dunnings cancel` e
+  `subaccounts create` (que cobra taxa) pedem confirmação. O sync aplica a
+  regra de confirmação às operações novas e falha se uma rota de dinheiro
+  ficar sem ela.
+- Resposta 200 com JSON inválido deixa de contar como sucesso ou como conta
+  verificada.
+- `--all` para em página repetida e respeita `api.maxPages` (padrão 100).
+- Prefixo da chave contraditório com `--environment` é recusado.
+- `credentials status` informa cofre ilegível em vez de vazio.
+- A tela Account contava o id do status como aprovação (2/4 no lugar de 3/4).
+
+### Alterado
+
+- Catálogo com uma operação por rota: 217 operações, com os quatro nomes
+  antigos de páginas duplicadas mantidos como aliases.
+- Nove listagens ganharam `--all`, `--offset` e `--limit`, entre elas
+  `transfers list`.
+- Saída em texto legível: listas em tabela com colunas por grupo, objetos em
+  seções, valores em `R$ 129,90` e datas em `26/11/2026`; `account info`
+  com identidade formatada, status com medidor e taxas em tabela.
+- `account info` mostra as seções que vieram quando uma delas falha.
+- Validação de obrigatórios, tipos e enums antes do envio, com exit 12 e a
+  lista de problemas.
+- Busca MCP resumida e paginada (20 por padrão) e descrições das tools com
+  método, path, resumo e confirmação de cada operação.
+- TUI: tela Account em blocos, Home com últimas cobranças e extrato, nomes
+  de cliente nas cobranças, detalhe por Enter em terminais estreitos, ícones
+  com reserva ASCII e valores em R$.
+
+### Adicionado
+
+- `--save-as <nome>` em `subaccounts create` (e `saveAs` no MCP) grava a
+  chave da subconta criada no cofre sem mostrá-la.
+- Help global com `-a, --account` e exemplos do Asaasfy; exemplo mínimo e
+  sugestão de command parecido no help dos commands gerados.
+- Completion com nomes de conta e ids de operação.
+- `skills:check` confere também as skills `asaasfy` e `asaasfy-sync`.
+- Sync com nova tentativa em falha de rede e relatório parcial.
+
 ## [0.1.0] - 2026-11-26
 
 Primeira versão do Asaasfy, com a API do Asaas no CLI, na TUI e no MCP.

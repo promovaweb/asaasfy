@@ -11,6 +11,9 @@
 | 4 | `CREDENTIALS` | cofre ilegível, chave mestra ausente ou inválida, conta inexistente | conferir `ASAASFY_MASTER_KEY` (64 hex) ou `~/.asaasfy/master.key`; `asaasfy accounts list` |
 | 5 | `NETWORK_OR_API` | rede fora ou resposta inesperada | repetir; conferir conexão |
 | 6 | `NOT_FOUND` | recurso não existe (404) | conferir o id e a conta: o recurso pode estar em outra conta ou ambiente |
+| 7 | `PERMISSION` | sem permissão para ler ou gravar `~/.asaasfy/` | conferir dono e modo da pasta |
+| 8 | `NO_TTY` | `asaasfy tui` fora de um terminal interativo | usar o CLI ou o MCP; `asaasfy` sem argumentos fora de TTY sai com 2 |
+| 9 | `MCP` | o servidor MCP não subiu ou perdeu o stdio | conferir a configuração do cliente (`instalacao.md`) |
 | 10 | `CONFIRMATION_REQUIRED` | operação marcada sem `--yes` ou `confirm` | mostrar o plano à pessoa e repetir com a confirmação aprovada |
 | 11 | `AUTHENTICATION` | chave recusada (401/403) | `asaasfy accounts test <conta>`; ver ambiente da chave |
 | 12 | `VALIDATION` | dados rejeitados (400/422) | ler as descrições do Asaas; conferir campos obrigatórios e enums em `api/<grupo>.md` |

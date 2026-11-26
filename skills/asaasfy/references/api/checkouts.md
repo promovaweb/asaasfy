@@ -129,6 +129,8 @@ Nenhum.
 
 Tool MCP `asaas_checkouts` com `operation: "cancel"`.
 
+**Exige confirmação.** Use `--yes` no CLI ou `confirm: true` no MCP.
+
 Cancela um Checkout pelo ID.
 
 Use esta operação quando a jornada de pagamento precisar ser encerrada antes da expiração do Checkout.

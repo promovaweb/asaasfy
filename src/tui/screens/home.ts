@@ -1,15 +1,16 @@
 /** Responsive module menu with live summaries from the selected Asaas account. */
+import { formatMoney, formatDate } from "../../cli/render.ts";
 import { BoxRenderable, TextRenderable, t } from "@opentui/core";
 import { listAccounts } from "../../asaas/accounts.ts";
 import { catalog, describeOperation } from "../../asaas/catalog.ts";
 import { executeOperation } from "../../asaas/execute.ts";
 import { accountFiles, clear, connection, line, reload } from "../domain.ts";
 import {
-  brl,
   homeSummary,
   paymentStates,
   type PaymentAmount,
 } from "../home-summary.ts";
+import { recentActivity } from "../recent-activity.ts";
 import { clickable } from "../pointer.ts";
 import { shortcutBadge } from "../icons.ts";
 import type { Screen, ScreenContext } from "../screen.ts";
@@ -52,6 +53,7 @@ export function createHome(): Screen {
   let cards: BoxRenderable[] = [],
     summaries: TextRenderable[] = [];
   let secondary: TextRenderable[] = [];
+  let activity: ReturnType<typeof recentActivity>;
   let dashboard: ReturnType<typeof homeSummary> | undefined;
   let next: TextRenderable;
   const select = (ctx: ScreenContext, i: number) => {
@@ -174,6 +176,8 @@ export function createHome(): Screen {
         dashboard = homeSummary(ctx, connection(ctx).name);
         root.add(dashboard.root);
       }
+      activity = available ? recentActivity(ctx) : undefined;
+      if (activity) root.add(activity.root);
       select(ctx, index);
       return root;
     },
@@ -197,7 +201,7 @@ export function createHome(): Screen {
         catalog.operations.filter((op) => op.group.startsWith("pix")).length +
           " operations",
         catalog.operations.length + " operations",
-        catalog.syncedAt.slice(0, 10),
+        formatDate(catalog.syncedAt.slice(0, 10)),
       ];
       summaries.forEach((node, i) => {
         node.content = available || i === 1 ? values[i]! : "○ Locked";
@@ -242,11 +246,12 @@ export function createHome(): Screen {
           : undefined;
       }
       await Promise.all([
+        activity?.load(name, () => generation === current),
         load("recuperar-saldo-da-conta").then((row) => {
           if (current !== generation) return;
           const text =
             typeof row?.balance === "number"
-              ? brl(row.balance)
+              ? formatMoney(row.balance)
               : "✗ Balance unavailable";
           summaries[0]!.content = text;
           if (dashboard) dashboard.balance.content = "Balance   " + text;

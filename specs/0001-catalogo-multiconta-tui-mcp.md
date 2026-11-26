@@ -1,6 +1,6 @@
 # 0001 — Catálogo sincronizado, multiconta, commands gerados, TUI, MCP e skills
 
-Status: in-progress
+Status: done
 Role: guarda-chuva da 0.1.0; o trabalho se divide nas specs 0002 a 0007
 
 ## Goal
@@ -180,7 +180,7 @@ command por operação; screens `home`, `account`, `accounts`, `payments`,
 - [x] [0004](0004-commands-gerados.md) commands gerados e família `api`
 - [x] [0005](0005-mcp.md) servidor MCP
 - [x] [0006](0006-tui.md) TUI
-- [ ] [0007](0007-skills.md) skills `asaasfy` e `asaasfy-sync`
+- [x] [0007](0007-skills.md) skills `asaasfy` e `asaasfy-sync`
 - [x] Docs embutidas, README, CONTRIBUTING, CHANGELOG
 - [x] `bun run validate` verde
 

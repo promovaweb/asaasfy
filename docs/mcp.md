@@ -132,3 +132,18 @@ Em `asaas_payments`, use `operation: "list"` e `query: {"paymentDate[ge]":"2026-
 | `asaas_account_documents` | Envio de documentos para contas BaaS |
 | `asaas_sandbox` | Ações em sandbox |
 | `asaas_receivables` | Registro de Recebíveis |
+
+### Descoberta e execução no Asaas
+
+| Tool | Argumento ou resultado |
+| --- | --- |
+| `asaas_operations_search` | `offset` começa em zero. `limit` aceita de 1 a 100 e tem padrão 20. Cada item traz `id`, `group`, `command`, `method`, `path`, `summary` e `confirm`. |
+| `asaas_operation_describe` | Devolve o contrato completo da operação escolhida. |
+| `asaas_subaccounts` | Com `operation: "create"`, `saveAs` guarda a chave emitida no cofre sob um nome novo. A resposta traz `saved` e metadados da conta no ambiente da conta criadora. |
+| `account_info` | Uma seção com falha volta como `null`, com código, nome e mensagem em `errors`. Quando todas falham, a tool marca `isError`. |
+
+A descrição de cada grupo lista os commands com método, rota, resumo e
+indicação de confirmação. O executor valida os campos antes do dry-run e
+da chamada. O plano mascara credenciais e dados de cartão. Se a criação
+da subconta for confirmada e a gravação da chave falhar, confira a
+subconta criada antes de tentar novamente.

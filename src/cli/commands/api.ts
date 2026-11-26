@@ -1,7 +1,9 @@
 /** Catalog discovery, operation dispatch and free-form HTTP requests. */
 import { error } from "../../app/errors.ts";
-import { describeOperation, searchOperations } from "../../asaas/catalog.ts";
+import { describeOperation, searchOperations, type Operation } from "../../asaas/catalog.ts";
 import { executeOperation, executeRequest } from "../../asaas/execute.ts";
+import { blocks, color, section, table } from "../format.ts";
+import { label } from "../render.ts";
 import type { Command } from "../registry.ts";
 import {
   bodyOption,
@@ -19,10 +21,70 @@ async function record(input?: string) {
     throw error.usage("Expected a JSON object.");
   return data as Record<string, unknown>;
 }
+
+function parameters(title: string, fields: Operation["pathParams"]): string | undefined {
+  if (!fields.length) return undefined;
+  return blocks(
+    section(title),
+    table(
+      fields.map((field) => [
+        `${field.name}${field.required ? " *" : ""}`,
+        [
+          field.description || label(field.name),
+          field.type ? color.dim(`(${field.type})`) : "",
+          field.enum?.length ? color.dim(`Values: ${field.enum.join(", ")}.`) : "",
+        ]
+          .filter(Boolean)
+          .join(" "),
+      ]),
+    ),
+  );
+}
+
+/** Renders a catalog contract as sections instead of raw JSON. */
+export function operationText(op: Operation): string {
+  const responses = Array.isArray(op.responses)
+    ? op.responses
+        .map((item) => item as { status?: string | number; description?: string; schemaRef?: string | null })
+        .map((item) => [
+          String(item.status ?? ""),
+          [item.description ?? "", item.schemaRef ? `→ ${item.schemaRef}` : ""].filter(Boolean).join(" "),
+        ] as [string, string])
+    : [];
+  const behavior = [
+    op.paginated ? "Accepts --offset, --limit and --all." : "",
+    op.confirm ? "Requires --yes to run; without it the plan is printed and the command exits with 10." : "",
+    op.deprecated ? "Deprecated in the Asaas reference." : "",
+    `Any operation also runs as ${color.code("--dry-run")} to print the request first.`,
+  ].filter(Boolean);
+  const summary = (op.description ?? "")
+    .split(/\n\s*\n/)
+    .map((paragraph) => paragraph.trim())
+    .find(
+      (paragraph) =>
+        paragraph.length > 0 &&
+        !paragraph.startsWith("#") &&
+        !paragraph.startsWith("*") &&
+        !paragraph.startsWith("[") &&
+        paragraph !== op.summary,
+    );
+  return blocks(
+    `${color.strong(`${op.group} ${op.command}`)} ${color.dim(`· ${op.id}`)}\n${op.method} ${op.path}\n${op.summary || op.title}`,
+    summary && summary !== op.summary ? summary : undefined,
+    parameters("Path parameters", op.pathParams),
+    parameters("Query parameters", op.queryParams),
+    parameters("Body fields", op.requestBody?.fields ?? []),
+    responses.length ? blocks(section("Responses"), table(responses)) : undefined,
+    blocks(section("Behavior"), behavior.map((item) => `  ${item}`).join("\n")),
+    [op.docUrl, color.dim("Whole page and schemas in --json.")].filter(Boolean).join("  "),
+  );
+}
+
 const operation = {
   name: "operation",
   description: "Catalog operation id.",
   required: true,
+  completion: "operations",
 };
 export const apiCommand: Command = {
   name: "api",
@@ -43,6 +105,7 @@ export const apiCommand: Command = {
             o.group as string,
             o.method as string,
           ),
+          { columns: "operations" },
         ),
     },
     {
@@ -58,7 +121,10 @@ export const apiCommand: Command = {
           description: "CLI command when the first argument is a group.",
         },
       ],
-      run: ({ args }) => result(describeOperation(args.join(" "))),
+      run: ({ args }) => {
+        const found = describeOperation(args.join(" "));
+        return { data: found, text: () => operationText(found) };
+      },
     },
     {
       name: "call",

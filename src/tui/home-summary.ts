@@ -1,5 +1,6 @@
 /** Account health and payment distribution below the Home module grid. */
 import { BoxRenderable, TextAttributes } from "@opentui/core";
+import { formatMoney } from "../cli/render.ts";
 import { clear, line, section } from "./domain.ts";
 import type { ScreenContext } from "./screen.ts";
 
@@ -12,15 +13,46 @@ export const paymentStates = [
 ] as const;
 export type PaymentAmount = { quantity: number; value: number };
 
-/** Consistent currency display for balance, groups and unfiltered totals. */
-export function brl(value: number) {
-  return (
-    "BRL " +
-    value.toLocaleString("en-US", {
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2,
-    })
+
+/** Render the four documented approval states and their shared denominator. */
+export function renderApprovals(
+  ctx: ScreenContext,
+  approvals: BoxRenderable,
+  data: Record<string, unknown>,
+) {
+  const fields = [
+    ["Documents", "documentation"],
+    ["Commercial", "commercialInfo"],
+    ["Bank account", "bankAccountInfo"],
+    ["General", "general"],
+  ] as const;
+  const approved = fields.filter(([, key]) => data[key] === "APPROVED").length;
+  approvals.add(
+    line(
+      ctx,
+      "Approval  " +
+        "━".repeat(approved * 2) +
+        "─".repeat((4 - approved) * 2) +
+        "  " +
+        approved +
+        "/4 · " +
+        approved * 25 +
+        "%",
+      ctx.theme.accent,
+    ),
   );
+  for (const [label, key] of fields) {
+    const value = String(data[key] ?? "UNKNOWN");
+    const ok = value === "APPROVED",
+      rejected = value === "REJECTED";
+    approvals.add(
+      line(
+        ctx,
+        label.padEnd(13) + (ok ? "✓ " : rejected ? "✗ " : "! ") + value,
+        ok ? ctx.theme.ok : rejected ? ctx.theme.error : ctx.theme.warn,
+      ),
+    );
+  }
 }
 
 /** Mount two coordinated panels. Updating one section preserves the other. */
@@ -29,7 +61,8 @@ export function homeSummary(ctx: ScreenContext, name: string) {
     flexDirection: "row",
     gap: 2,
     minHeight: 0,
-    flexGrow: 1,
+    height: 9,
+    flexShrink: 1,
   });
   const health = section(ctx, "Account health · " + name);
   health.width = "40%";
@@ -56,41 +89,7 @@ export function homeSummary(ctx: ScreenContext, name: string) {
     finance,
     showApprovals(data: Record<string, unknown>) {
       clear(approvals);
-      const fields = [
-        ["Documents", "documentation"],
-        ["Commercial", "commercialInfo"],
-        ["Bank account", "bankAccountInfo"],
-        ["General", "general"],
-      ] as const;
-      const approved = fields.filter(
-        ([, key]) => data[key] === "APPROVED",
-      ).length;
-      approvals.add(
-        line(
-          ctx,
-          "Approval  " +
-            "━".repeat(approved * 2) +
-            "─".repeat((4 - approved) * 2) +
-            "  " +
-            approved +
-            "/4 · " +
-            approved * 25 +
-            "%",
-          ctx.theme.accent,
-        ),
-      );
-      for (const [label, key] of fields) {
-        const value = String(data[key] ?? "UNKNOWN");
-        const ok = value === "APPROVED",
-          rejected = value === "REJECTED";
-        approvals.add(
-          line(
-            ctx,
-            label.padEnd(13) + (ok ? "✓ " : rejected ? "✗ " : "! ") + value,
-            ok ? ctx.theme.ok : rejected ? ctx.theme.error : ctx.theme.warn,
-          ),
-        );
-      }
+      renderApprovals(ctx, approvals, data);
     },
     showPayments(
       groups: (PaymentAmount | undefined)[],
@@ -121,13 +120,13 @@ export function homeSummary(ctx: ScreenContext, name: string) {
           "━".repeat(length).padEnd(14) +
           String(row?.quantity ?? "—").padStart(5) +
           "   " +
-          (row ? brl(row.value) : "✗ unavailable");
+          (row ? formatMoney(row.value) : "✗ unavailable");
         finance.add(line(ctx, text, color));
       });
       const totals = line(
         ctx,
         total
-          ? "All payments   " + total.quantity + "   " + brl(total.value)
+          ? "All payments   " + total.quantity + "   " + formatMoney(total.value)
           : "✗ Payment total unavailable",
         ctx.theme.textStrong,
       );

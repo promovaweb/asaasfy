@@ -1,6 +1,6 @@
 # 0007 — Skills `asaasfy` e `asaasfy-sync`
 
-Status: in-progress
+Status: done
 Parent: [0001](0001-catalogo-multiconta-tui-mcp.md)
 Depends on: [0002](0002-sincronizacao-documentacao.md), [0005](0005-mcp.md)
 
@@ -28,7 +28,7 @@ API, e a manter o projeto sincronizado com a documentação.
 
 - [x] SKILL.md e referências manuais da `asaasfy`
 - [x] SKILL.md da `asaasfy-sync`
-- [ ] `skills:check` reconhece as skills do projeto
+- [x] `skills:check` reconhece as skills do projeto
 
 ## Tests
 

@@ -36,6 +36,19 @@ export function registerAsaas({ server, catalog: registry }: Registrar) {
       ),
       inputSchema: {
         account,
+        offset: z
+          .number()
+          .int()
+          .nonnegative()
+          .default(0)
+          .describe("Skip this many matching operations."),
+        limit: z
+          .number()
+          .int()
+          .min(1)
+          .max(100)
+          .default(20)
+          .describe("Maximum results per page (1–100)."),
         search: z.string().optional().describe("Search words."),
         group: z.string().optional().describe("Group slug."),
         method: z.string().optional().describe("HTTP method."),
@@ -44,7 +57,12 @@ export function registerAsaas({ server, catalog: registry }: Registrar) {
     },
     (args) =>
       reply(() => ({
-        operations: searchOperations(args.search, args.group, args.method),
+        operations: searchOperations(args.search, args.group, args.method)
+          .slice(args.offset, args.offset + args.limit)
+          .map(({ title, ...fields }) => ({
+            ...fields,
+            summary: describeOperation(fields.id).summary || title,
+          })),
       })),
   );
   server.registerTool(
@@ -92,7 +110,16 @@ export function registerAsaas({ server, catalog: registry }: Registrar) {
       {
         description: metadata(
           name,
-          "Run an Asaas operation in " + group.slug + ".",
+          ops
+            .map((op) =>
+              [
+                op.command,
+                op.method + " " + op.path,
+                (op.summary || op.title).replace(/\s+/g, " ").slice(0, 100),
+                ...(op.confirm || op.method === "DELETE" ? ["(confirm)"] : []),
+              ].join(" · "),
+            )
+            .join("\n"),
         ),
         annotations: {
           destructiveHint: ops.some((op) => op.confirm),
@@ -100,6 +127,16 @@ export function registerAsaas({ server, catalog: registry }: Registrar) {
         },
         inputSchema: {
           ...common,
+          ...(group.slug === "subaccounts"
+            ? {
+                saveAs: z
+                  .string()
+                  .optional()
+                  .describe(
+                    "Save the one-time key from create under this new account name.",
+                  ),
+              }
+            : {}),
           operation: z
             .enum(ops.map((op) => op.command) as [string, ...string[]])
             .describe("CLI command within this group."),

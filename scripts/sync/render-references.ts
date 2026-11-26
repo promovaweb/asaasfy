@@ -144,6 +144,22 @@ export function render(model: Model) {
         ["Command", "Método", "Path", "Descrição", "Exige confirmação"],
         commandRows,
       ) +
+      "\n\n## Aliases preservados\n\n" +
+      "O Asaas publica algumas rotas em duas páginas. O catálogo mantém uma\n" +
+      "operação canônica por rota (método e path) e registra o id antigo e o\n" +
+      "command antigo em `aliases`, para que o histórico de quem já usa o\n" +
+      "catálogo continue rastreável.\n\n" +
+      table(
+        ["Id antigo", "Command antigo", "Operação canônica"],
+        Object.entries(catalog.aliases).map(([retired, alias]) => [
+          code(retired),
+          alias.command ? code("asaasfy " + alias.group + " " + alias.command) : "—",
+          code("asaasfy " + alias.group + " " + catalog.operations.find((o) => o.id === alias.id)?.command) +
+            " (" +
+            code(alias.id) +
+            ")",
+        ]),
+      ) +
       "\n",
   );
   const guideRows = [];

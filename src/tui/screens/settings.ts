@@ -14,7 +14,7 @@ import {
   readSettings,
   removePath,
   setPath,
-  writeSettings,
+  updateSettings,
   definitionOf,
 } from "../../config/settings.ts";
 import { paths } from "../../config/paths.ts";
@@ -77,8 +77,11 @@ export function createSettingsScreen(): Screen {
         value = convertValue(key, text);
       }
 
-      setPath(settings, key, value);
-      writeSettings(settings);
+      // Persist only the edited key inside the storage lock, over the
+      // latest file, so a concurrent CLI change is kept.
+      updateSettings((latest) => {
+        setPath(latest, key, value);
+      });
       saved(ctx, key);
     } catch (error) {
       ctx.notify(
@@ -100,9 +103,7 @@ export function createSettingsScreen(): Screen {
       });
       if (!confirmed) return;
 
-      const settings = readSettings();
-      removePath(settings, key);
-      writeSettings(settings);
+      updateSettings((latest) => (removePath(latest, key) ? undefined : false));
       saved(ctx, key);
     } catch (error) {
       ctx.notify(

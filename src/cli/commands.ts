@@ -17,20 +17,28 @@ import { mcpCommand } from "./commands/mcp.ts";
 import { createSkillCommand } from "./commands/skill.ts";
 import { tuiCommand } from "./commands/tui.ts";
 import { doctorCommand } from "./commands/doctor.ts";
-import { createCompletionCommand } from "./commands/completion.ts";
+import { completeCommand, createCompletionCommand } from "./commands/completion.ts";
 import type { Command } from "./registry.ts";
 
 export const root: Command = {
   name: manifest.bin,
   description: manifest.description,
-  options: [{name:"--account",aliases:["-a"],recursive:true,argument:{name:"name"},description:"Select a saved Asaas account."}],
-  subcommands: [accountsCommand,accountCommand,apiCommand,...generatedCommands(),tuiCommand, aboutCommand, configCommand, credentialsCommand, mcpCommand, createSkillCommand(() => root), doctorCommand, createCompletionCommand(() => root)],
+  options: [
+    {
+      name: "--account",
+      aliases: ["-a"],
+      recursive: true,
+      argument: { name: "name", completion: "accounts" },
+      description:
+        "Select a saved Asaas account. Defaults to accounts.default, then ASAASFY_ACCOUNT and then the only saved account.",
+    },
+  ],
+  subcommands: [accountsCommand,accountCommand,apiCommand,...generatedCommands(),tuiCommand, aboutCommand, configCommand, credentialsCommand, mcpCommand, createSkillCommand(() => root), doctorCommand, createCompletionCommand(() => root), completeCommand],
   examples: [
-    `${manifest.bin}`,
-    `${manifest.bin} about --json`,
-    `${manifest.bin} config set output.format json`,
-    `${manifest.bin} credentials set openai.api_key`,
+    `${manifest.bin} accounts add promovaweb`,
+    `${manifest.bin} account info`,
+    `${manifest.bin} payments list --all`,
+    `${manifest.bin} payments create --customer cus_000000000000 --billing-type BOLETO --value 129.90 --due-date 2026-12-01 --dry-run`,
     `${manifest.bin} mcp`,
-    `${manifest.bin} --skill`,
   ],
 };

@@ -33,6 +33,7 @@ const name = {
   description: "Saved account name.",
   required: true,
 };
+const savedName = { ...name, completion: "accounts" };
 export const accountsCommand: Command = {
   name: "accounts",
   description: "Manage named Asaas credentials.",
@@ -78,7 +79,7 @@ export const accountsCommand: Command = {
     {
       name: "show",
       description: "Show one saved account.",
-      arguments: [name],
+      arguments: [savedName],
       options: [
         {
           name: "--reveal",
@@ -91,22 +92,22 @@ export const accountsCommand: Command = {
     {
       name: "use",
       description: "Select the default account.",
-      arguments: [name],
+      arguments: [savedName],
       run: ({ args }) => result(useAccount(args[0]!)),
     },
     {
       name: "rename",
       description: "Change an account name.",
       arguments: [
-        { ...name, name: "from" },
-        { ...name, name: "to" },
+        { ...savedName, name: "from" },
+        { ...savedName, name: "to" },
       ],
       run: ({ args }) => result(renameAccount(args[0]!, args[1]!)),
     },
     {
       name: "remove",
       description: "Remove a saved account.",
-      arguments: [name],
+      arguments: [savedName],
       options: [{ name: "--yes", description: "Confirm removal." }],
       run: ({ args, options }) => {
         if (!options.yes)
@@ -121,7 +122,7 @@ export const accountsCommand: Command = {
     {
       name: "test",
       description: "Verify the account with Asaas.",
-      arguments: [{ ...name, required: false }],
+      arguments: [{ ...savedName, required: false }],
       run: async ({ args, options }) =>
         result(await testAccount(args[0] ?? (options.account as string))),
     },

@@ -7,7 +7,7 @@ O Asaasfy é um binário Bun em TypeScript, criado a partir do
 [Termfy Starter Kit](https://github.com/promovaweb/termfy-starter-kit), o
 template do framework [Termfy](https://github.com/promovaweb/termfy). O mesmo
 executável abre a TUI, roda como CLI e sobe um servidor MCP por stdio. O
-catálogo de 221 operações dos 34 grupos da API do Asaas sai da documentação
+catálogo de 217 operações dos 34 grupos da API do Asaas sai da documentação
 oficial e é embutido no build. Não há banco: o estado vive no cofre e no
 `settings.json` em `~/.asaasfy/`.
 
@@ -151,7 +151,7 @@ separa o texto da página do bloco OpenAPI e grava:
 | --- | --- | --- |
 | `spec/asaas-openapi.json` | OpenAPI 3 única, com paths e schemas de todas as páginas | não |
 | `spec/catalog.json` | uma entrada por operação, com método, path, parâmetros, corpo, respostas, texto e guias | não |
-| `spec/names.json` | grupo, command e `confirm` de cada `operationId` | sim, é a exceção |
+| `spec/names.json` | grupo, command e `confirm` de cada `operationId`, mais `aliases` (nomes antigos de rotas fundidas), `confirmExceptions` (exceções revisadas à regra de confirmação) e `acceptedWarnings` (avisos de merge já revisados) | sim, é a exceção |
 | `spec/sync-report.json` e `spec/CHANGES.md` | o que entrou, saiu e mudou na última sincronização | não |
 | `skills/asaasfy/references/api/<grupo>.md` | referência completa de cada grupo | não |
 | `skills/asaasfy/references/guias/<slug>.md` | guias oficiais em português | não |

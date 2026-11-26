@@ -1,4 +1,26 @@
 {
+  "aliases": {
+    "check-bc-protege-status": {
+      "command": "bc-protege-status",
+      "group": "my-account",
+      "id": "verificar-situacao-do-bc-protege"
+    },
+    "confirm-refund": {
+      "command": "confirm-refund",
+      "group": "sandbox",
+      "id": "confirmar-estorno"
+    },
+    "fail-refund": {
+      "command": "fail-refund",
+      "group": "sandbox",
+      "id": "falhar-estorno"
+    },
+    "request-new-bc-protege-query": {
+      "command": "bc-protege-query",
+      "group": "my-account",
+      "id": "solicitar-nova-consulta-ao-bc-protege"
+    }
+  },
   "apiVersion": "3.0.0",
   "groups": [
     {
@@ -944,7 +966,7 @@
       "group": "customers",
       "id": "recuperar-notificacoes-de-um-cliente",
       "method": "GET",
-      "paginated": false,
+      "paginated": true,
       "path": "/v3/customers/{id}/notifications",
       "pathParams": [
         {
@@ -4120,7 +4142,7 @@
       "group": "payment-documents",
       "id": "listar-documentos-de-uma-cobranca",
       "method": "GET",
-      "paginated": false,
+      "paginated": true,
       "path": "/v3/payments/{id}/documents",
       "pathParams": [
         {
@@ -4989,7 +5011,7 @@
       "group": "installments",
       "id": "listar-cobranças-de-um-parcelamento",
       "method": "GET",
-      "paginated": false,
+      "paginated": true,
       "path": "/v3/installments/{id}/payments",
       "pathParams": [
         {
@@ -6237,7 +6259,7 @@
       "group": "subscriptions",
       "id": "listar-cobrancas-de-uma-assinatura",
       "method": "GET",
-      "paginated": false,
+      "paginated": true,
       "path": "/v3/subscriptions/{id}/payments",
       "pathParams": [
         {
@@ -7622,7 +7644,7 @@
       "group": "payment-links",
       "id": "listar-imagens-de-um-link-de-pagamentos",
       "method": "GET",
-      "paginated": false,
+      "paginated": true,
       "path": "/v3/paymentLinks/{id}/images",
       "pathParams": [
         {
@@ -8012,7 +8034,7 @@
     },
     {
       "command": "cancel",
-      "confirm": false,
+      "confirm": true,
       "deprecated": false,
       "description": "# Cancelar um checkout\n\nCancela um Checkout pelo ID.\n\nUse esta operação quando a jornada de pagamento precisar ser encerrada antes da expiração do Checkout.\n\nApós o cancelamento, utilize o evento `CHECKOUT_CANCELED` para sincronizar o estado da jornada na sua aplicação.\n\n## Conteúdos relacionados\n\n### Guides\n\n* [Asaas Checkout](https://docs.asaas.com/docs/checkout-asaas)\n* [Eventos para Checkout](https://docs.asaas.com/docs/eventos-para-checkout)",
       "docUrl": "https://docs.asaas.com/reference/cancelar-um-checkout",
@@ -8721,7 +8743,7 @@
       "group": "refunds",
       "id": "listar-estornos-de-uma-cobranca",
       "method": "GET",
-      "paginated": false,
+      "paginated": true,
       "path": "/v3/payments/{id}/refunds",
       "pathParams": [
         {
@@ -11045,7 +11067,7 @@
     },
     {
       "command": "cancel",
-      "confirm": false,
+      "confirm": true,
       "deprecated": false,
       "description": "# Cancelar negativação\n\nPermite o cancelamento de uma negativação. Utilize a propriedade `canBeCancelled` retornado no objeto de negativação para verificar se a negativação pode ser cancelada.\n\nCaso a negativação já tenha sido iniciada, ao solicitar o cancelamento a negativação ficará com o status de `AWAITING_CANCELLATION` até que seja efetivamente cancelada (`CANCELLED`).\n\nSolicita o cancelamento de uma negativação.\n\nAntes de utilizar esta operação, consulte a negativação e verifique `canBeCancelled`. O cancelamento deve ser solicitado somente quando essa propriedade indicar que a operação está disponível.\n\n> ### Processamento do cancelamento\n>\n> Se a negativação já tiver sido iniciada, a solicitação altera seu status para `AWAITING_CANCELLATION` até que o cancelamento seja efetivamente concluído com o status `CANCELLED`.\n>\n> Nesse cenário, a solicitação de cancelamento não representa a conclusão imediata do processo. Para confirmar o estado final, utilize [Recuperar uma única negativação](https://docs.asaas.com/reference/recuperar-uma-unica-negativacao).",
       "docUrl": "https://docs.asaas.com/reference/cancelar-negativacao",
@@ -11644,7 +11666,7 @@
     },
     {
       "command": "cancel",
-      "confirm": false,
+      "confirm": true,
       "deprecated": false,
       "description": "# Cancelar uma nota fiscal\n\nSolicita o cancelamento de uma Nota Fiscal de Serviço (NFS-e).\n\nO cancelamento junto à prefeitura depende das regras do município e do estado atual da nota. Antes da operação, consulte `supportsCancellation` em [Listar configurações municipais](https://docs.asaas.com/reference/listar-configuracoes-municipais) para verificar se a prefeitura permite cancelamento automático via integração.\n\nQuando `cancelOnlyOnAsaas` for utilizado, o cancelamento fica restrito ao Asaas.\n\n> ### Processamento do cancelamento\n>\n> Quando o cancelamento depender da prefeitura, a solicitação pode permanecer em processamento antes de ser concluída ou recusada.\n>\n> Acompanhe o resultado pelos eventos `INVOICE_PROCESSING_CANCELLATION`, `INVOICE_CANCELED` e `INVOICE_CANCELLATION_DENIED`.\n>\n> [Consulte os eventos para notas fiscais](https://docs.asaas.com/docs/webhook-para-notas-fiscais).\n\n## Conteúdos relacionados\n\n### Guides\n\n* [Configurar informações fiscais](https://docs.asaas.com/docs/configurar-informacoes-fiscais)\n\n### Webhooks\n\n* [Eventos para notas fiscais](https://docs.asaas.com/docs/webhook-para-notas-fiscais)",
       "docUrl": "https://docs.asaas.com/reference/cancelar-uma-nota-fiscal",
@@ -13795,7 +13817,7 @@
       "group": "pix-automatic",
       "id": "listar-instrucoes-de-pagamento-pix-automatico",
       "method": "GET",
-      "paginated": false,
+      "paginated": true,
       "path": "/v3/pix/automatic/paymentInstructions",
       "pathParams": [],
       "queryParams": [
@@ -14410,7 +14432,7 @@
       "group": "transfers",
       "id": "listar-transferencias",
       "method": "GET",
-      "paginated": false,
+      "paginated": true,
       "path": "/v3/transfers",
       "pathParams": [],
       "queryParams": [
@@ -16152,7 +16174,7 @@
       "group": "my-account",
       "id": "recuperar-walletid",
       "method": "GET",
-      "paginated": false,
+      "paginated": true,
       "path": "/v3/wallets/",
       "pathParams": [],
       "queryParams": [],
@@ -17037,7 +17059,7 @@
     },
     {
       "command": "create",
-      "confirm": false,
+      "confirm": true,
       "deprecated": false,
       "description": "# Criar subconta\n\nCria uma nova subconta vinculada à conta-pai autenticada.\n\nA conta-pai que realiza a criação deve ser pessoa jurídica (CNPJ).\n\nA resposta inclui a `apiKey` e o `walletId` da nova subconta. Capture a `apiKey` na resposta da criação, pois seu valor não poderá ser recuperado posteriormente.\n\nQuando `webhooks` for informado, as configurações de Webhook são criadas junto com a subconta.\n\n> ### CEP da subconta\n>\n> Informe um CEP válido em `postalCode`. O Asaas utiliza esse valor para identificar a cidade do endereço e retorna `400` quando o CEP não pode ser localizado.\n\n> ### **Encerramento sem custo**\n>\n> Subcontas não-BaaS encerradas em até **48 horas** após a criação não geram cobrança da taxa de criação, quando aplicável. Para isso, a subconta deve atender aos critérios de [encerramento de subcontas não-BaaS](https://docs.asaas.com/docs/encerramento-de-subcontas-n%C3%A3o-baas#2-verifique-se-a-subconta-pode-ser-encerrada), incluindo nunca ter realizado login. Após esse prazo, o encerramento por esse fluxo não é mais permitido.\n>\n> Consulte os valores aplicáveis ao seu contrato em **Configurações de Conta > Taxas**.\n\n## Conteúdos relacionados\n\n### Guides\n\n* [Criação de subcontas](https://docs.asaas.com/docs/criacao-de-subcontas)\n* [FAQ Período de Avaliação](https://docs.asaas.com/docs/faq-periodo-de-avaliacao)\n* [Confirmação Anual de Dados Comerciais para Subcontas](https://docs.asaas.com/docs/confirma%C3%A7%C3%A3o-anual-de-dados-comerciais-para-subcontas)",
       "docUrl": "https://docs.asaas.com/reference/criar-subconta",
@@ -18454,194 +18476,6 @@
       ],
       "summary": "Recupera os efeitos de contrato que estão bloqueando a antecipação de uma cobrança pelo ID.",
       "title": "Recuperar efeitos de contrato que estão bloqueando a antecipação de uma cobrança"
-    },
-    {
-      "command": "bc-protege-status",
-      "confirm": false,
-      "deprecated": false,
-      "description": "# Check BC Protege+ query status\n\nReturns the status of the most recent BC Protege+ query. When the status indicates a block, the response includes the list of blocked people, with masked document.",
-      "docUrl": "https://docs.asaas.com/reference/check-bc-protege-status",
-      "group": "my-account",
-      "id": "check-bc-protege-status",
-      "method": "GET",
-      "paginated": false,
-      "path": "/v3/myAccount/accountOpeningPermission/",
-      "pathParams": [],
-      "queryParams": [],
-      "relatedGuides": [],
-      "requestBody": null,
-      "responses": [
-        {
-          "description": "Ok",
-          "schemaRef": "MyAccountFindBacenAccountOpeningPermissionResponseDTO",
-          "status": "200"
-        },
-        {
-          "description": "Bad Request",
-          "schemaRef": "ErrorResponseDTO",
-          "status": "400"
-        },
-        {
-          "description": "Unauthorized",
-          "schemaRef": "ErrorResponseDTO",
-          "status": "401"
-        },
-        {
-          "description": "Forbidden. Occurs when the request body is filled, GET method calls must have an empty body.",
-          "schemaRef": null,
-          "status": "403"
-        }
-      ],
-      "summary": "Returns the status of the most recent BC Protege+ query.",
-      "title": "Check BC Protege+ query status"
-    },
-    {
-      "command": "bc-protege-query",
-      "confirm": false,
-      "deprecated": false,
-      "description": "# Request a new BC Protege+ query\n\nRequests a new query to BC Protege+. The first query is triggered by Asaas and cannot be requested through this endpoint.",
-      "docUrl": "https://docs.asaas.com/reference/request-new-bc-protege-query",
-      "group": "my-account",
-      "id": "request-new-bc-protege-query",
-      "method": "POST",
-      "paginated": false,
-      "path": "/v3/myAccount/accountOpeningPermission/query",
-      "pathParams": [],
-      "queryParams": [],
-      "relatedGuides": [],
-      "requestBody": {
-        "contentType": "application/json",
-        "fields": [],
-        "required": [],
-        "schemaRef": "MyAccountQueryBacenAccountOpeningPermissionRequestDTO"
-      },
-      "responses": [
-        {
-          "description": "No Content",
-          "schemaRef": null,
-          "status": "204"
-        },
-        {
-          "description": "Bad Request",
-          "schemaRef": "ErrorResponseDTO",
-          "status": "400"
-        },
-        {
-          "description": "Unauthorized",
-          "schemaRef": "ErrorResponseDTO",
-          "status": "401"
-        }
-      ],
-      "summary": "Requests a new query to BC Protege+.",
-      "title": "Request a new BC Protege+ query"
-    },
-    {
-      "command": "confirm-refund",
-      "confirm": true,
-      "deprecated": false,
-      "description": "# (Sandbox only) Confirm charge refund\n\nThis endpoint confirms the pending refund of a bank slip or Pix charge in the sandbox environment.",
-      "docUrl": "https://docs.asaas.com/reference/confirm-refund",
-      "group": "sandbox",
-      "id": "confirm-refund",
-      "method": "POST",
-      "paginated": false,
-      "path": "/v3/sandbox/payment/{id}/refund/confirm",
-      "pathParams": [
-        {
-          "default": null,
-          "description": "Unique payment identifier in Asaas",
-          "enum": null,
-          "name": "id",
-          "required": true,
-          "type": "string"
-        }
-      ],
-      "queryParams": [],
-      "relatedGuides": [],
-      "requestBody": {
-        "contentType": "application/json",
-        "fields": [],
-        "required": [],
-        "schemaRef": "PaymentPathIdRequestDTO"
-      },
-      "responses": [
-        {
-          "description": "Ok",
-          "schemaRef": "PaymentGetResponseDTO",
-          "status": "200"
-        },
-        {
-          "description": "Bad Request",
-          "schemaRef": "ErrorResponseDTO",
-          "status": "400"
-        },
-        {
-          "description": "Unauthorized",
-          "schemaRef": "ErrorResponseDTO",
-          "status": "401"
-        },
-        {
-          "description": "Not found",
-          "schemaRef": null,
-          "status": "404"
-        }
-      ],
-      "summary": "This endpoint confirms the pending refund of a bank slip or Pix charge in the sandbox environment.",
-      "title": "(Sandbox only) Confirm charge refund"
-    },
-    {
-      "command": "fail-refund",
-      "confirm": false,
-      "deprecated": false,
-      "description": "# (Sandbox only) Fail charge refund\n\nThis endpoint simulates the failure of the pending refund of a bank slip or Pix charge in the sandbox environment. For bank slips, it simulates the bank transfer error and the refund remains pending. For Pix, the transaction is refused and the refund is cancelled.",
-      "docUrl": "https://docs.asaas.com/reference/fail-refund",
-      "group": "sandbox",
-      "id": "fail-refund",
-      "method": "POST",
-      "paginated": false,
-      "path": "/v3/sandbox/payment/{id}/refund/fail",
-      "pathParams": [
-        {
-          "default": null,
-          "description": "Unique payment identifier in Asaas",
-          "enum": null,
-          "name": "id",
-          "required": true,
-          "type": "string"
-        }
-      ],
-      "queryParams": [],
-      "relatedGuides": [],
-      "requestBody": {
-        "contentType": "application/json",
-        "fields": [],
-        "required": [],
-        "schemaRef": "PaymentPathIdRequestDTO"
-      },
-      "responses": [
-        {
-          "description": "Ok",
-          "schemaRef": "PaymentGetResponseDTO",
-          "status": "200"
-        },
-        {
-          "description": "Bad Request",
-          "schemaRef": "ErrorResponseDTO",
-          "status": "400"
-        },
-        {
-          "description": "Unauthorized",
-          "schemaRef": "ErrorResponseDTO",
-          "status": "401"
-        },
-        {
-          "description": "Not found",
-          "schemaRef": null,
-          "status": "404"
-        }
-      ],
-      "summary": "This endpoint simulates the failure of the pending refund of a bank slip or Pix charge in the sandbox environment.",
-      "title": "(Sandbox only) Fail charge refund"
     }
   ],
   "source": "https://docs.asaas.com",

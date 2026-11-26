@@ -3,6 +3,7 @@
  * None of them writes or reveals secrets. Configuration writes stay in the
  * CLI, where a human confirms them.
  */
+import { reply } from "./accounts.ts";
 import { z } from "zod";
 import { vaultStatus } from "../../config/credentials.ts";
 import { SETTINGS_SCHEMA, flatten, readSettings, getPath } from "../../config/settings.ts";
@@ -55,9 +56,6 @@ export function registerConfigTools({ server, catalog }: Registrar): void {
       description: "Reports file, master key source, count and names of credentials. Never returns values.",
       inputSchema: {},
     },
-    async () => {
-      const d = vaultStatus();
-      return { content: [{ type: "text", text: JSON.stringify(d, null, 2) }], structuredContent: d };
-    },
+    () => reply(vaultStatus),
   );
 }

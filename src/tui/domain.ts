@@ -6,6 +6,7 @@ import {
   TextRenderable,
   type ColorInput,
 } from "@opentui/core";
+import { formatField } from "../cli/render.ts";
 import { resolveAccount } from "../asaas/accounts.ts";
 import { paths } from "../config/paths.ts";
 import { clickable } from "./pointer.ts";
@@ -77,6 +78,7 @@ export function choices(
   items: { cells: Cell[]; group?: string }[],
   initial: number,
   change: (index: number) => void,
+  open?: () => void,
 ) {
   let index = Math.min(initial, items.length - 1);
   const rows: BoxRenderable[] = [];
@@ -103,7 +105,7 @@ export function choices(
         .trim();
       const slot = new BoxRenderable(ctx.renderer, {
         flexBasis: column.width ?? 0,
-        flexGrow: column.width ? 0 : column.weight ?? 1,
+        flexGrow: column.width ? 0 : (column.weight ?? 1),
         flexShrink: column.width ? 0 : 1,
         minWidth: 0,
         paddingRight: 1,
@@ -178,13 +180,24 @@ export function choices(
     const node = row(item.cells);
     rows.push(node);
     clickable(ctx.renderer, node, {
-      onClick: () => select(i),
+      onClick: () => {
+        node.focus();
+        select(i);
+        open?.();
+      },
+      onActivate: () => {
+        select(i);
+        open?.();
+      },
       onFocus: () => select(i),
     });
     paint(i);
   });
-  return (delta: number) =>
-    select(Math.max(0, Math.min(items.length - 1, index + delta)));
+  return (delta: number) => {
+    const i = Math.max(0, Math.min(items.length - 1, index + delta));
+    rows[i]?.focus();
+    select(i);
+  };
 }
 
 /** Place a selection detail beside its list when at least 120 columns are available. */
@@ -247,9 +260,28 @@ export function movement(move: (delta: number) => void): ScreenAction[] {
   ];
 }
 
-/** Represent structured response values without dropping nested fields. */
+function displayValue(value: unknown, key = "", parent = ""): unknown {
+  if (Array.isArray(value))
+    return value.map((item) => displayValue(item, key, parent));
+  if (value && typeof value === "object") {
+    return Object.fromEntries(
+      Object.entries(value).map(([field, item]) => [
+        field,
+        displayValue(item, field, key),
+      ]),
+    );
+  }
+  if (typeof value === "number" || typeof value === "string") {
+    const formatted = formatField(key, value, parent);
+    if (formatted && formatted !== String(value)) return formatted;
+  }
+  return value;
+}
+
+/** Localize dates and financial values in the Explorer's read-only request and response views. */
 export function display(value: unknown): string {
-  return typeof value === "string"
-    ? value
-    : (JSON.stringify(value, null, 2) ?? "—");
+  const formatted = displayValue(value);
+  return typeof formatted === "string"
+    ? formatted
+    : (JSON.stringify(formatted, null, 2) ?? "—");
 }

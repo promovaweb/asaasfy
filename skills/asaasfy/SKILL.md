@@ -88,11 +88,11 @@ parâmetros, campos do corpo, respostas e guias relacionados.
 | `mobile-phone-recharges` | recargas de celular | 5 |
 | `financial-transactions` | extrato | 1 |
 | `finance` | saldo, estatísticas e valores de split | 3 |
-| `my-account` | dados comerciais, taxas, status, wallet, personalização | 13 |
+| `my-account` | dados comerciais, taxas, status, wallet, personalização | 11 |
 | `webhooks` | webhooks | 6 |
 | `subaccounts` | subcontas BaaS e chaves de acesso | 9 |
 | `account-documents` | envio de documentos de contas BaaS | 5 |
-| `sandbox` | ações que simulam eventos no sandbox | 7 |
+| `sandbox` | ações que simulam eventos no sandbox | 5 |
 | `receivables` | registro de recebíveis | 1 |
 
 Para achar uma operação sem saber o grupo, use `asaasfy api operations
@@ -101,13 +101,22 @@ uma operação, `asaasfy api describe <id>` ou `asaas_operation_describe`.
 
 ## Regras de operação
 
+0. **Plano antes de executar.** Toda operação que cria, altera, cancela ou
+   remove algo, mesmo sem movimentar dinheiro (cliente, cobrança,
+   parcelamento, nota fiscal, checkout, link de pagamento, webhook, subconta),
+   vai primeiro como plano para aprovação: conta, ambiente, operação e cada
+   campo já resolvido (valor, data, cliente, serviço). Só execute depois do
+   aceite explícito da pessoa. Se ela mudar de rumo no meio do caminho,
+   desfaça o que já foi feito e apresente um plano novo. Consultas e leituras
+   rodam direto, sem plano.
 1. **Sandbox antes de produção.** Teste fluxos novos numa conta sandbox. Os
    commands do grupo `sandbox` simulam pagamento, estorno e saldo e só
    funcionam lá.
-2. **Dinheiro pede confirmação.** 56 operações movem dinheiro, revertem
+2. **Dinheiro pede confirmação.** 59 operações movem dinheiro, revertem
    valores ou apagam dados: todo `DELETE`, transferências, pagamento de QR
    Code, pagamento de contas, recargas, antecipações, estornos, cobranças
-   com cartão, negativações, consulta Serasa e ajustes de split. Sem `--yes`
+   com cartão, negativações, consulta Serasa, ajustes de split, cancelamentos
+   e criação de subconta, que cobra taxa. Sem `--yes`
    (CLI) ou `confirm: true` (MCP), o Asaasfy devolve o plano da requisição e
    não envia nada. Mostre o plano à pessoa, com conta, ambiente e valores,
    e só repita com a confirmação depois que ela aprovar.

@@ -1,7 +1,7 @@
 /** Account discovery and shared MCP result handling. */
 import { z } from "zod";
 import { AppError } from "../../app/errors.ts";
-import { accountInfo, listAccounts } from "../../asaas/accounts.ts";
+import { getAccountInfo, listAccounts } from "../../asaas/accounts.ts";
 import type { Registrar } from "../server.ts";
 
 export const account = z
@@ -73,6 +73,16 @@ export function registerAccounts({ server, catalog }: Registrar) {
       inputSchema: { account },
       annotations: { readOnlyHint: true },
     },
-    (args) => reply(() => accountInfo(args.account)),
+    async (args) => {
+      const result = await reply(() => getAccountInfo(args.account));
+      const errors = result.structuredContent.errors;
+      if (
+        errors &&
+        typeof errors === "object" &&
+        Object.keys(errors).length === 5
+      )
+        result.isError = true;
+      return result;
+    },
   );
 }

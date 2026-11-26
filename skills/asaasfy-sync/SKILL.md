@@ -56,9 +56,19 @@ Os arquivos `skills/asaasfy/SKILL.md` e as referências escritas à mão
    | aviso de schema divergente | aceitar quando o primeiro schema cobre o uso; senão, registrar no relatório da versão |
 
 5. **Ajustar nomes e confirmação.** Edite `spec/names.json` à mão e rode o
-   sync de novo para regenerar. Regra de `confirm`: `true` em todo
-   `DELETE` e em toda operação que move dinheiro, reverte valor, cobra
-   cartão, abre negativação ou consulta paga (Serasa). Colisão de nome no
+   sync de novo para regenerar. Além de uma entrada por `operationId`, o
+   arquivo tem três campos de controle:
+
+   | Campo | Uso |
+   | --- | --- |
+   | `aliases` | nomes antigos de commands que continuam funcionando quando duas páginas descrevem a mesma rota; o catálogo guarda uma operação por método e path |
+   | `confirmExceptions` | operações que fogem da regra automática de confirmação, com o motivo; o sync falha se uma rota de dinheiro ficar sem `confirm` fora desta lista |
+   | `acceptedWarnings` | avisos de merge já revisados; o `--check` só aponta avisos novos |
+ Regra de `confirm`: `true` em todo
+   `DELETE` e em toda operação que move dinheiro, reverte valor, cancela,
+   cobra cartão, abre negativação ou consulta paga (Serasa). O sync aplica a
+   regra sozinho às operações novas (`requiresConfirmation` em
+   `scripts/sync/names.ts`). Colisão de nome no
    mesmo grupo é erro do sync e se resolve neste arquivo.
 6. **Testar.** `bun run validate` (typecheck, testes, skills, OpenCLI, docs e
    build). Quando o registry de commands mudar, `bun run opencli` antes, e

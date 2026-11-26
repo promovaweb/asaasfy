@@ -87,13 +87,25 @@ export function renderHelp(root: Command, path: string[], command: Command): str
       )
     : undefined;
 
-  const localOptions = command.options?.filter((o) => !o.hidden).length
-    ? blocks(section("Options"), table((command.options ?? []).filter((o) => !o.hidden).map((o) => [optionLabel(o), optionDescription(o)])))
+  const globalList: readonly OptionDefinition[] = [
+    ...GLOBAL_OPTIONS,
+    ...(root.options ?? []).filter((o) => o.recursive && !GLOBAL_OPTIONS.includes(o) && !o.hidden),
+  ];
+
+  const localOptions = command.options?.filter((o) => !o.hidden && !globalList.includes(o)).length
+    ? blocks(
+        section("Options"),
+        table(
+          (command.options ?? [])
+            .filter((o) => !o.hidden && !globalList.includes(o))
+            .map((o) => [optionLabel(o), optionDescription(o)]),
+        ),
+      )
     : undefined;
 
   const globalOptions = blocks(
     section("Global options"),
-    table([...GLOBAL_OPTIONS,...(!isRoot ? (root.options ?? []).filter(o => o.recursive) : [])].filter((o) => !o.hidden).map((o) => [optionLabel(o), optionDescription(o)])),
+    table(globalList.filter((o) => !o.hidden).map((o) => [optionLabel(o), optionDescription(o)])),
   );
 
   const examples = command.examples?.length

@@ -38,7 +38,8 @@ test("sets have identical roles and glyphs fit in one cell", () => {
     expect(Object.keys(icons).sort()).toEqual(Object.keys(iconSets.unicode).sort());
     for (const glyph of Object.values(icons)) expect(Bun.stringWidth(glyph)).toBeLessThanOrEqual(1);
   }
-  expect(withIcon(iconSets.ascii, "overview", "Overview")).toBe("Overview");
+  for (const glyph of Object.values(iconSets.ascii)) expect(glyph).toMatch(/^[!-~]$/);
+  expect(withIcon(iconSets.ascii, "overview", "Overview")).toBe("H Overview");
   expect(withIcon(iconSets.unicode, "overview", "Overview")).toBe("⌂ Overview");
 });
 test("iconMode defaults invalid settings to auto and honors explicit sets", () => {

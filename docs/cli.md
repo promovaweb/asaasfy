@@ -48,6 +48,40 @@ Em erro:
 O exit code do processo é sempre o mesmo de `error.code`. Um agente deve ler
 os dois: o envelope para a mensagem, o code para a classe da falha.
 
+## Texto legível
+
+Sem `--json`, a saída é para leitura humana e nunca repete o JSON da API:
+
+- listagens viram tabela alinhada, com colunas escolhidas por grupo do
+  catálogo. `payments` mostra ID, cliente, status, vencimento e valor;
+  `customers` mostra nome, ID, documento mascarado e e-mail; `transfers`
+  mostra ID, data, status, destino resumido e valor; `subscriptions`,
+  `installments`, `payment-links`, `pix`, `webhooks` e `subaccounts` têm
+  colunas próprias. Grupo sem regra usa ID, nome ou descrição, status, valor
+  e data quando existirem.
+- o status vem com símbolo: `✓` para aprovado ou recebido, `✗` para
+  recusado, vencido ou cancelado e `!` para o que ainda está pendente. O
+  símbolo continua visível sem cor.
+- valores monetários saem em BRL (`R$ 129,90`), datas civis saem como
+  `26/11/2026` sem conversão de fuso e documentos aparecem mascarados nas
+  listagens (`***.***.***-00`).
+- objetos saem em chave e valor, com seção própria para cada objeto aninhado
+  (`body`, `creditCard`, `split`). Campo vazio ou `null` é omitido; nenhum
+  valor é JSON dentro de célula.
+- a tabela se ajusta à largura do terminal, cortando as colunas mais largas
+  com reticências. `--no-color` e `NO_COLOR=1` desligam as cores.
+- o plano impresso antes de uma operação de confirmação usa o mesmo formato
+  de seções, em vez de um bloco JSON.
+
+`account info` em texto tem cinco seções: `Account` (nome, documento,
+telefone, endereço em uma linha com cidade e UF, CEP), `Balance`, `Status`
+(medidor e as quatro linhas `Commercial info`, `Bank account`,
+`Documentation` e `General`, sem contar o `id` da conta), `Wallet` e `Fees`
+(Pix, boleto, cartão à vista e parcelado, débito, TED, Pix de transferência e
+notificações). Quando uma seção falha, ela mostra o erro e as demais
+continuam; o comando só falha quando todas falham.
+
+
 ## Contas e API do Asaas
 
 | Command | Uso |
@@ -76,6 +110,13 @@ Cada operação do catálogo tem um command. Por exemplo, `{{bin}} customers get
 | `--offset`, `--limit`, `--all` | Definem a página inicial, seu tamanho e a coleta até a última página. |
 | `--dry-run` | Mostra conta, ambiente, método, URL, query e corpo antes do envio. |
 | `--yes` | Autoriza uma operação marcada no catálogo. A falta de confirmação devolve o plano e o código 10. |
+| `--save-as <name>` | Só em `subaccounts create`: grava a chave de uso único da subconta como conta nomeada e devolve apenas os metadados. Exige que a requisição rode, então não combina com `--dry-run`. |
+
+`subaccounts create --save-as cliente-x` salva a chave emitida no cofre com o
+ambiente da conta que criou a subconta, valida o nome antes do envio e imprime
+`Saved as cliente-x` com os metadados da conta. A chave não aparece no texto,
+no `--json` nem no stderr.
+
 
 ## Commands do esqueleto
 
@@ -128,6 +169,18 @@ eval "$({{bin}} completion zsh)"
 # fish
 {{bin}} completion fish | source
 ```
+
+Além dos verbos e opções, o script completa valores dinâmicos chamando
+`{{bin}} __complete <kind>` no momento da tecla `Tab`: nomes de conta para
+`-a`/`--account` e para `accounts show`, `use`, `rename`, `remove` e `test`,
+e ids de operação para `api describe` e `api call`. A chamada lê só os nomes
+do cofre, nunca a chave, e responde vazio quando o cofre não abre.
+
+`{{bin}} --version` e `{{bin}} -V` respondem antes de montar o registry,
+carregar o catálogo e importar a documentação embutida, então a versão sai
+sem o custo de inicialização dos demais commands. Um verbo errado recebe a
+sugestão mais próxima (`Did you mean "list"?`) e o help do grupo certo.
+
 
 `{{bin}} --skill reference` retorna somente a referência gerada, com
 commands, arguments, options e exit codes. `skill reference` tem o mesmo

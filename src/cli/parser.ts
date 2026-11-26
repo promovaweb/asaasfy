@@ -9,6 +9,7 @@
  */
 import { error } from "../app/errors.ts";
 import { GLOBAL_OPTIONS, optionKey, findSubcommand, type Command, type OptionDefinition, type Options } from "./registry.ts";
+import { closest } from "./suggest.ts";
 
 /** Parse result: target command, path, arguments and options. */
 export interface Parsed {
@@ -130,10 +131,18 @@ function validateArguments(command: Command, args: string[], fullName: string): 
   const acceptsVariadic = last?.variadic === true;
   if (!acceptsVariadic && args.length > defs.length) {
     if (command.subcommands?.length && defs.length === 0) {
-      throw error.usage(`Unknown subcommand for "${fullName}": "${args[0]}". Use --help.`, {
-        command: fullName,
-        received: args[0],
-      });
+      const received = args[0]!;
+      const names = command.subcommands.filter((c) => !c.hidden).flatMap((c) => [c.name, ...(c.aliases ?? [])]);
+      const suggestion = closest(received, names);
+      throw error.usage(
+        `Unknown subcommand for "${fullName}": "${received}".${suggestion ? ` Did you mean "${suggestion}"?` : ""}`,
+        {
+          command: fullName,
+          received,
+          helpCommand: fullName,
+          ...(suggestion ? { suggestion } : {}),
+        },
+      );
     }
     if (fullName === "accounts add") throw error.usage("Read the API key via stdin or the hidden prompt.");
     throw error.usage(`Too many arguments for "${fullName}": ${args.slice(defs.length).join(" ")}.`, {

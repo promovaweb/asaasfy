@@ -54,7 +54,7 @@ export type IconName =
 
 export type IconSet = Readonly<Record<IconName, string>>;
 
-/** Glyph sets. Every glyph takes one cell; `ascii` may leave a role empty. */
+/** Glyph sets. Every glyph takes one cell; `ascii` uses printable symbols. */
 export const iconSets: Readonly<Record<Exclude<IconMode, "auto">, IconSet>> = {
   nerd: {
     overview: "", // nf-fa-home
@@ -107,25 +107,25 @@ export const iconSets: Readonly<Record<Exclude<IconMode, "auto">, IconSet>> = {
     close: "✕",
   },
   ascii: {
-    overview: "",
-    about: "",
-    settings: "",
-    keyboard: "",
+    overview: "H",
+    about: "i",
+    settings: "*",
+    keyboard: "K",
     help: "?",
     quit: "x",
-    tabs: "",
+    tabs: "=",
     terminal: ">",
-    state: "",
-    vault: "",
-    agent: "",
-    list: "",
+    state: "#",
+    vault: "@",
+    agent: "&",
+    list: "-",
     select: ">",
-    refresh: "",
-    copy: "",
-    link: "",
-    user: "",
-    docs: "",
-    code: "",
+    refresh: "R",
+    copy: "C",
+    link: "/",
+    user: "U",
+    docs: "D",
+    code: "~",
     ok: "+",
     warn: "!",
     error: "x",

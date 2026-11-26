@@ -13,8 +13,9 @@
  * key through the environment variable from a secrets manager.
  */
 import { createCipheriv, createDecipheriv, randomBytes } from "node:crypto";
-import { readFileSync, writeFileSync, chmodSync } from "node:fs";
-import { paths, exists, ensureBaseDir, MASTER_KEY_VARIABLE } from "./paths.ts";
+import { readFileSync } from "node:fs";
+import { atomicWrite, withStorageLock } from "../asaas/storage.ts";
+import { paths, exists, MASTER_KEY_VARIABLE } from "./paths.ts";
 import { AppError, classifyFsError, error } from "../app/errors.ts";
 import { ExitCode } from "../app/exit-codes.ts";
 
@@ -82,15 +83,16 @@ export function getMasterKey(createIfMissing: boolean, ignoreEnvironment = false
     );
   }
 
-  ensureBaseDir();
-  const fresh = randomBytes(KEY_SIZE);
-  try {
-    writeFileSync(path, `${fresh.toString("hex")}\n`, { mode: 0o600 });
-    chmodSync(path, 0o600);
-  } catch (e) {
-    throw classifyFsError(e, ExitCode.CREDENTIALS, `Failed to write ${path}`);
-  }
-  return fresh;
+  return withStorageLock(() => {
+    if (exists(path)) return getMasterKey(false, ignoreEnvironment);
+    const fresh = randomBytes(KEY_SIZE);
+    try {
+      atomicWrite(path, `${fresh.toString("hex")}\n`);
+    } catch (e) {
+      throw classifyFsError(e, ExitCode.CREDENTIALS, `Failed to write ${path}`);
+    }
+    return fresh;
+  });
 }
 
 /** Encrypts text and returns the envelope ready to serialize. */

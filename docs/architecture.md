@@ -3,6 +3,12 @@
 ```text
 src/
   main.ts                 entry point: decide TUI, CLI ou help
+  asaas/
+    catalog.ts            catálogo embutido (spec/catalog.json), busca, describe e aliases
+    accounts.ts           contas nomeadas no cofre, resolução da conta e account info
+    client.ts             HTTP com a chave, erros por status, paginação e redação
+    execute.ts            path, query e corpo de uma operação, validação, plano e confirmação
+    storage.ts            lock entre processos e gravação atômica do cofre e de settings
   app/
     manifest.ts           identidade do binário (name, version, author, links)
     exit-codes.ts         tabela de exit codes
@@ -14,6 +20,10 @@ src/
     help.ts               renderização do --help a partir do registry
     opencli.ts            descrição OpenCLI a partir do registry
     format.ts             cores, tabelas e seções da saída de texto
+    render.ts             respostas do Asaas em tabela e chave e valor (R$, datas)
+    suggest.ts            sugestão de command parecido em erro de digitação
+    version.ts            caminho curto do --version, sem montar o registry
+    completion.ts         scripts de completion com contas e operações
     input.ts              leitura de segredos e confirmações
     commands.ts           raiz da árvore de commands
     commands/             um arquivo por command
@@ -36,10 +46,14 @@ src/
     icons.ts              conjuntos de ícones nerd, unicode e ascii
     screen.ts             contrato Screen e ScreenContext
     components.ts         panel, table, listPanel, stateView, spinner, link
-    screens/              uma aba por arquivo: overview, settings,
-                          credentials, docs e about
+    screens/              uma aba por arquivo: home, account, accounts,
+                          payments, customers, explorer, overview,
+                          settings, credentials, docs e about
   skill/
     index.ts              docs/ embutida + referência gerada do registry
+scripts/sync-asaas.ts     sincronização com a documentação do Asaas (scripts/sync/)
+spec/                     catálogo, OpenAPI, nomes e relatório gerados pelo sync
+skills/                   skills asaasfy e asaasfy-sync do produto
 docs/                     documentação do binário; entra no --skill
 template/                 stubs de command, screen, tool e banco SQLite opcional
 .agents/skills/           skills do framework Termfy, instaladas via npx skills
