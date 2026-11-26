@@ -1,0 +1,1669 @@
+// Bun Snapshot v1, https://bun.sh/docs/test/snapshots
+
+exports[`home with 0 accounts at 60x16 1`] = `
+" ▌ Asaasfy  v<VERSION>  c No account  › Home
+ → Add your first account
+ ╭─────────────────╮ ╭────────────────╮ ╭─────────────────╮
+ │1 ⌂ Account      │ │2 ◈ Accounts    │ │3 ≡ Payments     │
+ │○ Locked         │ │0 saved         │ │○ Locked         │
+ ╰─────────────────╯ ╰────────────────╯ ╰─────────────────╯
+ ╭─────────────────╮ ╭────────────────╮ ╭─────────────────╮
+ │4 ≡ Customers    │ │5 ❯ Pix         │ │6 ≡ Explorer     │
+ │○ Locked         │ │○ Locked        │ │○ Locked         │
+ ╰─────────────────╯ ╰────────────────╯ ╰─────────────────╯
+ ╭─────────────────╮
+ │7 ↻ Sync         │
+ │○ Locked         │
+ ╰─────────────────╯
+
+ r reload  Enter open  │  ? help  q quit       ^K commands"
+`;
+
+exports[`home with 1 accounts at 60x16 1`] = `
+" ▌ Asaasfy  v<VERSION>  c alpha · SANDBOX  › Home
+ → Review active account
+ ╭─────────────────╮ ╭────────────────╮ ╭─────────────────╮
+ │1 ⌂ Account      │ │2 ◈ Accounts    │ │3 ≡ Payments     │
+ │BRL 12.00        │ │1 saved         │ │2 total          │
+ ╰─────────────────╯ ╰────────────────╯ ╰─────────────────╯
+ ╭─────────────────╮ ╭────────────────╮ ╭─────────────────╮
+ │4 ≡ Customers    │ │5 ❯ Pix         │ │6 ≡ Explorer     │
+ │1 total          │ │25 operations   │ │221 operations   │
+ ╰─────────────────╯ ╰────────────────╯ ╰─────────────────╯
+ ╭─────────────────╮
+ │7 ↻ Sync         │
+ │2026-11-24       │
+ ╰─────────────────╯
+
+ r reload  Enter open  │  ? help  q quit       ^K commands"
+`;
+
+exports[`accounts with 1 accounts at 60x16 1`] = `
+" ▌ Asaasfy  v<VERSION>  c alpha · SANDBOX  › Accounts
+ ╭─ Named accounts ───────────────────────────────────────╮
+ │   Name     Env        Label   Masked key    Default    │
+ │ ▌ alpha    ◆ sandbox  Finance $aact...…5678 ● default  │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ ╰────────────────────────────────────────────────────────╯
+ 1 account  a add  │  ? help  q quit           ^K commands"
+`;
+
+exports[`explorer with 1 accounts at 60x16 1`] = `
+" ▌ Asaasfy  v<VERSION>  c alpha · SANDBOX  › Explorer
+ ╭─ Catalog · 221/221 ────────────────────────────────────╮
+ │   Method Action                             Access    ▀│
+ │ account-documents · 5                                  │
+ │ ▌ GET    list                               ○ read     │
+ ╰────────────────────────────────────────────────────────╯
+ ╭─ Operation ────────────────────────────────────────────╮
+ │ GET /v3/myAccount/documents                            │
+ │ Verificar documentos pendentes                         │
+ │ Lista os documentos necessários para a aprovação       │
+ │ cadastral da conta autenticada e retorna o             │
+ │ \`onboardingUrl\` quando o envio deve ocorrer pelo fluxo │
+ │ externo do Asaas.                                      │
+ │                                                        │
+ ╰────────────────────────────────────────────────────────╯
+ Catalog  / filter  │  ? help  q quit          ^K commands"
+`;
+
+exports[`payments with 1 accounts at 60x16 1`] = `
+" ▌ Asaasfy  v<VERSION>  c alpha · SANDBOX  › Payments
+ ╭─ Payments · 2/2 ───────────────────────────────────────╮
+ │   Description       ID              BRL Status         │
+ │ ▌ Invoice one       p1            10.00 ✓ RECEIVED     │
+ │   Invoice two       p2            25.00 ! OVERDUE      │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ ╰────────────────────────────────────────────────────────╯
+ Total BRL 35.00  │  ? help  q quit            ^K commands"
+`;
+
+exports[`customers with 1 accounts at 60x16 1`] = `
+" ▌ Asaasfy  v<VERSION>  c alpha · SANDBOX  › Customers
+ ╭─ Customers · 1/1 ──────────────────────────────────────╮
+ │   Name          ID         Email          Status       │
+ │ ▌ Sampl...tomer c1         custo...e.test ✓ ACTIVE     │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ │                                                        │
+ ╰────────────────────────────────────────────────────────╯
+ 1 customer  / filter  │  ? help  q quit       ^K commands"
+`;
+
+exports[`home with 0 accounts at 64x20 1`] = `
+" ▌ Asaasfy  v<VERSION>  c No account  › Home
+
+ → Add your first account
+ ╭──────────────────╮ ╭──────────────────╮ ╭──────────────────╮
+ │1 ⌂ Account       │ │2 ◈ Accounts      │ │3 ≡ Payments      │
+ │○ Locked          │ │0 saved           │ │○ Locked          │
+ │                  │ │                  │ │                  │
+ ╰──────────────────╯ ╰──────────────────╯ ╰──────────────────╯
+ ╭──────────────────╮ ╭──────────────────╮ ╭──────────────────╮
+ │4 ≡ Customers     │ │5 ❯ Pix           │ │6 ≡ Explorer      │
+ │○ Locked          │ │○ Locked          │ │○ Locked          │
+ │                  │ │                  │ │                  │
+ ╰──────────────────╯ ╰──────────────────╯ ╰──────────────────╯
+ ╭──────────────────╮
+ │7 ↻ Sync          │
+ │○ Locked          │
+ │                  │
+ ╰──────────────────╯
+
+ r reload  Enter open  │  ? help  q quit           ^K commands"
+`;
+
+exports[`home with 1 accounts at 64x20 1`] = `
+" ▌ Asaasfy  v<VERSION>  c alpha · SANDBOX  › Home
+
+ → Review active account
+ ╭──────────────────╮ ╭──────────────────╮ ╭──────────────────╮
+ │1 ⌂ Account       │ │2 ◈ Accounts      │ │3 ≡ Payments      │
+ │BRL 12.00         │ │1 saved           │ │2 total           │
+ │sandbox · pending │ │Active: alpha     │ │1 overdue         │
+ ╰──────────────────╯ ╰──────────────────╯ ╰──────────────────╯
+ ╭──────────────────╮ ╭──────────────────╮ ╭──────────────────╮
+ │4 ≡ Customers     │ │5 ❯ Pix           │ │6 ≡ Explorer      │
+ │1 total           │ │25 operations     │ │221 operations    │
+ │Sample customer   │ │4 groups          │ │34 groups         │
+ ╰──────────────────╯ ╰──────────────────╯ ╰──────────────────╯
+ ╭──────────────────╮
+ │7 ↻ Sync          │
+ │2026-11-24        │
+ │API 3.0.0         │
+ ╰──────────────────╯
+
+ r reload  Enter open  │  ? help  q quit           ^K commands"
+`;
+
+exports[`accounts with 1 accounts at 64x20 1`] = `
+" ▌ Asaasfy  v<VERSION>  c alpha · SANDBOX  › Accounts
+
+ ╭─ Named accounts ───────────────────────────────────────────╮
+ │   Name      Env         Label    Masked key    Default     │
+ │ ▌ alpha     ◆ sandbox   Finance  $aact...…5678 ● default   │
+ │                                                            │
+ │                                                            │
+ │                                                            │
+ │                                                            │
+ │                                                            │
+ │                                                            │
+ │                                                            │
+ │                                                            │
+ │                                                            │
+ │                                                            │
+ │                                                            │
+ │                                                            │
+ │                                                            │
+ ╰────────────────────────────────────────────────────────────╯
+ 1 account  a add  u default  │  ? help  q quit    ^K commands"
+`;
+
+exports[`explorer with 1 accounts at 64x20 1`] = `
+" ▌ Asaasfy  v<VERSION>  c alpha · SANDBOX  › Explorer
+
+ ╭─ Catalog · 221/221 ────────────────────────────────────────╮
+ │   Method Action                                 Access    ▀│
+ │ account-documents · 5                                      │
+ │ ▌ GET    list                                   ○ read     │
+ │   POST   upload                                 ! write    │
+ ╰────────────────────────────────────────────────────────────╯
+ ╭─ Operation ────────────────────────────────────────────────╮
+ │ GET /v3/myAccount/documents                                │
+ │ Verificar documentos pendentes                             │
+ │ Lista os documentos necessários para a aprovação cadastral │
+ │ da conta autenticada e retorna o \`onboardingUrl\` quando o  │
+ │ envio deve ocorrer pelo fluxo externo do Asaas.            │
+ │                                                            │
+ │                                                            │
+ │                                                            │
+ │                                                            │
+ ╰────────────────────────────────────────────────────────────╯
+ Catalog  / filter  │  ? help  q quit              ^K commands"
+`;
+
+exports[`payments with 1 accounts at 64x20 1`] = `
+" ▌ Asaasfy  v<VERSION>  c alpha · SANDBOX  › Payments
+
+ ╭─ Payments · 2/2 ───────────────────────────────────────────╮
+ │   Description        ID                BRL Status          │
+ │ ▌ Invoice one        p1              10.00 ✓ RECEIVED      │
+ │   Invoice two        p2              25.00 ! OVERDUE       │
+ │                                                            │
+ │                                                            │
+ │                                                            │
+ │                                                            │
+ │                                                            │
+ │                                                            │
+ │                                                            │
+ │                                                            │
+ │                                                            │
+ │                                                            │
+ │                                                            │
+ │                                                            │
+ ╰────────────────────────────────────────────────────────────╯
+ Total BRL 35.00  / filter  │  ? help  q quit      ^K commands"
+`;
+
+exports[`customers with 1 accounts at 64x20 1`] = `
+" ▌ Asaasfy  v<VERSION>  c alpha · SANDBOX  › Customers
+
+ ╭─ Customers · 1/1 ──────────────────────────────────────────╮
+ │   Name            ID        Email             Status       │
+ │ ▌ Sample customer c1        custome...le.test ✓ ACTIVE     │
+ │                                                            │
+ │                                                            │
+ │                                                            │
+ │                                                            │
+ │                                                            │
+ │                                                            │
+ │                                                            │
+ │                                                            │
+ │                                                            │
+ │                                                            │
+ │                                                            │
+ │                                                            │
+ │                                                            │
+ ╰────────────────────────────────────────────────────────────╯
+ 1 customer  / filter  │  ? help  q quit           ^K commands"
+`;
+
+exports[`home with 0 accounts at 80x24 1`] = `
+"   ▌ Asaasfy  v<VERSION>  c No account  › Home
+
+   → Add your first account
+   ╭──────────────────────╮ ╭─────────────────────╮ ╭──────────────────────╮
+   │ 1 ⌂ Account          │ │ 2 ◈ Accounts        │ │ 3 ≡ Payments         │
+   │ ○ Locked             │ │ 0 saved             │ │ ○ Locked             │
+   │                      │ │                     │ │                      │
+   ╰──────────────────────╯ ╰─────────────────────╯ ╰──────────────────────╯
+   ╭──────────────────────╮ ╭─────────────────────╮ ╭──────────────────────╮
+   │ 4 ≡ Customers        │ │ 5 ❯ Pix             │ │ 6 ≡ Explorer         │
+   │ ○ Locked             │ │ ○ Locked            │ │ ○ Locked             │
+   │                      │ │                     │ │                      │
+   ╰──────────────────────╯ ╰─────────────────────╯ ╰──────────────────────╯
+   ╭──────────────────────╮
+   │ 7 ↻ Sync             │
+   │ ○ Locked             │
+   │                      │
+   ╰──────────────────────╯
+
+
+
+
+
+   r reload  Enter open  │  ? help  q quit                       ^K commands"
+`;
+
+exports[`home with 1 accounts at 80x24 1`] = `
+"   ▌ Asaasfy  v<VERSION>  c alpha · SANDBOX  › Home
+
+   → Review active account
+   ╭──────────────────────╮ ╭─────────────────────╮ ╭──────────────────────╮
+   │ 1 ⌂ Account          │ │ 2 ◈ Accounts        │ │ 3 ≡ Payments         │
+   │ BRL 12.00            │ │ 1 saved             │ │ 2 total              │
+   │ sandbox · pending    │ │ Active: alpha       │ │ 1 overdue            │
+   ╰──────────────────────╯ ╰─────────────────────╯ ╰──────────────────────╯
+   ╭──────────────────────╮ ╭─────────────────────╮ ╭──────────────────────╮
+   │ 4 ≡ Customers        │ │ 5 ❯ Pix             │ │ 6 ≡ Explorer         │
+   │ 1 total              │ │ 25 operations       │ │ 221 operations       │
+   │ Sample customer      │ │ 4 groups            │ │ 34 groups            │
+   ╰──────────────────────╯ ╰─────────────────────╯ ╰──────────────────────╯
+   ╭──────────────────────╮
+   │ 7 ↻ Sync             │
+   │ 2026-11-24           │
+   │ API 3.0.0            │
+   ╰──────────────────────╯
+
+
+
+
+
+   r reload  Enter open  │  ? help  q quit                       ^K commands"
+`;
+
+exports[`accounts with 1 accounts at 80x24 1`] = `
+"   ▌ Asaasfy  v<VERSION>  c alpha · SANDBOX  › Accounts
+
+   ╭─ Named accounts ───────────────────────────────────────────────────────╮
+   │   Name        Environment    Label     Masked key       Default        │
+   │ ▌ alpha       ◆ sandbox      Finance   $aact_hmlg_…5678 ● default      │
+   │                                                                        │
+   │                                                                        │
+   │                                                                        │
+   │                                                                        │
+   │                                                                        │
+   │                                                                        │
+   │                                                                        │
+   │                                                                        │
+   │                                                                        │
+   │                                                                        │
+   │                                                                        │
+   │                                                                        │
+   │                                                                        │
+   │                                                                        │
+   │                                                                        │
+   │                                                                        │
+   ╰────────────────────────────────────────────────────────────────────────╯
+
+   1 account  a add  u default  t test  │  ? help  q quit        ^K commands"
+`;
+
+exports[`explorer with 1 accounts at 80x24 1`] = `
+"   ▌ Asaasfy  v<VERSION>  c alpha · SANDBOX  › Explorer
+
+   ╭─ Catalog · 221/221 ────────╮╭─ Operation ──────────────────────────────╮
+   │   Method Action Access    █││ GET /v3/myAccount/documents              │
+   │ account-documents · 5      ││ Verificar documentos pendentes           │
+   │ ▌ GET    list   ○ read     ││ Lista os documentos necessários para a   │
+   │   POST   upload ! write    ││ aprovação cadastral da conta autenticada │
+   │   GET    get    ○ read     ││ e retorna o \`onboardingUrl\` quando o     │
+   │   POST   update ! write    ││ envio deve ocorrer pelo fluxo externo do │
+   │   DELETE delete ! write    ││ Asaas.                                   │
+   │ anticipations · 8          ││                                          │
+   │   GET    get    ○ read     ││                                          │
+   │   POST   create ! write    ││                                          │
+   │   GET    list   ○ read     ││                                          │
+   │   POST   s...te ! write    ││                                          │
+   │   PUT    c...te ! write    ││                                          │
+   │   GET    c...et ○ read     ││                                          │
+   │   GET    l...et ○ read     ││                                          │
+   │   POST   cancel ! write    ││                                          │
+   │ bill · 5                   ││                                          │
+   │   POST   create ! write    ││                                          │
+   ╰────────────────────────────╯╰──────────────────────────────────────────╯
+
+   Catalog  / filter  x execute  │  ? help  q quit               ^K commands"
+`;
+
+exports[`payments with 1 accounts at 80x24 1`] = `
+"   ▌ Asaasfy  v<VERSION>  c alpha · SANDBOX  › Payments
+
+   ╭─ Payments · 2/2 ───────────────────────────────────────────────────────╮
+   │   Description            ID                     BRL Status             │
+   │ ▌ Invoice one            p1                   10.00 ✓ RECEIVED         │
+   │   Invoice two            p2                   25.00 ! OVERDUE          │
+   │                                                                        │
+   │                                                                        │
+   │                                                                        │
+   │                                                                        │
+   │                                                                        │
+   │                                                                        │
+   │                                                                        │
+   │                                                                        │
+   │                                                                        │
+   │                                                                        │
+   │                                                                        │
+   │                                                                        │
+   │                                                                        │
+   │                                                                        │
+   │                                                                        │
+   ╰────────────────────────────────────────────────────────────────────────╯
+
+   Total BRL 35.00  / filter  r reload  │  ? help  q quit        ^K commands"
+`;
+
+exports[`customers with 1 accounts at 80x24 1`] = `
+"   ▌ Asaasfy  v<VERSION>  c alpha · SANDBOX  › Customers
+
+   ╭─ Customers · 1/1 ──────────────────────────────────────────────────────╮
+   │   Name               ID           Email                Status          │
+   │ ▌ Sample customer    c1           customer...mple.test ✓ ACTIVE        │
+   │                                                                        │
+   │                                                                        │
+   │                                                                        │
+   │                                                                        │
+   │                                                                        │
+   │                                                                        │
+   │                                                                        │
+   │                                                                        │
+   │                                                                        │
+   │                                                                        │
+   │                                                                        │
+   │                                                                        │
+   │                                                                        │
+   │                                                                        │
+   │                                                                        │
+   │                                                                        │
+   ╰────────────────────────────────────────────────────────────────────────╯
+
+   1 customer  / filter  r reload  │  ? help  q quit             ^K commands"
+`;
+
+exports[`home with 0 accounts at 100x30 1`] = `
+"   ▌ Asaasfy  v<VERSION>  c No account  › Home
+
+   → Add your first account
+   ╭─────────────────────╮ ╭────────────────────╮ ╭─────────────────────╮ ╭────────────────────╮
+   │ 1 ⌂ Account         │ │ 2 ◈ Accounts       │ │ 3 ≡ Payments        │ │ 4 ≡ Customers      │
+   │ ○ Locked            │ │ 0 saved            │ │ ○ Locked            │ │ ○ Locked           │
+   │                     │ │                    │ │                     │ │                    │
+   ╰─────────────────────╯ ╰────────────────────╯ ╰─────────────────────╯ ╰────────────────────╯
+   ╭─────────────────────╮ ╭────────────────────╮ ╭─────────────────────╮
+   │ 5 ❯ Pix             │ │ 6 ≡ Explorer       │ │ 7 ↻ Sync            │
+   │ ○ Locked            │ │ ○ Locked           │ │ ○ Locked            │
+   │                     │ │                    │ │                     │
+   ╰─────────────────────╯ ╰────────────────────╯ ╰─────────────────────╯
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   r reload  Enter open  │  ? help  q quit                                           ^K commands"
+`;
+
+exports[`home with 1 accounts at 100x30 1`] = `
+"   ▌ Asaasfy  v<VERSION>  c alpha · SANDBOX  › Home
+
+   → Review active account
+   ╭─────────────────────╮ ╭────────────────────╮ ╭─────────────────────╮ ╭────────────────────╮
+   │ 1 ⌂ Account         │ │ 2 ◈ Accounts       │ │ 3 ≡ Payments        │ │ 4 ≡ Customers      │
+   │ BRL 12.00           │ │ 1 saved            │ │ 2 total             │ │ 1 total            │
+   │ sandbox · pending   │ │ Active: alpha      │ │ 1 overdue           │ │ Sample customer    │
+   ╰─────────────────────╯ ╰────────────────────╯ ╰─────────────────────╯ ╰────────────────────╯
+   ╭─────────────────────╮ ╭────────────────────╮ ╭─────────────────────╮
+   │ 5 ❯ Pix             │ │ 6 ≡ Explorer       │ │ 7 ↻ Sync            │
+   │ 25 operations       │ │ 221 operations     │ │ 2026-11-24          │
+   │ 4 groups            │ │ 34 groups          │ │ API 3.0.0           │
+   ╰─────────────────────╯ ╰────────────────────╯ ╰─────────────────────╯
+   ╭─ Account health · alpha ───────────╮  ╭─ Payments by status ───────────────────────────────╮
+   │ Balance   BRL 12.00                │  │ STATUS      DISTRIBUTION     COUNT       AMOUNT    │
+   │ Approval  ━━━━────  2/4 · 50%      │  │ PENDING                       0   BRL 0.00         │
+   │ Documents    ! PENDING             │  │ RECEIVED    ━━━━━━━━━━━━      1   BRL 10.00        │
+   │ Commercial   ✓ APPROVED            │  │ CONFIRMED                     0   BRL 0.00         │
+   │ Bank account ✓ APPROVED            │  │ OVERDUE     ━━━━━━━━━━━━      1   BRL 25.00        │
+   │ General      ! PENDING             │  │ REFUNDED                      0   BRL 0.00         │
+   │                                    │  │ All payments   2   BRL 35.00                       │
+   │                                    │  │                                                    │
+   │                                    │  │                                                    │
+   │                                    │  │                                                    │
+   │                                    │  │                                                    │
+   │                                    │  │                                                    │
+   │                                    │  │                                                    │
+   ╰────────────────────────────────────╯  ╰────────────────────────────────────────────────────╯
+
+   r reload  Enter open  │  ? help  q quit                                           ^K commands"
+`;
+
+exports[`accounts with 1 accounts at 100x30 1`] = `
+"   ▌ Asaasfy  v<VERSION>  c alpha · SANDBOX  › Accounts
+
+   ╭─ Named accounts ───────────────────────────────────────────────────────────────────────────╮
+   │   Name           Environment        Label         Masked key            Default            │
+   │ ▌ alpha          ◆ sandbox          Finance       $aact_hmlg_…5678      ● default          │
+   │                                                                                            │
+   │                                                                                            │
+   │                                                                                            │
+   │                                                                                            │
+   │                                                                                            │
+   │                                                                                            │
+   │                                                                                            │
+   │                                                                                            │
+   │                                                                                            │
+   │                                                                                            │
+   │                                                                                            │
+   │                                                                                            │
+   │                                                                                            │
+   │                                                                                            │
+   │                                                                                            │
+   │                                                                                            │
+   │                                                                                            │
+   │                                                                                            │
+   │                                                                                            │
+   │                                                                                            │
+   │                                                                                            │
+   │                                                                                            │
+   ╰────────────────────────────────────────────────────────────────────────────────────────────╯
+
+   1 account  a add  u default  t test  r rename  v reveal  │  ? help  q quit        ^K commands"
+`;
+
+exports[`explorer with 1 accounts at 100x30 1`] = `
+"   ▌ Asaasfy  v<VERSION>  c alpha · SANDBOX  › Explorer
+
+   ╭─ Catalog · 221/221 ────────────────╮╭─ Operation ──────────────────────────────────────────╮
+   │   Method Action         Access    █││ GET /v3/myAccount/documents                          │
+   │ account-documents · 5             █││ Verificar documentos pendentes                       │
+   │ ▌ GET    list           ○ read     ││ Lista os documentos necessários para a aprovação     │
+   │   POST   upload         ! write    ││ cadastral da conta autenticada e retorna o           │
+   │   GET    get            ○ read     ││ \`onboardingUrl\` quando o envio deve ocorrer pelo     │
+   │   POST   update         ! write    ││ fluxo externo do Asaas.                              │
+   │   DELETE delete         ! write    ││                                                      │
+   │ anticipations · 8                  ││                                                      │
+   │   GET    get            ○ read     ││                                                      │
+   │   POST   create         ! write    ││                                                      │
+   │   GET    list           ○ read     ││                                                      │
+   │   POST   simulate       ! write    ││                                                      │
+   │   PUT    confi...update ! write    ││                                                      │
+   │   GET    confi...ns-get ○ read     ││                                                      │
+   │   GET    limits-get     ○ read     ││                                                      │
+   │   POST   cancel         ! write    ││                                                      │
+   │ bill · 5                           ││                                                      │
+   │   POST   create         ! write    ││                                                      │
+   │   GET    list           ○ read     ││                                                      │
+   │   POST   simulate       ! write    ││                                                      │
+   │   GET    get            ○ read     ││                                                      │
+   │   POST   cancel         ! write    ││                                                      │
+   │ chargebacks · 3                    ││                                                      │
+   │   POST   dispute        ! write    ││                                                      │
+   ╰────────────────────────────────────╯╰──────────────────────────────────────────────────────╯
+
+   Catalog  / filter  x execute  │  ? help  q quit                                   ^K commands"
+`;
+
+exports[`payments with 1 accounts at 100x30 1`] = `
+"   ▌ Asaasfy  v<VERSION>  c alpha · SANDBOX  › Payments
+
+   ╭─ Payments · 2/2 ───────────────────────────────────────────────────────────────────────────╮
+   │   Description                   ID                            BRL Status                   │
+   │ ▌ Invoice one                   p1                          10.00 ✓ RECEIVED               │
+   │   Invoice two                   p2                          25.00 ! OVERDUE                │
+   │                                                                                            │
+   │                                                                                            │
+   │                                                                                            │
+   │                                                                                            │
+   │                                                                                            │
+   │                                                                                            │
+   │                                                                                            │
+   │                                                                                            │
+   │                                                                                            │
+   │                                                                                            │
+   │                                                                                            │
+   │                                                                                            │
+   │                                                                                            │
+   │                                                                                            │
+   │                                                                                            │
+   │                                                                                            │
+   │                                                                                            │
+   │                                                                                            │
+   │                                                                                            │
+   │                                                                                            │
+   │                                                                                            │
+   ╰────────────────────────────────────────────────────────────────────────────────────────────╯
+
+   Total BRL 35.00  / filter  r reload  │  ? help  q quit                            ^K commands"
+`;
+
+exports[`customers with 1 accounts at 100x30 1`] = `
+"   ▌ Asaasfy  v<VERSION>  c alpha · SANDBOX  › Customers
+
+   ╭─ Customers · 1/1 ──────────────────────────────────────────────────────────────────────────╮
+   │   Name                     ID              Email                       Status              │
+   │ ▌ Sample customer          c1              customer@example.test       ✓ ACTIVE            │
+   │                                                                                            │
+   │                                                                                            │
+   │                                                                                            │
+   │                                                                                            │
+   │                                                                                            │
+   │                                                                                            │
+   │                                                                                            │
+   │                                                                                            │
+   │                                                                                            │
+   │                                                                                            │
+   │                                                                                            │
+   │                                                                                            │
+   │                                                                                            │
+   │                                                                                            │
+   │                                                                                            │
+   │                                                                                            │
+   │                                                                                            │
+   │                                                                                            │
+   │                                                                                            │
+   │                                                                                            │
+   │                                                                                            │
+   │                                                                                            │
+   ╰────────────────────────────────────────────────────────────────────────────────────────────╯
+
+   1 customer  / filter  r reload  │  ? help  q quit                                 ^K commands"
+`;
+
+exports[`home with 0 accounts at 120x32 1`] = `
+"   ▌ Asaasfy  v<VERSION>  c No account  › Home
+
+   → Add your first account
+   ╭─────────────────────────╮ ╭──────────────────────────╮ ╭─────────────────────────╮ ╭─────────────────────────╮
+   │ 1 ⌂ Account             │ │ 2 ◈ Accounts             │ │ 3 ≡ Payments            │ │ 4 ≡ Customers           │
+   │ ○ Locked                │ │ 0 saved                  │ │ ○ Locked                │ │ ○ Locked                │
+   │                         │ │                          │ │                         │ │                         │
+   ╰─────────────────────────╯ ╰──────────────────────────╯ ╰─────────────────────────╯ ╰─────────────────────────╯
+   ╭─────────────────────────╮ ╭──────────────────────────╮ ╭─────────────────────────╮
+   │ 5 ❯ Pix                 │ │ 6 ≡ Explorer             │ │ 7 ↻ Sync                │
+   │ ○ Locked                │ │ ○ Locked                 │ │ ○ Locked                │
+   │                         │ │                          │ │                         │
+   ╰─────────────────────────╯ ╰──────────────────────────╯ ╰─────────────────────────╯
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   r reload  Enter open  │  ? help  q quit                                                               ^K commands"
+`;
+
+exports[`home with 1 accounts at 120x32 1`] = `
+"   ▌ Asaasfy  v<VERSION>  c alpha · SANDBOX  › Home
+
+   → Review active account
+   ╭─────────────────────────╮ ╭──────────────────────────╮ ╭─────────────────────────╮ ╭─────────────────────────╮
+   │ 1 ⌂ Account             │ │ 2 ◈ Accounts             │ │ 3 ≡ Payments            │ │ 4 ≡ Customers           │
+   │ BRL 12.00               │ │ 1 saved                  │ │ 2 total                 │ │ 1 total                 │
+   │ sandbox · pending       │ │ Active: alpha            │ │ 1 overdue               │ │ Sample customer         │
+   ╰─────────────────────────╯ ╰──────────────────────────╯ ╰─────────────────────────╯ ╰─────────────────────────╯
+   ╭─────────────────────────╮ ╭──────────────────────────╮ ╭─────────────────────────╮
+   │ 5 ❯ Pix                 │ │ 6 ≡ Explorer             │ │ 7 ↻ Sync                │
+   │ 25 operations           │ │ 221 operations           │ │ 2026-11-24              │
+   │ 4 groups                │ │ 34 groups                │ │ API 3.0.0               │
+   ╰─────────────────────────╯ ╰──────────────────────────╯ ╰─────────────────────────╯
+   ╭─ Account health · alpha ───────────────────╮  ╭─ Payments by status ───────────────────────────────────────────╮
+   │ Balance   BRL 12.00                        │  │ STATUS      DISTRIBUTION     COUNT       AMOUNT                │
+   │ Approval  ━━━━────  2/4 · 50%              │  │ PENDING                       0   BRL 0.00                     │
+   │ Documents    ! PENDING                     │  │ RECEIVED    ━━━━━━━━━━━━      1   BRL 10.00                    │
+   │ Commercial   ✓ APPROVED                    │  │ CONFIRMED                     0   BRL 0.00                     │
+   │ Bank account ✓ APPROVED                    │  │ OVERDUE     ━━━━━━━━━━━━      1   BRL 25.00                    │
+   │ General      ! PENDING                     │  │ REFUNDED                      0   BRL 0.00                     │
+   │                                            │  │ All payments   2   BRL 35.00                                   │
+   │                                            │  │                                                                │
+   │                                            │  │                                                                │
+   │                                            │  │                                                                │
+   │                                            │  │                                                                │
+   │                                            │  │                                                                │
+   │                                            │  │                                                                │
+   │                                            │  │                                                                │
+   │                                            │  │                                                                │
+   ╰────────────────────────────────────────────╯  ╰────────────────────────────────────────────────────────────────╯
+
+   r reload  Enter open  │  ? help  q quit                                                               ^K commands"
+`;
+
+exports[`accounts with 1 accounts at 120x32 1`] = `
+"   ▌ Asaasfy  v<VERSION>  c alpha · SANDBOX  › Accounts
+
+   ╭─ Named accounts ────────────────────────────────────────────────────╮  ╭─ Account details ─────────────────────╮
+   │   Name       Environment   Label     Masked key       Default       │  │ Account                               │
+   │ ▌ alpha      ◆ sandbox     Finance   $aact_hmlg_…5678 ● default     │  │ alpha                                 │
+   │                                                                     │  │ Environment                           │
+   │                                                                     │  │ sandbox                               │
+   │                                                                     │  │ Label                                 │
+   │                                                                     │  │ Finance                               │
+   │                                                                     │  │ Added at                              │
+   │                                                                     │  │ 2000-01-01T00:00:00.000Z              │
+   │                                                                     │  │ Default                               │
+   │                                                                     │  │ ● default                             │
+   │                                                                     │  │                                       │
+   │                                                                     │  │                                       │
+   │                                                                     │  │                                       │
+   │                                                                     │  │                                       │
+   │                                                                     │  │                                       │
+   │                                                                     │  │                                       │
+   │                                                                     │  │                                       │
+   │                                                                     │  │                                       │
+   │                                                                     │  │                                       │
+   │                                                                     │  │                                       │
+   │                                                                     │  │                                       │
+   │                                                                     │  │                                       │
+   │                                                                     │  │                                       │
+   │                                                                     │  │                                       │
+   │                                                                     │  │                                       │
+   │                                                                     │  │                                       │
+   ╰─────────────────────────────────────────────────────────────────────╯  ╰───────────────────────────────────────╯
+
+   1 account  a add  u default  t test  r rename  v reveal  d remove  │  ? help  q quit                  ^K commands"
+`;
+
+exports[`explorer with 1 accounts at 120x32 1`] = `
+"   ▌ Asaasfy  v<VERSION>  c alpha · SANDBOX  › Explorer
+
+   ╭─ Catalog · 221/221 ────────────────────────╮╭─ Operation ──────────────────────────────────────────────────────╮
+   │   Method Action                 Access    █││ GET /v3/myAccount/documents                                      │
+   │ account-documents · 5                     █││ Verificar documentos pendentes                                   │
+   │ ▌ GET    list                   ○ read    ▀││ Lista os documentos necessários para a aprovação cadastral da    │
+   │   POST   upload                 ! write    ││ conta autenticada e retorna o \`onboardingUrl\` quando o envio     │
+   │   GET    get                    ○ read     ││ deve ocorrer pelo fluxo externo do Asaas.                        │
+   │   POST   update                 ! write    ││                                                                  │
+   │   DELETE delete                 ! write    ││                                                                  │
+   │ anticipations · 8                          ││                                                                  │
+   │   GET    get                    ○ read     ││                                                                  │
+   │   POST   create                 ! write    ││                                                                  │
+   │   GET    list                   ○ read     ││                                                                  │
+   │   POST   simulate               ! write    ││                                                                  │
+   │   PUT    configurations-update  ! write    ││                                                                  │
+   │   GET    configurations-get     ○ read     ││                                                                  │
+   │   GET    limits-get             ○ read     ││                                                                  │
+   │   POST   cancel                 ! write    ││                                                                  │
+   │ bill · 5                                   ││                                                                  │
+   │   POST   create                 ! write    ││                                                                  │
+   │   GET    list                   ○ read     ││                                                                  │
+   │   POST   simulate               ! write    ││                                                                  │
+   │   GET    get                    ○ read     ││                                                                  │
+   │   POST   cancel                 ! write    ││                                                                  │
+   │ chargebacks · 3                            ││                                                                  │
+   │   POST   dispute                ! write    ││                                                                  │
+   │   GET    list                   ○ read     ││                                                                  │
+   │   GET    get                    ○ read     ││                                                                  │
+   ╰────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────────────╯
+
+   Catalog  / filter  x execute  │  ? help  q quit                                                       ^K commands"
+`;
+
+exports[`payments with 1 accounts at 120x32 1`] = `
+"   ▌ Asaasfy  v<VERSION>  c alpha · SANDBOX  › Payments
+
+   ╭─ Payments · 2/2 ────────────────────────────────────────────────────╮  ╭─ Payment details ─────────────────────╮
+   │   Description           ID                   BRL Status             │  │ Customer                              │
+   │ ▌ Invoice one           p1                 10.00 ✓ RECEIVED         │  │ c1                                    │
+   │   Invoice two           p2                 25.00 ! OVERDUE          │  │ Amount                                │
+   │                                                                     │  │ BRL 10.00                             │
+   │                                                                     │  │ Due date                              │
+   │                                                                     │  │ 2026-11-20                            │
+   │                                                                     │  │ Billing method                        │
+   │                                                                     │  │ PIX                                   │
+   │                                                                     │  │ Invoice URL                           │
+   │                                                                     │  │ https://example.test/invoices/p1      │
+   │                                                                     │  │                                       │
+   │                                                                     │  │                                       │
+   │                                                                     │  │                                       │
+   │                                                                     │  │                                       │
+   │                                                                     │  │                                       │
+   │                                                                     │  │                                       │
+   │                                                                     │  │                                       │
+   │                                                                     │  │                                       │
+   │                                                                     │  │                                       │
+   │                                                                     │  │                                       │
+   │                                                                     │  │                                       │
+   │                                                                     │  │                                       │
+   │                                                                     │  │                                       │
+   │                                                                     │  │                                       │
+   │                                                                     │  │                                       │
+   │                                                                     │  │                                       │
+   ╰─────────────────────────────────────────────────────────────────────╯  ╰───────────────────────────────────────╯
+
+   Total BRL 35.00  / filter  r reload  │  ? help  q quit                                                ^K commands"
+`;
+
+exports[`customers with 1 accounts at 120x32 1`] = `
+"   ▌ Asaasfy  v<VERSION>  c alpha · SANDBOX  › Customers
+
+   ╭─ Customers · 1/1 ──────────────────────────────────────────────────────────────────────────────────────────────╮
+   │   Name                          ID                   Email                            Status                   │
+   │ ▌ Sample customer               c1                   customer@example.test            ✓ ACTIVE                 │
+   │                                                                                                                │
+   │                                                                                                                │
+   │                                                                                                                │
+   │                                                                                                                │
+   │                                                                                                                │
+   │                                                                                                                │
+   │                                                                                                                │
+   │                                                                                                                │
+   │                                                                                                                │
+   │                                                                                                                │
+   │                                                                                                                │
+   │                                                                                                                │
+   │                                                                                                                │
+   │                                                                                                                │
+   │                                                                                                                │
+   │                                                                                                                │
+   │                                                                                                                │
+   │                                                                                                                │
+   │                                                                                                                │
+   │                                                                                                                │
+   │                                                                                                                │
+   │                                                                                                                │
+   │                                                                                                                │
+   │                                                                                                                │
+   ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+   1 customer  / filter  r reload  │  ? help  q quit                                                     ^K commands"
+`;
+
+exports[`home with 0 accounts at 130x32 1`] = `
+"   ▌ Asaasfy  v<VERSION>  c No account  › Home
+
+   → Add your first account
+   ╭────────────────────────────╮ ╭────────────────────────────╮ ╭───────────────────────────╮ ╭────────────────────────────╮
+   │ 1 ⌂ Account                │ │ 2 ◈ Accounts               │ │ 3 ≡ Payments              │ │ 4 ≡ Customers              │
+   │ ○ Locked                   │ │ 0 saved                    │ │ ○ Locked                  │ │ ○ Locked                   │
+   │                            │ │                            │ │                           │ │                            │
+   ╰────────────────────────────╯ ╰────────────────────────────╯ ╰───────────────────────────╯ ╰────────────────────────────╯
+   ╭────────────────────────────╮ ╭────────────────────────────╮ ╭───────────────────────────╮
+   │ 5 ❯ Pix                    │ │ 6 ≡ Explorer               │ │ 7 ↻ Sync                  │
+   │ ○ Locked                   │ │ ○ Locked                   │ │ ○ Locked                  │
+   │                            │ │                            │ │                           │
+   ╰────────────────────────────╯ ╰────────────────────────────╯ ╰───────────────────────────╯
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   r reload  Enter open  │  ? help  q quit                                                                         ^K commands"
+`;
+
+exports[`home with 1 accounts at 130x32 1`] = `
+"   ▌ Asaasfy  v<VERSION>  c alpha · SANDBOX  › Home
+
+   → Review active account
+   ╭────────────────────────────╮ ╭────────────────────────────╮ ╭───────────────────────────╮ ╭────────────────────────────╮
+   │ 1 ⌂ Account                │ │ 2 ◈ Accounts               │ │ 3 ≡ Payments              │ │ 4 ≡ Customers              │
+   │ BRL 12.00                  │ │ 1 saved                    │ │ 2 total                   │ │ 1 total                    │
+   │ sandbox · pending          │ │ Active: alpha              │ │ 1 overdue                 │ │ Sample customer            │
+   ╰────────────────────────────╯ ╰────────────────────────────╯ ╰───────────────────────────╯ ╰────────────────────────────╯
+   ╭────────────────────────────╮ ╭────────────────────────────╮ ╭───────────────────────────╮
+   │ 5 ❯ Pix                    │ │ 6 ≡ Explorer               │ │ 7 ↻ Sync                  │
+   │ 25 operations              │ │ 221 operations             │ │ 2026-11-24                │
+   │ 4 groups                   │ │ 34 groups                  │ │ API 3.0.0                 │
+   ╰────────────────────────────╯ ╰────────────────────────────╯ ╰───────────────────────────╯
+   ╭─ Account health · alpha ───────────────────────╮  ╭─ Payments by status ─────────────────────────────────────────────────╮
+   │ Balance   BRL 12.00                            │  │ STATUS      DISTRIBUTION     COUNT       AMOUNT                      │
+   │ Approval  ━━━━────  2/4 · 50%                  │  │ PENDING                       0   BRL 0.00                           │
+   │ Documents    ! PENDING                         │  │ RECEIVED    ━━━━━━━━━━━━      1   BRL 10.00                          │
+   │ Commercial   ✓ APPROVED                        │  │ CONFIRMED                     0   BRL 0.00                           │
+   │ Bank account ✓ APPROVED                        │  │ OVERDUE     ━━━━━━━━━━━━      1   BRL 25.00                          │
+   │ General      ! PENDING                         │  │ REFUNDED                      0   BRL 0.00                           │
+   │                                                │  │ All payments   2   BRL 35.00                                         │
+   │                                                │  │                                                                      │
+   │                                                │  │                                                                      │
+   │                                                │  │                                                                      │
+   │                                                │  │                                                                      │
+   │                                                │  │                                                                      │
+   │                                                │  │                                                                      │
+   │                                                │  │                                                                      │
+   │                                                │  │                                                                      │
+   ╰────────────────────────────────────────────────╯  ╰──────────────────────────────────────────────────────────────────────╯
+
+   r reload  Enter open  │  ? help  q quit                                                                         ^K commands"
+`;
+
+exports[`accounts with 1 accounts at 130x32 1`] = `
+"   ▌ Asaasfy  v<VERSION>  c alpha · SANDBOX  › Accounts
+
+   ╭─ Named accounts ──────────────────────────────────────────────────────────╮  ╭─ Account details ─────────────────────────╮
+   │   Name        Environment     Label      Masked key        Default        │  │ Account                                   │
+   │ ▌ alpha       ◆ sandbox       Finance    $aact_hmlg_…5678  ● default      │  │ alpha                                     │
+   │                                                                           │  │ Environment                               │
+   │                                                                           │  │ sandbox                                   │
+   │                                                                           │  │ Label                                     │
+   │                                                                           │  │ Finance                                   │
+   │                                                                           │  │ Added at                                  │
+   │                                                                           │  │ 2000-01-01T00:00:00.000Z                  │
+   │                                                                           │  │ Default                                   │
+   │                                                                           │  │ ● default                                 │
+   │                                                                           │  │                                           │
+   │                                                                           │  │                                           │
+   │                                                                           │  │                                           │
+   │                                                                           │  │                                           │
+   │                                                                           │  │                                           │
+   │                                                                           │  │                                           │
+   │                                                                           │  │                                           │
+   │                                                                           │  │                                           │
+   │                                                                           │  │                                           │
+   │                                                                           │  │                                           │
+   │                                                                           │  │                                           │
+   │                                                                           │  │                                           │
+   │                                                                           │  │                                           │
+   │                                                                           │  │                                           │
+   │                                                                           │  │                                           │
+   │                                                                           │  │                                           │
+   ╰───────────────────────────────────────────────────────────────────────────╯  ╰───────────────────────────────────────────╯
+
+   1 account  a add  u default  t test  r rename  v reveal  d remove  │  ? help  q quit                            ^K commands"
+`;
+
+exports[`explorer with 1 accounts at 130x32 1`] = `
+"   ▌ Asaasfy  v<VERSION>  c alpha · SANDBOX  › Explorer
+
+   ╭─ Catalog · 221/221 ────────────────────────────╮╭─ Operation ────────────────────────────────────────────────────────────╮
+   │   Method Action                     Access    █││ GET /v3/myAccount/documents                                            │
+   │ account-documents · 5                         █││ Verificar documentos pendentes                                         │
+   │ ▌ GET    list                       ○ read    ▀││ Lista os documentos necessários para a aprovação cadastral da conta    │
+   │   POST   upload                     ! write    ││ autenticada e retorna o \`onboardingUrl\` quando o envio deve ocorrer    │
+   │   GET    get                        ○ read     ││ pelo fluxo externo do Asaas.                                           │
+   │   POST   update                     ! write    ││                                                                        │
+   │   DELETE delete                     ! write    ││                                                                        │
+   │ anticipations · 8                              ││                                                                        │
+   │   GET    get                        ○ read     ││                                                                        │
+   │   POST   create                     ! write    ││                                                                        │
+   │   GET    list                       ○ read     ││                                                                        │
+   │   POST   simulate                   ! write    ││                                                                        │
+   │   PUT    configurations-update      ! write    ││                                                                        │
+   │   GET    configurations-get         ○ read     ││                                                                        │
+   │   GET    limits-get                 ○ read     ││                                                                        │
+   │   POST   cancel                     ! write    ││                                                                        │
+   │ bill · 5                                       ││                                                                        │
+   │   POST   create                     ! write    ││                                                                        │
+   │   GET    list                       ○ read     ││                                                                        │
+   │   POST   simulate                   ! write    ││                                                                        │
+   │   GET    get                        ○ read     ││                                                                        │
+   │   POST   cancel                     ! write    ││                                                                        │
+   │ chargebacks · 3                                ││                                                                        │
+   │   POST   dispute                    ! write    ││                                                                        │
+   │   GET    list                       ○ read     ││                                                                        │
+   │   GET    get                        ○ read     ││                                                                        │
+   ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+
+   Catalog  / filter  x execute  │  ? help  q quit                                                                 ^K commands"
+`;
+
+exports[`payments with 1 accounts at 130x32 1`] = `
+"   ▌ Asaasfy  v<VERSION>  c alpha · SANDBOX  › Payments
+
+   ╭─ Payments · 2/2 ──────────────────────────────────────────────────────────╮  ╭─ Payment details ─────────────────────────╮
+   │   Description             ID                      BRL Status              │  │ Customer                                  │
+   │ ▌ Invoice one             p1                    10.00 ✓ RECEIVED          │  │ c1                                        │
+   │   Invoice two             p2                    25.00 ! OVERDUE           │  │ Amount                                    │
+   │                                                                           │  │ BRL 10.00                                 │
+   │                                                                           │  │ Due date                                  │
+   │                                                                           │  │ 2026-11-20                                │
+   │                                                                           │  │ Billing method                            │
+   │                                                                           │  │ PIX                                       │
+   │                                                                           │  │ Invoice URL                               │
+   │                                                                           │  │ https://example.test/invoices/p1          │
+   │                                                                           │  │                                           │
+   │                                                                           │  │                                           │
+   │                                                                           │  │                                           │
+   │                                                                           │  │                                           │
+   │                                                                           │  │                                           │
+   │                                                                           │  │                                           │
+   │                                                                           │  │                                           │
+   │                                                                           │  │                                           │
+   │                                                                           │  │                                           │
+   │                                                                           │  │                                           │
+   │                                                                           │  │                                           │
+   │                                                                           │  │                                           │
+   │                                                                           │  │                                           │
+   │                                                                           │  │                                           │
+   │                                                                           │  │                                           │
+   │                                                                           │  │                                           │
+   ╰───────────────────────────────────────────────────────────────────────────╯  ╰───────────────────────────────────────────╯
+
+   Total BRL 35.00  / filter  r reload  │  ? help  q quit                                                          ^K commands"
+`;
+
+exports[`customers with 1 accounts at 130x32 1`] = `
+"   ▌ Asaasfy  v<VERSION>  c alpha · SANDBOX  › Customers
+
+   ╭─ Customers · 1/1 ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+   │   Name                             ID                     Email                               Status                     │
+   │ ▌ Sample customer                  c1                     customer@example.test               ✓ ACTIVE                   │
+   │                                                                                                                          │
+   │                                                                                                                          │
+   │                                                                                                                          │
+   │                                                                                                                          │
+   │                                                                                                                          │
+   │                                                                                                                          │
+   │                                                                                                                          │
+   │                                                                                                                          │
+   │                                                                                                                          │
+   │                                                                                                                          │
+   │                                                                                                                          │
+   │                                                                                                                          │
+   │                                                                                                                          │
+   │                                                                                                                          │
+   │                                                                                                                          │
+   │                                                                                                                          │
+   │                                                                                                                          │
+   │                                                                                                                          │
+   │                                                                                                                          │
+   │                                                                                                                          │
+   │                                                                                                                          │
+   │                                                                                                                          │
+   │                                                                                                                          │
+   │                                                                                                                          │
+   ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+   1 customer  / filter  r reload  │  ? help  q quit                                                               ^K commands"
+`;
+
+exports[`home with 0 accounts at 130x40 1`] = `
+"   ▌ Asaasfy  v<VERSION>  c No account  › Home
+
+   → Add your first account
+   ╭────────────────────────────╮ ╭────────────────────────────╮ ╭───────────────────────────╮ ╭────────────────────────────╮
+   │ 1 ⌂ Account                │ │ 2 ◈ Accounts               │ │ 3 ≡ Payments              │ │ 4 ≡ Customers              │
+   │ ○ Locked                   │ │ 0 saved                    │ │ ○ Locked                  │ │ ○ Locked                   │
+   │                            │ │                            │ │                           │ │                            │
+   ╰────────────────────────────╯ ╰────────────────────────────╯ ╰───────────────────────────╯ ╰────────────────────────────╯
+   ╭────────────────────────────╮ ╭────────────────────────────╮ ╭───────────────────────────╮
+   │ 5 ❯ Pix                    │ │ 6 ≡ Explorer               │ │ 7 ↻ Sync                  │
+   │ ○ Locked                   │ │ ○ Locked                   │ │ ○ Locked                  │
+   │                            │ │                            │ │                           │
+   ╰────────────────────────────╯ ╰────────────────────────────╯ ╰───────────────────────────╯
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   r reload  Enter open  │  ? help  q quit                                                                         ^K commands"
+`;
+
+exports[`home with 1 accounts at 130x40 1`] = `
+"   ▌ Asaasfy  v<VERSION>  c alpha · SANDBOX  › Home
+
+   → Review active account
+   ╭────────────────────────────╮ ╭────────────────────────────╮ ╭───────────────────────────╮ ╭────────────────────────────╮
+   │ 1 ⌂ Account                │ │ 2 ◈ Accounts               │ │ 3 ≡ Payments              │ │ 4 ≡ Customers              │
+   │ BRL 12.00                  │ │ 1 saved                    │ │ 2 total                   │ │ 1 total                    │
+   │ sandbox · pending          │ │ Active: alpha              │ │ 1 overdue                 │ │ Sample customer            │
+   ╰────────────────────────────╯ ╰────────────────────────────╯ ╰───────────────────────────╯ ╰────────────────────────────╯
+   ╭────────────────────────────╮ ╭────────────────────────────╮ ╭───────────────────────────╮
+   │ 5 ❯ Pix                    │ │ 6 ≡ Explorer               │ │ 7 ↻ Sync                  │
+   │ 25 operations              │ │ 221 operations             │ │ 2026-11-24                │
+   │ 4 groups                   │ │ 34 groups                  │ │ API 3.0.0                 │
+   ╰────────────────────────────╯ ╰────────────────────────────╯ ╰───────────────────────────╯
+   ╭─ Account health · alpha ───────────────────────╮  ╭─ Payments by status ─────────────────────────────────────────────────╮
+   │ Balance   BRL 12.00                            │  │ STATUS      DISTRIBUTION     COUNT       AMOUNT                      │
+   │ Approval  ━━━━────  2/4 · 50%                  │  │ PENDING                       0   BRL 0.00                           │
+   │ Documents    ! PENDING                         │  │ RECEIVED    ━━━━━━━━━━━━      1   BRL 10.00                          │
+   │ Commercial   ✓ APPROVED                        │  │ CONFIRMED                     0   BRL 0.00                           │
+   │ Bank account ✓ APPROVED                        │  │ OVERDUE     ━━━━━━━━━━━━      1   BRL 25.00                          │
+   │ General      ! PENDING                         │  │ REFUNDED                      0   BRL 0.00                           │
+   │                                                │  │ All payments   2   BRL 35.00                                         │
+   │                                                │  │                                                                      │
+   │                                                │  │                                                                      │
+   │                                                │  │                                                                      │
+   │                                                │  │                                                                      │
+   │                                                │  │                                                                      │
+   │                                                │  │                                                                      │
+   │                                                │  │                                                                      │
+   │                                                │  │                                                                      │
+   │                                                │  │                                                                      │
+   │                                                │  │                                                                      │
+   │                                                │  │                                                                      │
+   │                                                │  │                                                                      │
+   │                                                │  │                                                                      │
+   │                                                │  │                                                                      │
+   │                                                │  │                                                                      │
+   │                                                │  │                                                                      │
+   ╰────────────────────────────────────────────────╯  ╰──────────────────────────────────────────────────────────────────────╯
+
+   r reload  Enter open  │  ? help  q quit                                                                         ^K commands"
+`;
+
+exports[`accounts with 1 accounts at 130x40 1`] = `
+"   ▌ Asaasfy  v<VERSION>  c alpha · SANDBOX  › Accounts
+
+   ╭─ Named accounts ──────────────────────────────────────────────────────────╮  ╭─ Account details ─────────────────────────╮
+   │   Name        Environment     Label      Masked key        Default        │  │ Account                                   │
+   │ ▌ alpha       ◆ sandbox       Finance    $aact_hmlg_…5678  ● default      │  │ alpha                                     │
+   │                                                                           │  │ Environment                               │
+   │                                                                           │  │ sandbox                                   │
+   │                                                                           │  │ Label                                     │
+   │                                                                           │  │ Finance                                   │
+   │                                                                           │  │ Added at                                  │
+   │                                                                           │  │ 2000-01-01T00:00:00.000Z                  │
+   │                                                                           │  │ Default                                   │
+   │                                                                           │  │ ● default                                 │
+   │                                                                           │  │                                           │
+   │                                                                           │  │                                           │
+   │                                                                           │  │                                           │
+   │                                                                           │  │                                           │
+   │                                                                           │  │                                           │
+   │                                                                           │  │                                           │
+   │                                                                           │  │                                           │
+   │                                                                           │  │                                           │
+   │                                                                           │  │                                           │
+   │                                                                           │  │                                           │
+   │                                                                           │  │                                           │
+   │                                                                           │  │                                           │
+   │                                                                           │  │                                           │
+   │                                                                           │  │                                           │
+   │                                                                           │  │                                           │
+   │                                                                           │  │                                           │
+   │                                                                           │  │                                           │
+   │                                                                           │  │                                           │
+   │                                                                           │  │                                           │
+   │                                                                           │  │                                           │
+   │                                                                           │  │                                           │
+   │                                                                           │  │                                           │
+   │                                                                           │  │                                           │
+   │                                                                           │  │                                           │
+   ╰───────────────────────────────────────────────────────────────────────────╯  ╰───────────────────────────────────────────╯
+
+   1 account  a add  u default  t test  r rename  v reveal  d remove  │  ? help  q quit                            ^K commands"
+`;
+
+exports[`explorer with 1 accounts at 130x40 1`] = `
+"   ▌ Asaasfy  v<VERSION>  c alpha · SANDBOX  › Explorer
+
+   ╭─ Catalog · 221/221 ────────────────────────────╮╭─ Operation ────────────────────────────────────────────────────────────╮
+   │   Method Action                     Access    █││ GET /v3/myAccount/documents                                            │
+   │ account-documents · 5                         █││ Verificar documentos pendentes                                         │
+   │ ▌ GET    list                       ○ read    █││ Lista os documentos necessários para a aprovação cadastral da conta    │
+   │   POST   upload                     ! write   █││ autenticada e retorna o \`onboardingUrl\` quando o envio deve ocorrer    │
+   │   GET    get                        ○ read    ▀││ pelo fluxo externo do Asaas.                                           │
+   │   POST   update                     ! write    ││                                                                        │
+   │   DELETE delete                     ! write    ││                                                                        │
+   │ anticipations · 8                              ││                                                                        │
+   │   GET    get                        ○ read     ││                                                                        │
+   │   POST   create                     ! write    ││                                                                        │
+   │   GET    list                       ○ read     ││                                                                        │
+   │   POST   simulate                   ! write    ││                                                                        │
+   │   PUT    configurations-update      ! write    ││                                                                        │
+   │   GET    configurations-get         ○ read     ││                                                                        │
+   │   GET    limits-get                 ○ read     ││                                                                        │
+   │   POST   cancel                     ! write    ││                                                                        │
+   │ bill · 5                                       ││                                                                        │
+   │   POST   create                     ! write    ││                                                                        │
+   │   GET    list                       ○ read     ││                                                                        │
+   │   POST   simulate                   ! write    ││                                                                        │
+   │   GET    get                        ○ read     ││                                                                        │
+   │   POST   cancel                     ! write    ││                                                                        │
+   │ chargebacks · 3                                ││                                                                        │
+   │   POST   dispute                    ! write    ││                                                                        │
+   │   GET    list                       ○ read     ││                                                                        │
+   │   GET    get                        ○ read     ││                                                                        │
+   │ checkouts · 2                                  ││                                                                        │
+   │   POST   create                     ! write    ││                                                                        │
+   │   POST   cancel                     ! write    ││                                                                        │
+   │ credit-bureau-report · 3                       ││                                                                        │
+   │   POST   create                     ! write    ││                                                                        │
+   │   GET    list                       ○ read     ││                                                                        │
+   │   GET    get                        ○ read     ││                                                                        │
+   │ credit-card · 3                                ││                                                                        │
+   ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────╯
+
+   Catalog  / filter  x execute  │  ? help  q quit                                                                 ^K commands"
+`;
+
+exports[`payments with 1 accounts at 130x40 1`] = `
+"   ▌ Asaasfy  v<VERSION>  c alpha · SANDBOX  › Payments
+
+   ╭─ Payments · 2/2 ──────────────────────────────────────────────────────────╮  ╭─ Payment details ─────────────────────────╮
+   │   Description             ID                      BRL Status              │  │ Customer                                  │
+   │ ▌ Invoice one             p1                    10.00 ✓ RECEIVED          │  │ c1                                        │
+   │   Invoice two             p2                    25.00 ! OVERDUE           │  │ Amount                                    │
+   │                                                                           │  │ BRL 10.00                                 │
+   │                                                                           │  │ Due date                                  │
+   │                                                                           │  │ 2026-11-20                                │
+   │                                                                           │  │ Billing method                            │
+   │                                                                           │  │ PIX                                       │
+   │                                                                           │  │ Invoice URL                               │
+   │                                                                           │  │ https://example.test/invoices/p1          │
+   │                                                                           │  │                                           │
+   │                                                                           │  │                                           │
+   │                                                                           │  │                                           │
+   │                                                                           │  │                                           │
+   │                                                                           │  │                                           │
+   │                                                                           │  │                                           │
+   │                                                                           │  │                                           │
+   │                                                                           │  │                                           │
+   │                                                                           │  │                                           │
+   │                                                                           │  │                                           │
+   │                                                                           │  │                                           │
+   │                                                                           │  │                                           │
+   │                                                                           │  │                                           │
+   │                                                                           │  │                                           │
+   │                                                                           │  │                                           │
+   │                                                                           │  │                                           │
+   │                                                                           │  │                                           │
+   │                                                                           │  │                                           │
+   │                                                                           │  │                                           │
+   │                                                                           │  │                                           │
+   │                                                                           │  │                                           │
+   │                                                                           │  │                                           │
+   │                                                                           │  │                                           │
+   │                                                                           │  │                                           │
+   ╰───────────────────────────────────────────────────────────────────────────╯  ╰───────────────────────────────────────────╯
+
+   Total BRL 35.00  / filter  r reload  │  ? help  q quit                                                          ^K commands"
+`;
+
+exports[`customers with 1 accounts at 130x40 1`] = `
+"   ▌ Asaasfy  v<VERSION>  c alpha · SANDBOX  › Customers
+
+   ╭─ Customers · 1/1 ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+   │   Name                             ID                     Email                               Status                     │
+   │ ▌ Sample customer                  c1                     customer@example.test               ✓ ACTIVE                   │
+   │                                                                                                                          │
+   │                                                                                                                          │
+   │                                                                                                                          │
+   │                                                                                                                          │
+   │                                                                                                                          │
+   │                                                                                                                          │
+   │                                                                                                                          │
+   │                                                                                                                          │
+   │                                                                                                                          │
+   │                                                                                                                          │
+   │                                                                                                                          │
+   │                                                                                                                          │
+   │                                                                                                                          │
+   │                                                                                                                          │
+   │                                                                                                                          │
+   │                                                                                                                          │
+   │                                                                                                                          │
+   │                                                                                                                          │
+   │                                                                                                                          │
+   │                                                                                                                          │
+   │                                                                                                                          │
+   │                                                                                                                          │
+   │                                                                                                                          │
+   │                                                                                                                          │
+   │                                                                                                                          │
+   │                                                                                                                          │
+   │                                                                                                                          │
+   │                                                                                                                          │
+   │                                                                                                                          │
+   │                                                                                                                          │
+   │                                                                                                                          │
+   │                                                                                                                          │
+   ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+   1 customer  / filter  r reload  │  ? help  q quit                                                               ^K commands"
+`;
+
+exports[`home with 0 accounts at 200x60 1`] = `
+"   ▌ Asaasfy  v<VERSION>  c No account  › Home
+
+   → Add your first account
+   ╭─────────────────────────────────────────────╮ ╭────────────────────────────────────────────╮ ╭─────────────────────────────────────────────╮ ╭────────────────────────────────────────────╮
+   │ 1 ⌂ Account                                 │ │ 2 ◈ Accounts                               │ │ 3 ≡ Payments                                │ │ 4 ≡ Customers                              │
+   │ ○ Locked                                    │ │ 0 saved                                    │ │ ○ Locked                                    │ │ ○ Locked                                   │
+   │                                             │ │                                            │ │                                             │ │                                            │
+   ╰─────────────────────────────────────────────╯ ╰────────────────────────────────────────────╯ ╰─────────────────────────────────────────────╯ ╰────────────────────────────────────────────╯
+   ╭─────────────────────────────────────────────╮ ╭────────────────────────────────────────────╮ ╭─────────────────────────────────────────────╮
+   │ 5 ❯ Pix                                     │ │ 6 ≡ Explorer                               │ │ 7 ↻ Sync                                    │
+   │ ○ Locked                                    │ │ ○ Locked                                   │ │ ○ Locked                                    │
+   │                                             │ │                                            │ │                                             │
+   ╰─────────────────────────────────────────────╯ ╰────────────────────────────────────────────╯ ╰─────────────────────────────────────────────╯
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   r reload  Enter open  │  ? help  q quit                                                                                                                                               ^K commands"
+`;
+
+exports[`home with 1 accounts at 200x60 1`] = `
+"   ▌ Asaasfy  v<VERSION>  c alpha · SANDBOX  › Home
+
+   → Review active account
+   ╭─────────────────────────────────────────────╮ ╭────────────────────────────────────────────╮ ╭─────────────────────────────────────────────╮ ╭────────────────────────────────────────────╮
+   │ 1 ⌂ Account                                 │ │ 2 ◈ Accounts                               │ │ 3 ≡ Payments                                │ │ 4 ≡ Customers                              │
+   │ BRL 12.00                                   │ │ 1 saved                                    │ │ 2 total                                     │ │ 1 total                                    │
+   │ sandbox · pending                           │ │ Active: alpha                              │ │ 1 overdue                                   │ │ Sample customer                            │
+   ╰─────────────────────────────────────────────╯ ╰────────────────────────────────────────────╯ ╰─────────────────────────────────────────────╯ ╰────────────────────────────────────────────╯
+   ╭─────────────────────────────────────────────╮ ╭────────────────────────────────────────────╮ ╭─────────────────────────────────────────────╮
+   │ 5 ❯ Pix                                     │ │ 6 ≡ Explorer                               │ │ 7 ↻ Sync                                    │
+   │ 25 operations                               │ │ 221 operations                             │ │ 2026-11-24                                  │
+   │ 4 groups                                    │ │ 34 groups                                  │ │ API 3.0.0                                   │
+   ╰─────────────────────────────────────────────╯ ╰────────────────────────────────────────────╯ ╰─────────────────────────────────────────────╯
+   ╭─ Account health · alpha ───────────────────────────────────────────────────╮  ╭─ Payments by status ───────────────────────────────────────────────────────────────────────────────────────────╮
+   │ Balance   BRL 12.00                                                        │  │ STATUS      DISTRIBUTION     COUNT       AMOUNT                                                                │
+   │ Approval  ━━━━────  2/4 · 50%                                              │  │ PENDING                       0   BRL 0.00                                                                     │
+   │ Documents    ! PENDING                                                     │  │ RECEIVED    ━━━━━━━━━━━━      1   BRL 10.00                                                                    │
+   │ Commercial   ✓ APPROVED                                                    │  │ CONFIRMED                     0   BRL 0.00                                                                     │
+   │ Bank account ✓ APPROVED                                                    │  │ OVERDUE     ━━━━━━━━━━━━      1   BRL 25.00                                                                    │
+   │ General      ! PENDING                                                     │  │ REFUNDED                      0   BRL 0.00                                                                     │
+   │                                                                            │  │ All payments   2   BRL 35.00                                                                                   │
+   │                                                                            │  │                                                                                                                │
+   │                                                                            │  │                                                                                                                │
+   │                                                                            │  │                                                                                                                │
+   │                                                                            │  │                                                                                                                │
+   │                                                                            │  │                                                                                                                │
+   │                                                                            │  │                                                                                                                │
+   │                                                                            │  │                                                                                                                │
+   │                                                                            │  │                                                                                                                │
+   │                                                                            │  │                                                                                                                │
+   │                                                                            │  │                                                                                                                │
+   │                                                                            │  │                                                                                                                │
+   │                                                                            │  │                                                                                                                │
+   │                                                                            │  │                                                                                                                │
+   │                                                                            │  │                                                                                                                │
+   │                                                                            │  │                                                                                                                │
+   │                                                                            │  │                                                                                                                │
+   │                                                                            │  │                                                                                                                │
+   │                                                                            │  │                                                                                                                │
+   │                                                                            │  │                                                                                                                │
+   │                                                                            │  │                                                                                                                │
+   │                                                                            │  │                                                                                                                │
+   │                                                                            │  │                                                                                                                │
+   │                                                                            │  │                                                                                                                │
+   │                                                                            │  │                                                                                                                │
+   │                                                                            │  │                                                                                                                │
+   │                                                                            │  │                                                                                                                │
+   │                                                                            │  │                                                                                                                │
+   │                                                                            │  │                                                                                                                │
+   │                                                                            │  │                                                                                                                │
+   │                                                                            │  │                                                                                                                │
+   │                                                                            │  │                                                                                                                │
+   │                                                                            │  │                                                                                                                │
+   │                                                                            │  │                                                                                                                │
+   │                                                                            │  │                                                                                                                │
+   │                                                                            │  │                                                                                                                │
+   │                                                                            │  │                                                                                                                │
+   ╰────────────────────────────────────────────────────────────────────────────╯  ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+   r reload  Enter open  │  ? help  q quit                                                                                                                                               ^K commands"
+`;
+
+exports[`accounts with 1 accounts at 200x60 1`] = `
+"   ▌ Asaasfy  v<VERSION>  c alpha · SANDBOX  › Accounts
+
+   ╭─ Named accounts ─────────────────────────────────────────────────────────────────────────────────────────────────────╮  ╭─ Account details ────────────────────────────────────────────────────╮
+   │   Name                Environment              Label            Masked key                   Default                 │  │ Account                                                              │
+   │ ▌ alpha               ◆ sandbox                Finance          $aact_hmlg_…5678             ● default               │  │ alpha                                                                │
+   │                                                                                                                      │  │ Environment                                                          │
+   │                                                                                                                      │  │ sandbox                                                              │
+   │                                                                                                                      │  │ Label                                                                │
+   │                                                                                                                      │  │ Finance                                                              │
+   │                                                                                                                      │  │ Added at                                                             │
+   │                                                                                                                      │  │ 2000-01-01T00:00:00.000Z                                             │
+   │                                                                                                                      │  │ Default                                                              │
+   │                                                                                                                      │  │ ● default                                                            │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯  ╰──────────────────────────────────────────────────────────────────────╯
+
+   1 account  a add  u default  t test  r rename  v reveal  d remove  │  ? help  q quit                                                                                                  ^K commands"
+`;
+
+exports[`explorer with 1 accounts at 200x60 1`] = `
+"   ▌ Asaasfy  v<VERSION>  c alpha · SANDBOX  › Explorer
+
+   ╭─ Catalog · 221/221 ────────────────────────────────────────────────────────╮╭─ Operation ──────────────────────────────────────────────────────────────────────────────────────────────────────╮
+   │   Method Action                                                 Access    █││ GET /v3/myAccount/documents                                                                                      │
+   │ account-documents · 5                                                     █││ Verificar documentos pendentes                                                                                   │
+   │ ▌ GET    list                                                   ○ read    █││ Lista os documentos necessários para a aprovação cadastral da conta autenticada e retorna o \`onboardingUrl\`      │
+   │   POST   upload                                                 ! write   █││ quando o envio deve ocorrer pelo fluxo externo do Asaas.                                                         │
+   │   GET    get                                                    ○ read    █││                                                                                                                  │
+   │   POST   update                                                 ! write   █││                                                                                                                  │
+   │   DELETE delete                                                 ! write   █││                                                                                                                  │
+   │ anticipations · 8                                                         █││                                                                                                                  │
+   │   GET    get                                                    ○ read    █││                                                                                                                  │
+   │   POST   create                                                 ! write   █││                                                                                                                  │
+   │   GET    list                                                   ○ read    █││                                                                                                                  │
+   │   POST   simulate                                               ! write    ││                                                                                                                  │
+   │   PUT    configurations-update                                  ! write    ││                                                                                                                  │
+   │   GET    configurations-get                                     ○ read     ││                                                                                                                  │
+   │   GET    limits-get                                             ○ read     ││                                                                                                                  │
+   │   POST   cancel                                                 ! write    ││                                                                                                                  │
+   │ bill · 5                                                                   ││                                                                                                                  │
+   │   POST   create                                                 ! write    ││                                                                                                                  │
+   │   GET    list                                                   ○ read     ││                                                                                                                  │
+   │   POST   simulate                                               ! write    ││                                                                                                                  │
+   │   GET    get                                                    ○ read     ││                                                                                                                  │
+   │   POST   cancel                                                 ! write    ││                                                                                                                  │
+   │ chargebacks · 3                                                            ││                                                                                                                  │
+   │   POST   dispute                                                ! write    ││                                                                                                                  │
+   │   GET    list                                                   ○ read     ││                                                                                                                  │
+   │   GET    get                                                    ○ read     ││                                                                                                                  │
+   │ checkouts · 2                                                              ││                                                                                                                  │
+   │   POST   create                                                 ! write    ││                                                                                                                  │
+   │   POST   cancel                                                 ! write    ││                                                                                                                  │
+   │ credit-bureau-report · 3                                                   ││                                                                                                                  │
+   │   POST   create                                                 ! write    ││                                                                                                                  │
+   │   GET    list                                                   ○ read     ││                                                                                                                  │
+   │   GET    get                                                    ○ read     ││                                                                                                                  │
+   │ credit-card · 3                                                            ││                                                                                                                  │
+   │   POST   tokenize                                               ! write    ││                                                                                                                  │
+   │   POST   pre-authorization-config-update                        ! write    ││                                                                                                                  │
+   │   GET    pre-authorization-config-get                           ○ read     ││                                                                                                                  │
+   │ customers · 7                                                              ││                                                                                                                  │
+   │   POST   create                                                 ! write    ││                                                                                                                  │
+   │   GET    list                                                   ○ read     ││                                                                                                                  │
+   │   GET    get                                                    ○ read     ││                                                                                                                  │
+   │   PUT    update                                                 ! write    ││                                                                                                                  │
+   │   DELETE delete                                                 ! write    ││                                                                                                                  │
+   │   POST   restore                                                ! write    ││                                                                                                                  │
+   │   GET    notifications-list                                     ○ read     ││                                                                                                                  │
+   │ escrow · 6                                                                 ││                                                                                                                  │
+   │   POST   default-create                                         ! write    ││                                                                                                                  │
+   │   POST   finish                                                 ! write    ││                                                                                                                  │
+   │   POST   subaccount-update                                      ! write    ││                                                                                                                  │
+   │   GET    subaccount-get                                         ○ read     ││                                                                                                                  │
+   │   GET    default-get                                            ○ read     ││                                                                                                                  │
+   │   GET    payment-get                                            ○ read     ││                                                                                                                  │
+   │ finance · 3                                                                ││                                                                                                                  │
+   │   GET    balance-get                                            ○ read     ││                                                                                                                  │
+   ╰────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+   Catalog  / filter  x execute  │  ? help  q quit                                                                                                                                       ^K commands"
+`;
+
+exports[`payments with 1 accounts at 200x60 1`] = `
+"   ▌ Asaasfy  v<VERSION>  c alpha · SANDBOX  › Payments
+
+   ╭─ Payments · 2/2 ─────────────────────────────────────────────────────────────────────────────────────────────────────╮  ╭─ Payment details ────────────────────────────────────────────────────╮
+   │   Description                             ID                                      BRL Status                         │  │ Customer                                                             │
+   │ ▌ Invoice one                             p1                                    10.00 ✓ RECEIVED                     │  │ c1                                                                   │
+   │   Invoice two                             p2                                    25.00 ! OVERDUE                      │  │ Amount                                                               │
+   │                                                                                                                      │  │ BRL 10.00                                                            │
+   │                                                                                                                      │  │ Due date                                                             │
+   │                                                                                                                      │  │ 2026-11-20                                                           │
+   │                                                                                                                      │  │ Billing method                                                       │
+   │                                                                                                                      │  │ PIX                                                                  │
+   │                                                                                                                      │  │ Invoice URL                                                          │
+   │                                                                                                                      │  │ https://example.test/invoices/p1                                     │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   │                                                                                                                      │  │                                                                      │
+   ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯  ╰──────────────────────────────────────────────────────────────────────╯
+
+   Total BRL 35.00  / filter  r reload  │  ? help  q quit                                                                                                                                ^K commands"
+`;
+
+exports[`customers with 1 accounts at 200x60 1`] = `
+"   ▌ Asaasfy  v<VERSION>  c alpha · SANDBOX  › Customers
+
+   ╭─ Customers · 1/1 ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+   │   Name                                                 ID                                 Email                                                      Status                                    │
+   │ ▌ Sample customer                                      c1                                 customer@example.test                                      ✓ ACTIVE                                  │
+   │                                                                                                                                                                                                │
+   │                                                                                                                                                                                                │
+   │                                                                                                                                                                                                │
+   │                                                                                                                                                                                                │
+   │                                                                                                                                                                                                │
+   │                                                                                                                                                                                                │
+   │                                                                                                                                                                                                │
+   │                                                                                                                                                                                                │
+   │                                                                                                                                                                                                │
+   │                                                                                                                                                                                                │
+   │                                                                                                                                                                                                │
+   │                                                                                                                                                                                                │
+   │                                                                                                                                                                                                │
+   │                                                                                                                                                                                                │
+   │                                                                                                                                                                                                │
+   │                                                                                                                                                                                                │
+   │                                                                                                                                                                                                │
+   │                                                                                                                                                                                                │
+   │                                                                                                                                                                                                │
+   │                                                                                                                                                                                                │
+   │                                                                                                                                                                                                │
+   │                                                                                                                                                                                                │
+   │                                                                                                                                                                                                │
+   │                                                                                                                                                                                                │
+   │                                                                                                                                                                                                │
+   │                                                                                                                                                                                                │
+   │                                                                                                                                                                                                │
+   │                                                                                                                                                                                                │
+   │                                                                                                                                                                                                │
+   │                                                                                                                                                                                                │
+   │                                                                                                                                                                                                │
+   │                                                                                                                                                                                                │
+   │                                                                                                                                                                                                │
+   │                                                                                                                                                                                                │
+   │                                                                                                                                                                                                │
+   │                                                                                                                                                                                                │
+   │                                                                                                                                                                                                │
+   │                                                                                                                                                                                                │
+   │                                                                                                                                                                                                │
+   │                                                                                                                                                                                                │
+   │                                                                                                                                                                                                │
+   │                                                                                                                                                                                                │
+   │                                                                                                                                                                                                │
+   │                                                                                                                                                                                                │
+   │                                                                                                                                                                                                │
+   │                                                                                                                                                                                                │
+   │                                                                                                                                                                                                │
+   │                                                                                                                                                                                                │
+   │                                                                                                                                                                                                │
+   │                                                                                                                                                                                                │
+   │                                                                                                                                                                                                │
+   │                                                                                                                                                                                                │
+   ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+   1 customer  / filter  r reload  │  ? help  q quit                                                                                                                                     ^K commands"
+`;

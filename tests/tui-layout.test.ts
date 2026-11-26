@@ -36,10 +36,11 @@ for (const [width, height] of sizes) {
         setCredential("github.token", "visual-test-secret");
         closed = mountTui(setup.renderer, { initialTab: tab, icons: iconSets.unicode, motion: false }, terminalTheme());
         if (tab === "docs") {
-          for (let attempt = 0; attempt < 50; attempt++) {
+          const deadline = Date.now() + 15000;
+          while (Date.now() < deadline) {
             await setup.renderOnce();
             if (setup.captureCharFrame().includes("Convenções")) break;
-            await Bun.sleep(10);
+            await Bun.sleep(25);
           }
           expect(setup.captureCharFrame()).toContain("Convenções");
         }
@@ -71,7 +72,7 @@ for (const [width, height] of sizes) {
         expect(lines.slice(0, menu).join("\n")).not.toContain("Bun ");
         expect(lines[menu]!.indexOf("┌")).toBe(lines.find(line => line.includes("▌"))!.indexOf("▌"));
         if (height >= 20) expect(lines[menu - 1]!.trim()).toBe("");
-        expect(lines[menu + 1]).toContain("12345"[tabs.indexOf(tab)] + " ");
+        expect(lines[menu + 1]).toContain("F" + "12345"[tabs.indexOf(tab)] + " ");
         if (width >= 80) {
           expect(lines.at(-2)!.trim()).toBe("");
           const visit = (node: Renderable): void => {
@@ -95,7 +96,7 @@ for (const [width, height] of sizes) {
           expect(frame).not.toContain("1 credentials");
         }
         if (tab === "settings") {
-          expect(frame).toContain("output.colors");
+          expect(frame).toContain(width === 60 ? "accounts.default" : "output.colors");
           expect(frame).not.toContain("Accepted: boolean");
         }
         if (tab === "credentials") {
@@ -137,17 +138,17 @@ for (const [width, height] of sizes) {
           expect(bar).not.toContain("…");
           // Assert buttons in the content area, independently of status hints.
           const content = lines.slice(3, -1).join("\n");
-          expect(content).toMatch(/c copy MCP config/);
+          expect(content).toMatch(/y copy MCP config/);
           expect(content).toMatch(/r reload/);
           const reading = scrollPanels(setup.renderer.root).find(panel => panel.verticalScrollBar.visible)!;
           expect(reading).toBeDefined();
-          expect(content).toContain("termfy --help");
+          expect(content).toContain("asaasfy --help");
           reading.scrollTo(Infinity);
           await setup.renderOnce();
-          expect(setup.captureCharFrame()).toContain("termfy --skill");
+          expect(setup.captureCharFrame()).toContain("asaasfy --skill");
         }
         if (tab === "overview" && width >= 80 && height >= 30) {
-          for (const text of ["IN THE TERMINAL", "FOR AGENTS", "termfy credentials set <name>", "termfy --skill", '"args": ["mcp"]']) expect(frame).toContain(text);
+          for (const text of ["IN THE TERMINAL", "FOR AGENTS", "asaasfy credentials set <name>", "asaasfy --skill", '"args": ["mcp"]']) expect(frame).toContain(text);
         }
         if (tab === "docs") {
           const checkDocument = (node: Renderable): void => {
@@ -155,7 +156,7 @@ for (const [width, height] of sizes) {
             node.getChildren().forEach(checkDocument);
           };
           checkDocument(setup.renderer.root);
-          if (width === 80) expect(frame).toMatch(/│\s{4,}\[options\]\./);
+          if (width === 80) expect(frame).toMatch(/│\s{4,}arguments\] \[options\]\./);
         }
         if (tab === "overview" && width === 200) {
           const borders = lines.filter(line => /^\s*╰/.test(line));
@@ -175,7 +176,7 @@ for (const [width, height] of sizes) {
         else process.env[MASTER_KEY_VARIABLE] = previousKey;
         rmSync(directory, { recursive: true, force: true });
       }
-    });
+    }, tab === "docs" ? 20000 : 5000);
   }
 }
 

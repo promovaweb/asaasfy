@@ -57,12 +57,17 @@ export interface PromptOptions {
 /** Options of a single-choice dialog. */
 export interface ChooseOptions {
   title: string;
+  /** Optional read-only text above the choices, wrapped within the dialog. */
+  detail?: string;
   items: readonly string[];
   /** Index highlighted when the dialog opens. */
   initial?: number;
 }
 
 export interface ScreenContext {
+  /** Session override and optional catalog search supplied by Home. */
+  accountName?: string;
+  catalogFilter?: string;
   renderer: CliRenderer;
   theme: Theme;
   icons: IconSet;

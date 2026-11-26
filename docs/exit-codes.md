@@ -15,6 +15,11 @@ devem tratar o code antes de interpretar a mensagem.
 | 7 | `PERMISSION` | permissão negada no sistema de arquivos |
 | 8 | `NO_TTY` | a TUI exige um terminal interativo |
 | 9 | `MCP` | o servidor MCP falhou ao iniciar ou perdeu o transporte |
+| 10 | `CONFIRMATION_REQUIRED` | a operação precisa de `--yes` na CLI ou `confirm: true` no MCP |
+| 11 | `AUTHENTICATION` | a API recusou a autenticação ou o acesso (401/403) |
+| 12 | `VALIDATION` | a API rejeitou os dados (400/422) |
+| 13 | `RATE_LIMIT` | limite da API (429), com `retryAfter` quando disponível |
+| 14 | `SERVICE` | falha do serviço (5xx) |
 | 130 | `INTERRUPTED` | entrada cancelada ou processo interrompido com Ctrl+C |
 
 A fonte única é `src/app/exit-codes.ts`. A mesma tabela aparece em `--help`,

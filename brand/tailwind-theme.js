@@ -1,5 +1,5 @@
 /**
- * Tema Tailwind do Termfy Starter Kit, no padrão do Brandfy.
+ * Tema Tailwind do Asaasfy, no padrão do Brandfy.
  *
  * Fonte editável: brand/colors/palette.json.
  * Importe colors em theme.extend.colors no Tailwind CSS 3 ou use os mesmos

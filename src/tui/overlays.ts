@@ -488,10 +488,15 @@ export class Overlays {
       this.open({
         title: options.title,
         icon: "list",
-        width: Math.max(36, Math.min(70, Math.max(...options.items.map((item) => item.length)) + 8)),
-        height: visible + 6,
+        width: options.detail ? 72 : Math.max(36, Math.min(70, Math.max(...options.items.map((item) => item.length)) + 8)),
+        height: visible + (options.detail ? 12 : 6),
         cancel: () => resolve(undefined),
         build: (body, close) => {
+          if (options.detail) {
+            const reading = new ScrollBoxRenderable(this.renderer,{maxHeight:6,scrollX:false});
+            reading.add(new TextRenderable(this.renderer,{content:options.detail,wrapMode:"char",fg:this.theme.text}));
+            body.add(reading);
+          }
           const pick = (index: number) => {
             close();
             resolve(index);

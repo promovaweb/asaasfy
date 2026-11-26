@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createTestRenderer } from "@opentui/core/testing";
 import { HOME_VARIABLE, MASTER_KEY_VARIABLE, paths } from "../src/config/paths.ts";
-import { getPath, readSettings, writeSettings, defaultSettings, setPath } from "../src/config/settings.ts";
+import { flatten, getPath, readSettings, writeSettings, defaultSettings, setPath } from "../src/config/settings.ts";
 import { getCredential, listCredentials } from "../src/config/credentials.ts";
 import { createSettingsScreen } from "../src/tui/screens/settings.ts";
 import { createCredentialsScreen } from "../src/tui/screens/credentials.ts";
@@ -31,7 +31,9 @@ test("settings edits enum and boolean, validates input, confirms reset and persi
     const fixture = createScreenContext(setup.renderer); const screen = createSettingsScreen();
     const settings = defaultSettings(); setPath(settings, "custom.title", "Before"); writeSettings(settings);
     setup.renderer.root.add(screen.mount(fixture.ctx)); await setup.renderOnce();
-    // Sorted keys: custom.title, output.colors, output.format, ...
+    // Navigate past the Asaas settings to the custom test setting.
+    const keys = flatten(settings).map(([key]) => key);
+    for (let i = 0; i < keys.indexOf("custom.title"); i++) await action(screen,"j",fixture.ctx);
     fixture.answers.prompt = async (options) => { expect(options.validate?.("After")).toBeUndefined(); return "After"; };
     await action(screen, "e", fixture.ctx); expect(getPath(readSettings(), "custom.title")).toBe("After");
     await action(screen, "j", fixture.ctx); await action(screen, "e", fixture.ctx); expect(getPath(readSettings(), "output.colors")).toBe(false);

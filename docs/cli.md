@@ -18,6 +18,7 @@
 
 | Option | Efeito |
 | --- | --- |
+| `-a`, `--account <name>` | Seleciona a conta para a execução. |
 | `-h`, `--help` | Help do command atual. Exit code 0. |
 | `-V`, `--version` | Imprime `{{bin}} <version>`. Exit code 0. |
 | `--json` | Saída em JSON com envelope estável. Erros também saem em JSON, em stdout. |
@@ -46,6 +47,35 @@ Em erro:
 
 O exit code do processo é sempre o mesmo de `error.code`. Um agente deve ler
 os dois: o envelope para a mensagem, o code para a classe da falha.
+
+## Contas e API do Asaas
+
+| Command | Uso |
+| --- | --- |
+| `accounts add <name>` | Lê a chave sem eco ou da primeira linha de stdin (`--stdin`), confere os dados comerciais e grava no cofre. |
+| `accounts list` | Lista nomes, ambientes, rótulos, máscaras, datas e conta padrão. |
+| `accounts show <name>` | Exibe uma conta. A opção local `--reveal` inclui o segredo. |
+| `accounts use <name>` | Seleciona a conta padrão. |
+| `accounts rename <from> <to>` | Troca o nome local e acompanha a seleção padrão. |
+| `accounts remove <name> --yes` | Remove a credencial e limpa a seleção se ela era a padrão. |
+| `accounts test [name]` | Consulta os dados comerciais para conferir a credencial. |
+| `account info` | Busca dados comerciais, saldo, status, wallet id e taxas da conta selecionada. |
+| `api operations` | Filtra o catálogo por `--group`, `--search` ou `--method`. |
+| `api describe <operation>` | Mostra o contrato pelo id ou pelo grupo e command. `api describe listar-clientes` e `api describe customers list` consultam a mesma operação. |
+| `api call <operation>` | Aceita objetos JSON em `--path` e `--query`, além de `--body`. |
+| `api request <METHOD> <path>` | Envia uma requisição à origem da conta, com `--query` e `--body` opcionais. Métodos de escrita exigem `--yes`. |
+
+No cadastro, `--label` define o rótulo, `--default` seleciona a conta, `--force` substitui uma entrada e `--no-verify` pula a consulta. Use `--environment production` ou `--environment sandbox` para definir o ambiente quando a chave não tem um prefixo reconhecido. A primeira conta vira a padrão.
+
+Cada operação do catálogo tem um command. Por exemplo, `{{bin}} customers get cus_123 -a loja` consulta um cliente. Passe os parâmetros de path em ordem e use options em kebab-case para os campos de query e corpo. O help de cada command traz as options e a página oficial. O catálogo completo está em [Commands do Asaas](asaas-commands.md).
+
+| Option | Efeito |
+| --- | --- |
+| `--body <json\|@arquivo\|->` | Substitui os campos de corpo individuais. O hífen lê JSON de stdin. |
+| `--<campo> @arquivo` | Envia um arquivo em operações multipart. |
+| `--offset`, `--limit`, `--all` | Definem a página inicial, seu tamanho e a coleta até a última página. |
+| `--dry-run` | Mostra conta, ambiente, método, URL, query e corpo antes do envio. |
+| `--yes` | Autoriza uma operação marcada no catálogo. A falta de confirmação devolve o plano e o código 10. |
 
 ## Commands do esqueleto
 
@@ -102,3 +132,46 @@ eval "$({{bin}} completion zsh)"
 `{{bin}} --skill reference` retorna somente a referência gerada, com
 commands, arguments, options e exit codes. `skill reference` tem o mesmo
 resultado, sem os capítulos da documentação.
+
+## Filtros com colchetes
+
+Nos commands gerados, `paymentDate[ge]` vira `--payment-date-ge` e `dateCreated[le]` vira `--date-created-le`. Por exemplo, `{{bin}} payments list --payment-date-ge 2026-11-01 --date-created-le 2026-11-25` envia os dois parâmetros com os nomes originais na query HTTP. Ao usar `api call --query` ou a tool MCP, escreva os nomes com colchetes no objeto JSON.
+
+## Índice de operações por grupo
+
+| Grupo | Commands |
+| --- | --- |
+| `customers` | create, list, get, update, delete, restore, notifications-list |
+| `payments` | create, list, create-with-credit-card, capture-authorized, pay-with-credit-card, pay-with-card, billing-info-get, viewing-info-get, get, update, delete, restore, status-get, identification-field-get, pix-qr-code-get, receive-in-cash, undo-received-in-cash, simulate, limits-get |
+| `lean-payments` | create, list, create-with-credit-card, capture-authorized, get, update, delete, restore, receive-in-cash, undo-received-in-cash |
+| `payment-documents` | create, list, update, get, delete |
+| `installments` | create, list, create-with-credit-card, get, delete, payments-list, payment-book-get, splits-update, payments-delete |
+| `subscriptions` | create, list, create-with-credit-card, get, update, delete, credit-card-update, payments-list, payment-book-get, invoice-settings-create, invoice-settings-get, invoice-settings-delete, invoice-settings-update, invoices-list |
+| `payment-links` | create, list, update, get, delete, restore, images-create, images-list, images-get, images-delete, images-set-main |
+| `checkouts` | create, cancel |
+| `credit-card` | tokenize, pre-authorization-config-update, pre-authorization-config-get |
+| `anticipations` | get, create, list, simulate, configurations-update, configurations-get, limits-get, cancel |
+| `refunds` | list, bank-slip-create, installment-create, lean-payment-create, payment-create |
+| `chargebacks` | dispute, list, get |
+| `splits` | paid-get, paid-list, received-get, received-list |
+| `escrow` | default-create, finish, subaccount-update, subaccount-get, default-get, payment-get |
+| `notifications` | update, batch-update |
+| `credit-bureau-report` | create, list, get |
+| `payment-dunnings` | create, list, simulate, get, history-list, partial-payments-list, eligible-payments-list, documents-upload, cancel |
+| `invoices` | create, list, update, get, authorize, cancel |
+| `fiscal-info` | municipal-options-list, update, get, services-list, nbs-codes-list, national-portal-update, federal-service-codes-list, operation-indicator-codes-list, tax-classification-codes-list, tax-situation-codes-list |
+| `pix` | address-keys-create, address-keys-list, address-keys-get, address-keys-delete, static-qr-code-create, static-qr-code-delete, token-bucket-get, external-key-get |
+| `pix-transactions` | pay-qr-code, decode-qr-code, get, list, cancel |
+| `pix-automatic` | authorizations-create, authorizations-list, authorizations-get, authorizations-delete, payment-instructions-list, payment-instructions-get, payment-instructions-retry |
+| `pix-recurring` | list, get, cancel, items-list, items-cancel |
+| `transfers` | create, list, create-to-asaas-account, get, cancel |
+| `bill` | create, list, simulate, get, cancel |
+| `mobile-phone-recharges` | create, list, get, cancel, provider-get |
+| `financial-transactions` | list |
+| `finance` | balance-get, payment-statistics-get, split-statistics-get |
+| `my-account` | commercial-info-get, commercial-info-update, payment-checkout-config-update, payment-checkout-config-get, account-number-get, fees-get, status-get, wallet-id-get, delete, opening-permission-get, opening-permission-query, bc-protege-status, bc-protege-query |
+| `webhooks` | create, list, get, update, delete, remove-backoff |
+| `subaccounts` | create, resend-activation-link, list, get, access-tokens-create, access-tokens-list, access-tokens-update, access-tokens-delete, delete |
+| `account-documents` | list, upload, get, update, delete |
+| `sandbox` | approve-account, confirm-payment, force-overdue, confirm-payment-refund, fail-payment-refund, confirm-refund, fail-refund |
+| `receivables` | contractual-effect-restrictions-get |

@@ -30,6 +30,11 @@ export const ExitCode = {
   NO_TTY: 8,
   /** The MCP server failed to start or lost the stdio transport. */
   MCP: 9,
+  CONFIRMATION_REQUIRED: 10,
+  AUTHENTICATION: 11,
+  VALIDATION: 12,
+  RATE_LIMIT: 13,
+  SERVICE: 14,
   /** User input cancelled or process interrupted (Ctrl+C). */
   INTERRUPTED: 130,
 } as const;
@@ -49,6 +54,11 @@ export const exitCodeDescriptions: ReadonlyArray<{ code: ExitCode; name: string;
     { code: ExitCode.PERMISSION, name: "PERMISSION", description: "Permission denied on the file system." },
     { code: ExitCode.NO_TTY, name: "NO_TTY", description: "The TUI requires an interactive terminal (TTY)." },
     { code: ExitCode.MCP, name: "MCP", description: "The MCP server failed to start or lost the stdio transport." },
+    { code: ExitCode.CONFIRMATION_REQUIRED, name: "CONFIRMATION_REQUIRED", description: "Explicit confirmation required." },
+    { code: ExitCode.AUTHENTICATION, name: "AUTHENTICATION", description: "Asaas authentication failed." },
+    { code: ExitCode.VALIDATION, name: "VALIDATION", description: "Asaas rejected the input." },
+    { code: ExitCode.RATE_LIMIT, name: "RATE_LIMIT", description: "Asaas rate limit exceeded." },
+    { code: ExitCode.SERVICE, name: "SERVICE", description: "Asaas service unavailable." },
     { code: ExitCode.INTERRUPTED, name: "INTERRUPTED", description: "Input cancelled or process interrupted." },
   ]);
 

@@ -93,7 +93,7 @@ export function renderHelp(root: Command, path: string[], command: Command): str
 
   const globalOptions = blocks(
     section("Global options"),
-    table(GLOBAL_OPTIONS.filter((o) => !o.hidden).map((o) => [optionLabel(o), optionDescription(o)])),
+    table([...GLOBAL_OPTIONS,...(!isRoot ? (root.options ?? []).filter(o => o.recursive) : [])].filter((o) => !o.hidden).map((o) => [optionLabel(o), optionDescription(o)])),
   );
 
   const examples = command.examples?.length

@@ -4,7 +4,26 @@ A interface de terminal abre com `{{bin}}` sem argumentos ou com
 `{{bin}} tui`. Ela exige stdin e stdout em um TTY; fora disso o processo
 encerra com exit code 8.
 
-## Abas
+## Módulos Asaas
+
+O Asaasfy abre na `home`. O cabeçalho identifica a conta ativa e destaca `SANDBOX` na cor de aviso. Clique na marca para voltar à Home. A tecla `c` ou o clique no nome da conta abre a seleção. Essa escolha vale para a sessão. Em Contas, `u` altera o padrão persistente.
+
+| Screen | Cartão | Dados e ações |
+| --- | --- | --- |
+| `home` | Home | O próximo passo abre o cadastro quando o cofre está vazio. Com conta ativa, os cartões mostram saldo, contas salvas, totais de cobranças e clientes, operações Pix, tamanho do catálogo e data de sincronização. Use setas ou `hjkl` e `Enter`, número ou clique. |
+| `account` | 1 Account | Dados comerciais, saldo, medidor de aprovações, distribuição dos estados, wallet ID e taxas. A roda percorre o detalhe e `r` consulta novamente. |
+| `accounts` | 2 Accounts | Nome, ambiente, rótulo, chave mascarada e indicação de padrão. Use `a` para informar nome, ambiente, rótulo opcional e chave em campo sem eco. O cadastro consulta a API antes de gravar. Use `u` para definir o padrão, `t` para testar, `r` para renomear, `v` para revelar a chave em diálogo e `d` para remover após confirmação. |
+| `payments` | 3 Payments | Cobranças com valor e estado. O filtro `/` aceita status, descrição e ID. O rodapé soma as cobranças visíveis em BRL. |
+| `customers` | 4 Customers | Clientes com nome, e-mail, ID e estado. Use `/` para filtrar e consultar o total visível. |
+| `explorer` | 6 Explorer | Operações agrupadas, rota e parâmetros no detalhe. Use `/` para buscar e `x` para preencher os campos de caminho, query e body. O plano mostra conta, ambiente e requisição. Pressione `x` novamente para executar. Alterações pedem confirmação. O detalhe mostra progresso e resultado. |
+
+Com conta ativa e terminal de pelo menos 100 colunas por 26 linhas, a Home mostra o saldo, a aprovação de documentos, cadastro comercial, dados bancários e situação geral. O gráfico compara contagem e valor bruto em BRL de cinco estados de cobrança. O total geral vem da consulta sem filtro e inclui os demais estados do Asaas. Em terminais estreitos ou baixos, os cartões mantêm o resumo e os painéis dão lugar ao menu.
+
+As tabelas alinham colunas e abreviam valores longos com reticências. A partir de 120 colunas, Accounts mostra os metadados da conta selecionada ao lado da lista. Payments mostra cliente, valor, vencimento, forma de pagamento e URL da fatura. O Explorer informa o número de operações visíveis em cada grupo.
+
+O cartão **5 Pix** abre uma busca por Pix no Explorer. **7 Sync** abre os dados do catálogo embarcado, com data, origem, versão e comando de conferência no repositório. As listas aceitam setas, `j`/`k` e clique na linha. Na Home sem conta ativa, Contas é o único cartão disponível. Nos módulos, `Esc` ou `Backspace` volta à Home. Na Home, `Esc` sai.
+
+## Abas utilitárias
 
 | Aba | Ícone | Conteúdo |
 | --- | --- | --- |
@@ -16,10 +35,7 @@ encerra com exit code 8.
 
 Acima do Menu, uma linha reúne o nome, a versão do aplicativo e a distribuição Linux ou o nome do sistema operacional.
 
-Cada aba mostra a tecla numérica em tamanho normal junto ao ícone. Exemplos: ` 1 ⌂ Overview ` e
-` 2 ⚙ Settings `. No layout compacto, cada aba mantém o número e o nome. O clique abre a aba. A roda do mouse sobre a barra de abas troca de
-aba. A aba inicial vem de `tui.initialTab` em settings.json ou de `--tab`,
-com os valores `overview`, `settings`, `credentials`, `docs` e `about`.
+As abas utilitárias exibem teclas de função, de `F1` (Overview) a `F5` (About). O clique abre a aba e a roda do mouse percorre o menu. A setting `tui.initialTab` aceita os IDs das seis telas Asaas e das cinco abas utilitárias. Na CLI, a flag `--tab` aceita `home`, `account`, `accounts`, `payments`, `customers`, `explorer`, `overview`, `settings`, `credentials`, `docs` e `about`.
 
 ## Teclas
 
@@ -31,10 +47,11 @@ Apresente cada atalho visível em tamanho normal, na linha do rótulo, com negri
 | --- | --- |
 | `←` `→` `[` `]` | aba anterior ou seguinte |
 | `Tab` `Shift+Tab` | próximo controle ou controle anterior |
-| `1` … `9` | ir para a aba de mesmo número |
+| `1` … `7` | abrir o módulo indicado na Home |
+| `F1` … `F5` | abrir uma aba utilitária |
 | `Ctrl+K` `:` | abrir a paleta de comandos |
 | `?` | mostrar ou esconder o help |
-| `Esc` | fechar o diálogo ou o help; sem modal aberto, sair |
+| `Esc` | fechar o diálogo ou o help; voltar à Home ou sair da Home |
 | `q` `Ctrl+C` | sair |
 
 Dentro de um campo de texto, letras e números vão para o campo. `Esc` sai do
@@ -62,8 +79,7 @@ status também abre a paleta.
 ## Barra de status e toasts
 
 A barra inferior tem três áreas: o resumo da tela à esquerda (`ctx.status`),
-as ações da tela no meio e `^K commands` à direita. No layout compacto
-ficam só `? help` e `q quit` no meio. O clique num item da barra executa a
+as ações da tela no meio e `^K commands` à direita. Nos módulos Asaas, os atalhos entram conforme a largura disponível. A barra reserva espaço para `? help` e `q quit`. O clique num item da barra executa a
 ação.
 
 O resumo usa o espaço disponível depois de reservar `? help`, `q quit` e
@@ -132,7 +148,7 @@ linha. As abas usam até três colunas de intervalo. A borda do Menu acompanha a
 o menu do conteúdo e o conteúdo da barra. Em `compact`, as margens e o padding
 lateral têm uma coluna, sem padding vertical nem linhas de separação.
 As screens acessam os tokens por `ctx.space`; componentes usam
-`spacingFor(renderer.width)`. Botões usam `c copy MCP config`, com a
+`spacingFor(renderer.width)`. Botões usam `y copy MCP config`, com a
 tecla em accent e dois espaços entre controles. Os cartões limitam a altura
 ao conteúdo ou à área de leitura disponível; conteúdo excedente rola.
 Diálogos e toasts têm padding de duas colunas e uma linha.

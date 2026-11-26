@@ -1,18 +1,20 @@
-# Paleta do Termfy Starter Kit
+# Paleta do Asaasfy
 
 | Família | Base | Papel |
 | --- | --- | --- |
-| Petróleo | `#00161E` | estrutura, texto e superfícies escuras |
-| Turquesa | `#2AD5BE` | janela do terminal e vínculo com a Promovaweb |
-| Lima | `#A3E635` | conector com agentes pelo MCP |
+| Ardósia | `#000A0E` | estrutura, texto e superfícies escuras |
+| Azul Asaasfy | `#0B3FD6` | placa do ícone, ações e vínculo com a API do Asaas |
+| Verde de pagamento | `#22C55E` | ponto de pagamento confirmado |
 
-O símbolo usa lima `#A3E635` (500) sobre petróleo e `#4D7C0F` (600) na versão
-para fundo claro. A escala do acento segue a escala `lime` do Tailwind,
-ajustada para manter esses dois valores.
+O símbolo usa o azul `#0B3FD6` (600) na placa e no traço da versão para fundo
+claro. A moeda de trás aparece em `#9DB6FF` (300) sobre a placa e em `#6F8FF5`
+(400) no fundo escuro. O ponto verde `#22C55E` (500) marca o pagamento
+confirmado.
 
-No light mode, use acento textual `#4D7C0F`. No dark mode, use `#A3E635`.
-A escala completa e os estados ficam em `palette.json`; os pares aprovados
-ficam em `../accessibility.md`.
+No light mode, use o acento textual `#15803D` (accent 700) e o azul de marca
+`#0A33AD` (primary 700). No dark mode, use `#4ADE80` (accent 400) e `#9DB6FF`
+(primary 300). A escala completa e os estados ficam em `palette.json`; os pares
+aprovados ficam em `../accessibility.md`.
 
-Esta paleta vale para a marca do projeto no GitHub. As cores da TUI do
-binário ficam em `src/tui/theme.ts`.
+Esta paleta vale para a marca do projeto no GitHub. As cores da TUI do binário
+ficam em `src/tui/theme.ts`.

@@ -62,7 +62,7 @@ function reload(ctx: ScreenContext): void {
 
 const actions: ScreenAction[] = [
   { keys: ["r"], description: "reload", icon: "refresh", run: reload },
-  { keys: ["c"], description: "copy MCP config", icon: "copy", run: copyMcpConfig },
+  { keys: ["y"], description: "copy MCP config", icon: "copy", run: copyMcpConfig },
 ];
 
 export const overviewScreen: Screen = {
@@ -121,7 +121,7 @@ export const overviewScreen: Screen = {
     reading.add(columns);
     next.add(reading);
     const controls = new BoxRenderable(renderer, { flexDirection: "row", gap: compact ? controlSpacing.gap : space.gapX, flexShrink: 0, height: 1, marginTop: renderer.height >= 28 ? space.gapY : 0 });
-    controls.add(button(renderer, theme, { key: "c", label: "copy MCP config", onPress: () => copyMcpConfig(ctx) }));
+    controls.add(button(renderer, theme, { key: "y", label: "copy MCP config", onPress: () => copyMcpConfig(ctx) }));
     controls.add(button(renderer, theme, { key: "r", label: "reload", onPress: () => reload(ctx) }));
     next.add(controls);
     thinScrollbar(renderer, reading, theme, next.body);

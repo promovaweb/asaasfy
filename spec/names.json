@@ -1,0 +1,1107 @@
+{
+  "adicionar-uma-imagem-a-um-link-de-pagamentos": {
+    "command": "images-create",
+    "confirm": false,
+    "group": "payment-links"
+  },
+  "agendar-nota-fiscal": {
+    "command": "create",
+    "confirm": false,
+    "group": "invoices"
+  },
+  "aprovar-conta": {
+    "command": "approve-account",
+    "confirm": false,
+    "group": "sandbox"
+  },
+  "atualizar-assinatura-existente": {
+    "command": "update",
+    "confirm": false,
+    "group": "subscriptions"
+  },
+  "atualizar-cartao-de-credito-assinatura": {
+    "command": "credit-card-update",
+    "confirm": false,
+    "group": "subscriptions"
+  },
+  "atualizar-chave-de-api-de-uma-subconta": {
+    "command": "access-tokens-update",
+    "confirm": false,
+    "group": "subaccounts"
+  },
+  "atualizar-cliente-existente": {
+    "command": "update",
+    "confirm": false,
+    "group": "customers"
+  },
+  "atualizar-cobranca-existente": {
+    "command": "update",
+    "confirm": false,
+    "group": "payments"
+  },
+  "atualizar-cobranca-existente-com-dados-resumidos-na-resposta": {
+    "command": "update",
+    "confirm": false,
+    "group": "lean-payments"
+  },
+  "atualizar-configuracao-para-emissao-de-notas-fiscais": {
+    "command": "invoice-settings-update",
+    "confirm": false,
+    "group": "subscriptions"
+  },
+  "atualizar-dados-comerciais": {
+    "command": "commercial-info-update",
+    "confirm": false,
+    "group": "my-account"
+  },
+  "atualizar-definicoes-de-um-documento-da-cobranca": {
+    "command": "update",
+    "confirm": false,
+    "group": "payment-documents"
+  },
+  "atualizar-documento-enviado": {
+    "command": "update",
+    "confirm": false,
+    "group": "account-documents"
+  },
+  "atualizar-nota-fiscal": {
+    "command": "update",
+    "confirm": false,
+    "group": "invoices"
+  },
+  "atualizar-notificacao-existente": {
+    "command": "update",
+    "confirm": false,
+    "group": "notifications"
+  },
+  "atualizar-notificacoes-existentes-em-lote": {
+    "command": "batch-update",
+    "confirm": false,
+    "group": "notifications"
+  },
+  "atualizar-splits-do-parcelamento": {
+    "command": "splits-update",
+    "confirm": true,
+    "group": "installments"
+  },
+  "atualizar-status-da-antecipacao-automatica": {
+    "command": "configurations-update",
+    "confirm": true,
+    "group": "anticipations"
+  },
+  "atualizar-um-link-de-pagamentos": {
+    "command": "update",
+    "confirm": false,
+    "group": "payment-links"
+  },
+  "atualizar-webhook-existente": {
+    "command": "update",
+    "confirm": false,
+    "group": "webhooks"
+  },
+  "buscar-qual-provedor-o-numero-pertence-e-os-valores-disponiveis-para-recarga": {
+    "command": "provider-get",
+    "confirm": false,
+    "group": "mobile-phone-recharges"
+  },
+  "cancelar-antecipacao": {
+    "command": "cancel",
+    "confirm": true,
+    "group": "anticipations"
+  },
+  "cancelar-cobrancas-de-um-parcelamento": {
+    "command": "payments-delete",
+    "confirm": true,
+    "group": "installments"
+  },
+  "cancelar-item-de-uma-recorrencia": {
+    "command": "items-cancel",
+    "confirm": true,
+    "group": "pix-recurring"
+  },
+  "cancelar-negativacao": {
+    "command": "cancel",
+    "confirm": false,
+    "group": "payment-dunnings"
+  },
+  "cancelar-pagamento-de-contas": {
+    "command": "cancel",
+    "confirm": true,
+    "group": "bill"
+  },
+  "cancelar-um-checkout": {
+    "command": "cancel",
+    "confirm": false,
+    "group": "checkouts"
+  },
+  "cancelar-uma-autorizacao-pix-automatico": {
+    "command": "authorizations-delete",
+    "confirm": true,
+    "group": "pix-automatic"
+  },
+  "cancelar-uma-nota-fiscal": {
+    "command": "cancel",
+    "confirm": false,
+    "group": "invoices"
+  },
+  "cancelar-uma-recarga-de-celular": {
+    "command": "cancel",
+    "confirm": true,
+    "group": "mobile-phone-recharges"
+  },
+  "cancelar-uma-recorrencia": {
+    "command": "cancel",
+    "confirm": true,
+    "group": "pix-recurring"
+  },
+  "cancelar-uma-transacao-agendada": {
+    "command": "cancel",
+    "confirm": true,
+    "group": "pix-transactions"
+  },
+  "cancelar-uma-transferência": {
+    "command": "cancel",
+    "confirm": true,
+    "group": "transfers"
+  },
+  "capturar-cobranca-com-pre-autorizacao": {
+    "command": "capture-authorized",
+    "confirm": true,
+    "group": "payments"
+  },
+  "capturar-cobranca-com-pre-autorizacao-com-dados-resumidos-na-resposta": {
+    "command": "capture-authorized",
+    "confirm": true,
+    "group": "lean-payments"
+  },
+  "check-bc-protege-status": {
+    "command": "bc-protege-status",
+    "confirm": false,
+    "group": "my-account"
+  },
+  "configurar-portal-emissor-de-notas-fiscais": {
+    "command": "national-portal-update",
+    "confirm": false,
+    "group": "fiscal-info"
+  },
+  "confirm-refund": {
+    "command": "confirm-refund",
+    "confirm": true,
+    "group": "sandbox"
+  },
+  "confirmar-estorno": {
+    "command": "confirm-payment-refund",
+    "confirm": true,
+    "group": "sandbox"
+  },
+  "confirmar-pagamento": {
+    "command": "confirm-payment",
+    "confirm": true,
+    "group": "sandbox"
+  },
+  "confirmar-recebimento-em-dinheiro": {
+    "command": "receive-in-cash",
+    "confirm": true,
+    "group": "payments"
+  },
+  "confirmar-recebimento-em-dinheiro-com-dados-resumidos-na-resposta": {
+    "command": "receive-in-cash",
+    "confirm": true,
+    "group": "lean-payments"
+  },
+  "consulta-de-fichas-disponiveis-no-balde": {
+    "command": "token-bucket-get",
+    "confirm": false,
+    "group": "pix"
+  },
+  "consultar-chave-pix": {
+    "command": "external-key-get",
+    "confirm": false,
+    "group": "pix"
+  },
+  "consultar-situacao-cadastral-da-conta": {
+    "command": "status-get",
+    "confirm": false,
+    "group": "my-account"
+  },
+  "criar-assinatura-com-cartao-de-credito": {
+    "command": "create-with-credit-card",
+    "confirm": true,
+    "group": "subscriptions"
+  },
+  "criar-chave-de-api-para-uma-subconta": {
+    "command": "access-tokens-create",
+    "confirm": false,
+    "group": "subaccounts"
+  },
+  "criar-cobranca-com-cartao-de-credito": {
+    "command": "create-with-credit-card",
+    "confirm": true,
+    "group": "payments"
+  },
+  "criar-cobranca-com-cartao-de-credito-com-dados-resumidos-na-resposta": {
+    "command": "create-with-credit-card",
+    "confirm": true,
+    "group": "lean-payments"
+  },
+  "criar-configuracao-padrao-da-conta-escrow-para-todas-as-subcontas": {
+    "command": "default-create",
+    "confirm": false,
+    "group": "escrow"
+  },
+  "criar-configuracao-para-emissao-de-notas-fiscais": {
+    "command": "invoice-settings-create",
+    "confirm": false,
+    "group": "subscriptions"
+  },
+  "criar-disputa-de-chargeback": {
+    "command": "dispute",
+    "confirm": false,
+    "group": "chargebacks"
+  },
+  "criar-e-atualizar-informacoes-fiscais": {
+    "command": "update",
+    "confirm": false,
+    "group": "fiscal-info"
+  },
+  "criar-nova-assinatura": {
+    "command": "create",
+    "confirm": false,
+    "group": "subscriptions"
+  },
+  "criar-nova-cobranca": {
+    "command": "create",
+    "confirm": false,
+    "group": "payments"
+  },
+  "criar-nova-cobranca-com-dados-resumidos-na-resposta": {
+    "command": "create",
+    "confirm": false,
+    "group": "lean-payments"
+  },
+  "criar-novo-checkout": {
+    "command": "create",
+    "confirm": false,
+    "group": "checkouts"
+  },
+  "criar-novo-cliente": {
+    "command": "create",
+    "confirm": false,
+    "group": "customers"
+  },
+  "criar-novo-webhook": {
+    "command": "create",
+    "confirm": false,
+    "group": "webhooks"
+  },
+  "criar-parcelamento": {
+    "command": "create",
+    "confirm": false,
+    "group": "installments"
+  },
+  "criar-parcelamento-com-cartão-de-crédito": {
+    "command": "create-with-credit-card",
+    "confirm": true,
+    "group": "installments"
+  },
+  "criar-qrcode-estatico": {
+    "command": "static-qr-code-create",
+    "confirm": false,
+    "group": "pix"
+  },
+  "criar-retentativa-de-instrucao-de-pagamento-pix-automatico": {
+    "command": "payment-instructions-retry",
+    "confirm": true,
+    "group": "pix-automatic"
+  },
+  "criar-subconta": {
+    "command": "create",
+    "confirm": false,
+    "group": "subaccounts"
+  },
+  "criar-um-link-de-pagamentos": {
+    "command": "create",
+    "confirm": false,
+    "group": "payment-links"
+  },
+  "criar-um-pagamento-de-conta": {
+    "command": "create",
+    "confirm": true,
+    "group": "bill"
+  },
+  "criar-uma-autorizacao-pix-automatico": {
+    "command": "authorizations-create",
+    "confirm": false,
+    "group": "pix-automatic"
+  },
+  "criar-uma-chave": {
+    "command": "address-keys-create",
+    "confirm": false,
+    "group": "pix"
+  },
+  "criar-uma-negativacao": {
+    "command": "create",
+    "confirm": true,
+    "group": "payment-dunnings"
+  },
+  "decodificar-um-qrcode-para-pagamento": {
+    "command": "decode-qr-code",
+    "confirm": false,
+    "group": "pix-transactions"
+  },
+  "definir-imagem-principal-do-link-de-pagamentos": {
+    "command": "images-set-main",
+    "confirm": false,
+    "group": "payment-links"
+  },
+  "deletar-qrcode-estatico": {
+    "command": "static-qr-code-delete",
+    "confirm": true,
+    "group": "pix"
+  },
+  "desfazer-confirmacao-de-recebimento-em-dinheiro": {
+    "command": "undo-received-in-cash",
+    "confirm": true,
+    "group": "payments"
+  },
+  "desfazer-confirmacao-de-recebimento-em-dinheiro-com-dados-resumidos-na-resposta": {
+    "command": "undo-received-in-cash",
+    "confirm": true,
+    "group": "lean-payments"
+  },
+  "emitir-uma-nota-fiscal": {
+    "command": "authorize",
+    "confirm": false,
+    "group": "invoices"
+  },
+  "encerrar-garantia-da-cobranca-na-conta-escrow": {
+    "command": "finish",
+    "confirm": true,
+    "group": "escrow"
+  },
+  "encerrar-subconta-nao-baas": {
+    "command": "delete",
+    "confirm": true,
+    "group": "subaccounts"
+  },
+  "enviar-documentos": {
+    "command": "upload",
+    "confirm": false,
+    "group": "account-documents"
+  },
+  "estatisticas-de-cobrancas": {
+    "command": "payment-statistics-get",
+    "confirm": false,
+    "group": "finance"
+  },
+  "estornar-boleto": {
+    "command": "bank-slip-create",
+    "confirm": true,
+    "group": "refunds"
+  },
+  "estornar-cobranca": {
+    "command": "payment-create",
+    "confirm": true,
+    "group": "refunds"
+  },
+  "estornar-cobranca-com-dados-resumidos-na-resposta": {
+    "command": "lean-payment-create",
+    "confirm": true,
+    "group": "refunds"
+  },
+  "estornar-parcelamento": {
+    "command": "installment-create",
+    "confirm": true,
+    "group": "refunds"
+  },
+  "excluir-chave-de-api-de-uma-subconta": {
+    "command": "access-tokens-delete",
+    "confirm": true,
+    "group": "subaccounts"
+  },
+  "excluir-cobranca": {
+    "command": "delete",
+    "confirm": true,
+    "group": "payments"
+  },
+  "excluir-cobranca-com-dados-resumidos": {
+    "command": "delete",
+    "confirm": true,
+    "group": "lean-payments"
+  },
+  "excluir-documento-de-uma-cobranca": {
+    "command": "delete",
+    "confirm": true,
+    "group": "payment-documents"
+  },
+  "excluir-subconta-white-label": {
+    "command": "delete",
+    "confirm": true,
+    "group": "my-account"
+  },
+  "fail-refund": {
+    "command": "fail-refund",
+    "confirm": false,
+    "group": "sandbox"
+  },
+  "falhar-estorno": {
+    "command": "fail-payment-refund",
+    "confirm": false,
+    "group": "sandbox"
+  },
+  "fazer-upload-de-documentos-da-cobranca": {
+    "command": "create",
+    "confirm": false,
+    "group": "payment-documents"
+  },
+  "forcar-vencimento": {
+    "command": "force-overdue",
+    "confirm": false,
+    "group": "sandbox"
+  },
+  "gerar-carne-de-assinatura": {
+    "command": "payment-book-get",
+    "confirm": false,
+    "group": "subscriptions"
+  },
+  "gerar-carne-de-parcelamento": {
+    "command": "payment-book-get",
+    "confirm": false,
+    "group": "installments"
+  },
+  "informacoes-sobre-visualizacao-da-cobranca": {
+    "command": "viewing-info-get",
+    "confirm": false,
+    "group": "payments"
+  },
+  "listar-antecipacoes": {
+    "command": "list",
+    "confirm": false,
+    "group": "anticipations"
+  },
+  "listar-assinaturas": {
+    "command": "list",
+    "confirm": false,
+    "group": "subscriptions"
+  },
+  "listar-autorizacoes-pix-automatico": {
+    "command": "authorizations-list",
+    "confirm": false,
+    "group": "pix-automatic"
+  },
+  "listar-chargebacks": {
+    "command": "list",
+    "confirm": false,
+    "group": "chargebacks"
+  },
+  "listar-chaves": {
+    "command": "address-keys-list",
+    "confirm": false,
+    "group": "pix"
+  },
+  "listar-chaves-de-api-de-uma-subconta": {
+    "command": "access-tokens-list",
+    "confirm": false,
+    "group": "subaccounts"
+  },
+  "listar-clientes": {
+    "command": "list",
+    "confirm": false,
+    "group": "customers"
+  },
+  "listar-cobrancas": {
+    "command": "list",
+    "confirm": false,
+    "group": "payments"
+  },
+  "listar-cobrancas-com-dados-resumidos": {
+    "command": "list",
+    "confirm": false,
+    "group": "lean-payments"
+  },
+  "listar-cobrancas-de-uma-assinatura": {
+    "command": "payments-list",
+    "confirm": false,
+    "group": "subscriptions"
+  },
+  "listar-cobrancas-disponiveis-para-negativacao": {
+    "command": "eligible-payments-list",
+    "confirm": false,
+    "group": "payment-dunnings"
+  },
+  "listar-cobranças-de-um-parcelamento": {
+    "command": "payments-list",
+    "confirm": false,
+    "group": "installments"
+  },
+  "listar-codigos-de-classificacoes-tributarias": {
+    "command": "tax-classification-codes-list",
+    "confirm": false,
+    "group": "fiscal-info"
+  },
+  "listar-codigos-de-operadores-de-indicacoes": {
+    "command": "operation-indicator-codes-list",
+    "confirm": false,
+    "group": "fiscal-info"
+  },
+  "listar-codigos-de-situacoes-tributarias": {
+    "command": "tax-situation-codes-list",
+    "confirm": false,
+    "group": "fiscal-info"
+  },
+  "listar-codigos-nbs": {
+    "command": "nbs-codes-list",
+    "confirm": false,
+    "group": "fiscal-info"
+  },
+  "listar-codigos-servicos-federais": {
+    "command": "federal-service-codes-list",
+    "confirm": false,
+    "group": "fiscal-info"
+  },
+  "listar-configuracoes-municipais": {
+    "command": "municipal-options-list",
+    "confirm": false,
+    "group": "fiscal-info"
+  },
+  "listar-consultas": {
+    "command": "list",
+    "confirm": false,
+    "group": "credit-bureau-report"
+  },
+  "listar-documentos-de-uma-cobranca": {
+    "command": "list",
+    "confirm": false,
+    "group": "payment-documents"
+  },
+  "listar-estornos-de-uma-cobranca": {
+    "command": "list",
+    "confirm": false,
+    "group": "refunds"
+  },
+  "listar-historico-de-eventos": {
+    "command": "history-list",
+    "confirm": false,
+    "group": "payment-dunnings"
+  },
+  "listar-imagens-de-um-link-de-pagamentos": {
+    "command": "images-list",
+    "confirm": false,
+    "group": "payment-links"
+  },
+  "listar-instrucoes-de-pagamento-pix-automatico": {
+    "command": "payment-instructions-get",
+    "confirm": false,
+    "group": "pix-automatic"
+  },
+  "listar-itens-de-uma-recorrencia": {
+    "command": "items-list",
+    "confirm": false,
+    "group": "pix-recurring"
+  },
+  "listar-links-de-pagamentos": {
+    "command": "list",
+    "confirm": false,
+    "group": "payment-links"
+  },
+  "listar-negativacoes": {
+    "command": "list",
+    "confirm": false,
+    "group": "payment-dunnings"
+  },
+  "listar-notas-fiscais": {
+    "command": "list",
+    "confirm": false,
+    "group": "invoices"
+  },
+  "listar-notas-fiscais-das-cobrancas-de-uma-assinatura": {
+    "command": "invoices-list",
+    "confirm": false,
+    "group": "subscriptions"
+  },
+  "listar-pagamento-de-contas": {
+    "command": "list",
+    "confirm": false,
+    "group": "bill"
+  },
+  "listar-pagamentos-recebidos": {
+    "command": "partial-payments-list",
+    "confirm": false,
+    "group": "payment-dunnings"
+  },
+  "listar-parcelamentos": {
+    "command": "list",
+    "confirm": false,
+    "group": "installments"
+  },
+  "listar-recargas-de-celular": {
+    "command": "list",
+    "confirm": false,
+    "group": "mobile-phone-recharges"
+  },
+  "listar-recorrencias": {
+    "command": "list",
+    "confirm": false,
+    "group": "pix-recurring"
+  },
+  "listar-servicos-municipais": {
+    "command": "services-list",
+    "confirm": false,
+    "group": "fiscal-info"
+  },
+  "listar-splits-pagos": {
+    "command": "paid-list",
+    "confirm": false,
+    "group": "splits"
+  },
+  "listar-splits-recebidos": {
+    "command": "received-list",
+    "confirm": false,
+    "group": "splits"
+  },
+  "listar-subcontas": {
+    "command": "list",
+    "confirm": false,
+    "group": "subaccounts"
+  },
+  "listar-transacoes": {
+    "command": "list",
+    "confirm": false,
+    "group": "pix-transactions"
+  },
+  "listar-transferencias": {
+    "command": "list",
+    "confirm": false,
+    "group": "transfers"
+  },
+  "listar-webhooks": {
+    "command": "list",
+    "confirm": false,
+    "group": "webhooks"
+  },
+  "obter-linha-digitavel-do-boleto": {
+    "command": "identification-field-get",
+    "confirm": false,
+    "group": "payments"
+  },
+  "obter-qr-code-para-pagamentos-via-pix": {
+    "command": "pix-qr-code-get",
+    "confirm": false,
+    "group": "payments"
+  },
+  "pagar-um-qrcode": {
+    "command": "pay-qr-code",
+    "confirm": true,
+    "group": "pix-transactions"
+  },
+  "pagar-uma-cobranca-com-cartao": {
+    "command": "pay-with-card",
+    "confirm": true,
+    "group": "payments"
+  },
+  "pagar-uma-cobranca-com-cartao-de-credito": {
+    "command": "pay-with-credit-card",
+    "confirm": true,
+    "group": "payments"
+  },
+  "realizar-consulta": {
+    "command": "create",
+    "confirm": true,
+    "group": "credit-bureau-report"
+  },
+  "recuperando-limites-de-cobrancas": {
+    "command": "limits-get",
+    "confirm": false,
+    "group": "payments"
+  },
+  "recuperar-configuracao-da-conta-escrow-para-a-subconta": {
+    "command": "subaccount-get",
+    "confirm": false,
+    "group": "escrow"
+  },
+  "recuperar-configuracao-de-pre-autorizacao": {
+    "command": "pre-authorization-config-get",
+    "confirm": false,
+    "group": "credit-card"
+  },
+  "recuperar-configuracao-padrao-da-conta-escrow": {
+    "command": "default-get",
+    "confirm": false,
+    "group": "escrow"
+  },
+  "recuperar-configuracao-para-emissao-de-notas-fiscais": {
+    "command": "invoice-settings-get",
+    "confirm": false,
+    "group": "subscriptions"
+  },
+  "recuperar-configuracoes-de-personalizacao": {
+    "command": "payment-checkout-config-get",
+    "confirm": false,
+    "group": "my-account"
+  },
+  "recuperar-dados-comerciais": {
+    "command": "commercial-info-get",
+    "confirm": false,
+    "group": "my-account"
+  },
+  "recuperar-efeito-de-contrato-bloqueando-antecipacao-da-cobranca": {
+    "command": "contractual-effect-restrictions-get",
+    "confirm": false,
+    "group": "receivables"
+  },
+  "recuperar-extrato": {
+    "command": "list",
+    "confirm": false,
+    "group": "financial-transactions"
+  },
+  "recuperar-garantia-da-cobranca-na-conta-escrow": {
+    "command": "payment-get",
+    "confirm": false,
+    "group": "escrow"
+  },
+  "recuperar-informacoes-de-pagamento-de-uma-cobranca": {
+    "command": "billing-info-get",
+    "confirm": false,
+    "group": "payments"
+  },
+  "recuperar-informacoes-fiscais": {
+    "command": "get",
+    "confirm": false,
+    "group": "fiscal-info"
+  },
+  "recuperar-limites-de-antecipacoes": {
+    "command": "limits-get",
+    "confirm": false,
+    "group": "anticipations"
+  },
+  "recuperar-notificacoes-de-um-cliente": {
+    "command": "notifications-list",
+    "confirm": false,
+    "group": "customers"
+  },
+  "recuperar-numero-de-conta-no-asaas": {
+    "command": "account-number-get",
+    "confirm": false,
+    "group": "my-account"
+  },
+  "recuperar-saldo-da-conta": {
+    "command": "balance-get",
+    "confirm": false,
+    "group": "finance"
+  },
+  "recuperar-status-da-antecipacao-automatica": {
+    "command": "configurations-get",
+    "confirm": false,
+    "group": "anticipations"
+  },
+  "recuperar-status-de-uma-cobranca": {
+    "command": "status-get",
+    "confirm": false,
+    "group": "payments"
+  },
+  "recuperar-taxas-da-conta": {
+    "command": "fees-get",
+    "confirm": false,
+    "group": "my-account"
+  },
+  "recuperar-um-unico-chargeback": {
+    "command": "get",
+    "confirm": false,
+    "group": "chargebacks"
+  },
+  "recuperar-um-unico-cliente": {
+    "command": "get",
+    "confirm": false,
+    "group": "customers"
+  },
+  "recuperar-um-unico-documento-da-cobranca": {
+    "command": "get",
+    "confirm": false,
+    "group": "payment-documents"
+  },
+  "recuperar-um-unico-link-de-pagamentos": {
+    "command": "get",
+    "confirm": false,
+    "group": "payment-links"
+  },
+  "recuperar-um-unico-pagamento-de-conta": {
+    "command": "get",
+    "confirm": false,
+    "group": "bill"
+  },
+  "recuperar-um-unico-parcelamento": {
+    "command": "get",
+    "confirm": false,
+    "group": "installments"
+  },
+  "recuperar-um-unico-split-pago": {
+    "command": "paid-get",
+    "confirm": false,
+    "group": "splits"
+  },
+  "recuperar-um-unico-split-recebido": {
+    "command": "received-get",
+    "confirm": false,
+    "group": "splits"
+  },
+  "recuperar-um-unico-webhook": {
+    "command": "get",
+    "confirm": false,
+    "group": "webhooks"
+  },
+  "recuperar-uma-consulta": {
+    "command": "get",
+    "confirm": false,
+    "group": "credit-bureau-report"
+  },
+  "recuperar-uma-nota-fiscal": {
+    "command": "get",
+    "confirm": false,
+    "group": "invoices"
+  },
+  "recuperar-uma-unica-antecipacao": {
+    "command": "get",
+    "confirm": false,
+    "group": "anticipations"
+  },
+  "recuperar-uma-unica-assinatura": {
+    "command": "get",
+    "confirm": false,
+    "group": "subscriptions"
+  },
+  "recuperar-uma-unica-autorizacao-pix-automatico": {
+    "command": "authorizations-get",
+    "confirm": false,
+    "group": "pix-automatic"
+  },
+  "recuperar-uma-unica-chave": {
+    "command": "address-keys-get",
+    "confirm": false,
+    "group": "pix"
+  },
+  "recuperar-uma-unica-cobranca": {
+    "command": "get",
+    "confirm": false,
+    "group": "payments"
+  },
+  "recuperar-uma-unica-cobranca-com-dados-resumidos": {
+    "command": "get",
+    "confirm": false,
+    "group": "lean-payments"
+  },
+  "recuperar-uma-unica-imagem-do-link-de-pagamentos": {
+    "command": "images-get",
+    "confirm": false,
+    "group": "payment-links"
+  },
+  "recuperar-uma-unica-instrucao-de-pagamento-pix-automatico": {
+    "command": "payment-instructions-list",
+    "confirm": false,
+    "group": "pix-automatic"
+  },
+  "recuperar-uma-unica-negativacao": {
+    "command": "get",
+    "confirm": false,
+    "group": "payment-dunnings"
+  },
+  "recuperar-uma-unica-recarga-de-celular": {
+    "command": "get",
+    "confirm": false,
+    "group": "mobile-phone-recharges"
+  },
+  "recuperar-uma-unica-recorrencia": {
+    "command": "get",
+    "confirm": false,
+    "group": "pix-recurring"
+  },
+  "recuperar-uma-unica-subconta": {
+    "command": "get",
+    "confirm": false,
+    "group": "subaccounts"
+  },
+  "recuperar-uma-unica-transacao": {
+    "command": "get",
+    "confirm": false,
+    "group": "pix-transactions"
+  },
+  "recuperar-uma-unica-transferencia": {
+    "command": "get",
+    "confirm": false,
+    "group": "transfers"
+  },
+  "recuperar-valores-de-split": {
+    "command": "split-statistics-get",
+    "confirm": false,
+    "group": "finance"
+  },
+  "recuperar-walletid": {
+    "command": "wallet-id-get",
+    "confirm": false,
+    "group": "my-account"
+  },
+  "reenviar-documentos": {
+    "command": "documents-upload",
+    "confirm": false,
+    "group": "payment-dunnings"
+  },
+  "reenviar-link-de-ativacao-para-subconta-nao-baas": {
+    "command": "resend-activation-link",
+    "confirm": false,
+    "group": "subaccounts"
+  },
+  "remover-assinatura": {
+    "command": "delete",
+    "confirm": true,
+    "group": "subscriptions"
+  },
+  "remover-chave": {
+    "command": "address-keys-delete",
+    "confirm": true,
+    "group": "pix"
+  },
+  "remover-cliente": {
+    "command": "delete",
+    "confirm": true,
+    "group": "customers"
+  },
+  "remover-configuracao-para-emissao-de-notas-fiscais": {
+    "command": "invoice-settings-delete",
+    "confirm": true,
+    "group": "subscriptions"
+  },
+  "remover-documento-enviado": {
+    "command": "delete",
+    "confirm": true,
+    "group": "account-documents"
+  },
+  "remover-parcelamento": {
+    "command": "delete",
+    "confirm": true,
+    "group": "installments"
+  },
+  "remover-penalizacao-webhook": {
+    "command": "remove-backoff",
+    "confirm": false,
+    "group": "webhooks"
+  },
+  "remover-um-link-de-pagamentos": {
+    "command": "delete",
+    "confirm": true,
+    "group": "payment-links"
+  },
+  "remover-uma-imagem-do-link-de-pagamentos": {
+    "command": "images-delete",
+    "confirm": true,
+    "group": "payment-links"
+  },
+  "remover-webhook": {
+    "command": "delete",
+    "confirm": true,
+    "group": "webhooks"
+  },
+  "request-new-bc-protege-query": {
+    "command": "bc-protege-query",
+    "confirm": false,
+    "group": "my-account"
+  },
+  "restaurar-cliente-removido": {
+    "command": "restore",
+    "confirm": false,
+    "group": "customers"
+  },
+  "restaurar-cobranca-removida": {
+    "command": "restore",
+    "confirm": false,
+    "group": "payments"
+  },
+  "restaurar-cobranca-removida-com-dados-resumidos-na-resposta": {
+    "command": "restore",
+    "confirm": false,
+    "group": "lean-payments"
+  },
+  "restaurar-um-link-de-pagamentos": {
+    "command": "restore",
+    "confirm": false,
+    "group": "payment-links"
+  },
+  "salvar-ou-atualizar-configuracao-da-conta-escrow-para-a-subconta": {
+    "command": "subaccount-update",
+    "confirm": false,
+    "group": "escrow"
+  },
+  "salvar-ou-atualizar-configuracao-de-pre-autorizacao": {
+    "command": "pre-authorization-config-update",
+    "confirm": false,
+    "group": "credit-card"
+  },
+  "salvar-personalizacao-da-fatura": {
+    "command": "payment-checkout-config-update",
+    "confirm": false,
+    "group": "my-account"
+  },
+  "simulador-de-vendas": {
+    "command": "simulate",
+    "confirm": false,
+    "group": "payments"
+  },
+  "simular-antecipação": {
+    "command": "simulate",
+    "confirm": false,
+    "group": "anticipations"
+  },
+  "simular-um-pagamento-de-conta": {
+    "command": "simulate",
+    "confirm": false,
+    "group": "bill"
+  },
+  "simular-uma-negativacao": {
+    "command": "simulate",
+    "confirm": false,
+    "group": "payment-dunnings"
+  },
+  "solicitar-antecipacao": {
+    "command": "create",
+    "confirm": true,
+    "group": "anticipations"
+  },
+  "solicitar-nova-consulta-ao-bc-protege": {
+    "command": "opening-permission-query",
+    "confirm": false,
+    "group": "my-account"
+  },
+  "solicitar-recarga": {
+    "command": "create",
+    "confirm": true,
+    "group": "mobile-phone-recharges"
+  },
+  "tokenizacao-de-cartao-de-credito": {
+    "command": "tokenize",
+    "confirm": false,
+    "group": "credit-card"
+  },
+  "transferir-para-conta-asaas": {
+    "command": "create-to-asaas-account",
+    "confirm": true,
+    "group": "transfers"
+  },
+  "transferir-para-conta-de-outra-instituicao-ou-chave-pix": {
+    "command": "create",
+    "confirm": true,
+    "group": "transfers"
+  },
+  "verificar-documentos-pendentes": {
+    "command": "list",
+    "confirm": false,
+    "group": "account-documents"
+  },
+  "verificar-situacao-do-bc-protege": {
+    "command": "opening-permission-get",
+    "confirm": false,
+    "group": "my-account"
+  },
+  "visualizar-documento-enviado": {
+    "command": "get",
+    "confirm": false,
+    "group": "account-documents"
+  }
+}

@@ -1,8 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 64 64" role="img" aria-label="Termfy Starter Kit">
-  <title>Termfy Starter Kit</title>
-  <desc>Um módulo de terminal.</desc>
-  <g fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="5.5">
-    <path stroke="#C6F4ED" d="M46 9H10v46h44V24"/>
-    <path stroke="#65A30D" d="m23 23 10 9-10 9M41 9h13v13"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 64 64" role="img"><title>Asaasfy</title><desc>Duas moedas em traço, a de trás representando as contas nomeadas, com o prompt de terminal na moeda da frente e um ponto verde de pagamento confirmado. Versão para fundo escuro.</desc>
+  <defs><mask id="asaasfy-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect width="64" height="64" fill="#fff"/><circle cx="28" cy="36" r="18.4" fill="#000"/></mask></defs>
+  <circle cx="37.5" cy="27.5" r="15" fill="none" stroke="#6F8FF5" stroke-width="3.2" mask="url(#asaasfy-cut)"/>
+  <circle cx="28" cy="36" r="15" fill="#FFFFFF00" stroke="#FFFFFF" stroke-width="3.2"/>
+  <path d="M21.6 30.4L27.2 36L21.6 41.6M30.4 41.6H36" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="52" cy="12" r="4.6" fill="#22C55E"/>
 </svg>

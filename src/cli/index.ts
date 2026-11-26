@@ -18,11 +18,11 @@ import { generateOpenCli } from "./opencli.ts";
 import { parse } from "./parser.ts";
 import type { Context, Result } from "./registry.ts";
 
-const write = (text: string) => {
-  if (text.length) process.stdout.write(text.endsWith("\n") ? text : `${text}\n`);
+const write = async (text: string) => {
+  if (text.length) await Bun.write(Bun.stdout, text.endsWith("\n") ? text : `${text}\n`);
 };
-const writeError = (text: string) => {
-  if (text.length) process.stderr.write(text.endsWith("\n") ? text : `${text}\n`);
+const writeError = async (text: string) => {
+  if (text.length) await Bun.write(Bun.stderr, text.endsWith("\n") ? text : `${text}\n`);
 };
 
 function prefersJson(): boolean {
@@ -34,13 +34,13 @@ function prefersJson(): boolean {
 }
 
 /** Prints the JSON success envelope. */
-export function printJson(command: string, data: unknown): void {
-  write(JSON.stringify({ ok: true, command, data }, null, 2));
+export async function printJson(command: string, data: unknown): Promise<void> {
+  await write(JSON.stringify({ ok: true, command, data }, null, 2));
 }
 
 /** Prints the JSON error envelope. */
-export function printErrorJson(command: string, e: AppError): void {
-  write(JSON.stringify({ ok: false, command, error: e.toJSON() }, null, 2));
+export async function printErrorJson(command: string, e: AppError): Promise<void> {
+  await write(JSON.stringify({ ok: false, command, error: e.toJSON() }, null, 2));
 }
 
 /** Runs the CLI and returns the exit code without exiting the process. */
@@ -56,28 +56,28 @@ export async function runCli(argv: readonly string[]): Promise<number> {
     if (options["no-color"] === true) forceColors(false);
 
     if (options.version === true) {
-      if (json) printJson(commandName, { bin: manifest.bin, version: manifest.version });
-      else write(`${manifest.bin} ${manifest.version}`);
+      if (json) await printJson(commandName, { bin: manifest.bin, version: manifest.version });
+      else await write(`${manifest.bin} ${manifest.version}`);
       return ExitCode.SUCCESS;
     }
 
     if (options.opencli === true) {
-      write(JSON.stringify(generateOpenCli(root), null, 2));
+      await write(JSON.stringify(generateOpenCli(root), null, 2));
       return ExitCode.SUCCESS;
     }
 
     if (options.skill !== undefined) {
       const topic = typeof options.skill === "string" ? options.skill : undefined;
       const text = skillText(root, topic);
-      if (json) printJson(commandName, { topic: topic ?? "all", markdown: text });
-      else write(text);
+      if (json) await printJson(commandName, { topic: topic ?? "all", markdown: text });
+      else await write(text);
       return ExitCode.SUCCESS;
     }
 
     if (options.help === true || !command.run) {
       const help = renderHelp(root, path, command);
-      if (json) printJson(commandName, { help: help.replace(/\u001b\[[0-9;]*m/g, "") });
-      else write(help);
+      if (json) await printJson(commandName, { help: help.replace(/\u001b\[[0-9;]*m/g, "") });
+      else await write(help);
       return options.help === true ? ExitCode.SUCCESS : ExitCode.USAGE;
     }
 
@@ -92,16 +92,17 @@ export async function runCli(argv: readonly string[]): Promise<number> {
     };
 
     const result: Result = await command.run(ctx);
-    if (json) printJson(commandName, result.data);
-    else write(typeof result.text === "function" ? result.text() : result.text);
+    if (json) await printJson(commandName, result.data);
+    else await write(typeof result.text === "function" ? result.text() : result.text);
     return result.code ?? ExitCode.SUCCESS;
   } catch (e) {
     const appError = e instanceof AppError ? e : new AppError(ExitCode.GENERIC_ERROR, e instanceof Error ? e.message : String(e));
     if (json) {
-      printErrorJson(commandName, appError);
+      await printErrorJson(commandName, appError);
     } else {
-      writeError(`${color.error("error")} ${appError.message} ${color.dim(`[${appError.code} ${exitCodeName(appError.code)}]`)}`);
-      if (appError.code === ExitCode.USAGE) writeError(color.dim(`Use "${commandName} --help".`));
+      await writeError(`${color.error("error")} ${appError.message} ${color.dim(`[${appError.code} ${exitCodeName(appError.code)}]`)}`);
+      if (appError.code === ExitCode.CONFIRMATION_REQUIRED && appError.details) await writeError(JSON.stringify(appError.details, null, 2));
+      if (appError.code === ExitCode.USAGE) await writeError(color.dim(`Use "${commandName} --help".`));
     }
     return appError.code;
   }

@@ -7,6 +7,7 @@
  * automatic documentation in the `config` command help.
  */
 import { readFileSync, writeFileSync } from "node:fs";
+import { manifest } from "../app/manifest.ts";
 import { paths, exists, ensureBaseDir } from "./paths.ts";
 import { classifyFsError, error } from "../app/errors.ts";
 import { ExitCode } from "../app/exit-codes.ts";
@@ -26,6 +27,9 @@ export interface SettingDefinition {
 
 /** Schema of the keys the skeleton recognizes. */
 export const SETTINGS_SCHEMA: readonly SettingDefinition[] = Object.freeze([
+  { key: "accounts.default", type: "string", default: "", description: "Default Asaas account name." },
+  { key: "api.timeoutMs", type: "number", default: 30000, description: "HTTP request timeout in milliseconds." },
+  { key: "api.userAgent", type: "string", default: `${manifest.bin}/${manifest.version}`, description: "User-Agent sent to Asaas." },
   {
     key: "output.format",
     type: "enum",
@@ -42,8 +46,8 @@ export const SETTINGS_SCHEMA: readonly SettingDefinition[] = Object.freeze([
   {
     key: "tui.initialTab",
     type: "enum",
-    default: "overview",
-    values: ["overview", "settings", "credentials", "docs", "about"],
+    default: "home",
+    values: ["home", "account", "accounts", "payments", "customers", "explorer", "overview", "settings", "credentials", "docs", "about"],
     description: "Tab opened when the TUI starts.",
   },
   {

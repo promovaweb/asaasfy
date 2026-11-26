@@ -11,6 +11,9 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { manifest } from "../app/manifest.ts";
 import { error } from "../app/errors.ts";
+import { registerAccounts } from "./tools/accounts.ts";
+import { registerAsaas } from "./tools/asaas.ts";
+import { registerAsaasResources } from "./resources/asaas.ts";
 import { registerBaseTools } from "./tools/base.ts";
 import { registerConfigTools } from "./tools/config.ts";
 import { registerResources } from "./resources/base.ts";
@@ -49,6 +52,9 @@ function createServer(): Registrar {
 }
 
 function registerAll(r: Registrar): void {
+  registerAccounts(r);
+  registerAsaas(r);
+  registerAsaasResources(r);
   registerBaseTools(r);
   registerConfigTools(r);
   registerDoctorTools(r);

@@ -55,7 +55,7 @@ export const aboutScreen: Screen = {
   title: "About",
   icon: "about",
   description: "Binary, version, license and credits",
-  actions: [{ keys: ["c"], description: "copy link", icon: "copy", run: copyLink }],
+  actions: [{ keys: ["y"], description: "copy link", icon: "copy", run: copyLink }],
   mount(ctx) {
     const { renderer, theme } = ctx;
     const d = aboutData();
@@ -119,7 +119,7 @@ export const aboutScreen: Screen = {
     }
     if (d.site) project.add(urlRow("Site", d.site));
     if (d.repository) project.add(urlRow("Repository", d.repository));
-    project.add(button(renderer, theme, { key: "c", label: "copy link", onPress: () => copyLink(ctx) }));
+    project.add(button(renderer, theme, { key: "y", label: "copy link", onPress: () => copyLink(ctx) }));
 
     const creditWidth = Math.max(1, Math.floor((renderer.width - space.pageX * 2 - space.gapX) / 2) - 2 - space.cardPadX * 2);
     const creditLines = d.credits.reduce((total, credit) => total + 1 + Math.ceil(Bun.stringWidth(credit.role) / creditWidth), 0);

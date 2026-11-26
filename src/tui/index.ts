@@ -42,7 +42,10 @@ import { glyphs, terminalTheme, resolveTheme, type Theme } from "./theme.ts";
 import { currentIcons, shortcutBadge, withIcon, type IconSet } from "./icons.ts";
 import { activateFocused, clickable } from "./pointer.ts";
 import { Overlays, type HelpSection, type PaletteEntry } from "./overlays.ts";
-import { screens } from "./screens/index.ts";
+import { connection } from "./domain.ts";
+import { openModule } from "./screens/home.ts";
+import { listAccounts } from "../asaas/accounts.ts";
+import { createDomainScreens, screens as registry } from "./screens/index.ts";
 import { spacing, controlSpacing } from "./spacing.ts";
 import { fitText } from "./components.ts";
 import type { Layout, ScreenAction, ScreenContext, Screen } from "./screen.ts";
@@ -76,7 +79,7 @@ function setting(key: string): unknown {
 
 function defaultInitialTab(): string {
   const value = setting("tui.initialTab");
-  return typeof value === "string" ? value : (screens[0]?.id ?? "overview");
+  return typeof value === "string" ? value : "home";
 }
 
 /** Reads `tui.mouse`. Any failure keeps the mouse on. */
@@ -135,6 +138,10 @@ export async function startTui(options: TuiOptions = {}): Promise<void> {
  * `@opentui/core/testing` and capture frames without a real terminal.
  */
 export async function mountTui(renderer: CliRenderer, options: TuiOptions = {}, theme: Theme = terminalTheme()): Promise<void> {
+  const domain = createDomainScreens();
+  const screens = [...registry.filter(s => !domain.some(d => s.id === d.id)), ...domain];
+  const utilities = screens.filter(s => !domain.includes(s));
+  const business = () => domain.includes(screens[activeIndex]!);
   const initialSpace = spacing(layoutFor(renderer.width));
   const icons = options.icons ?? currentIcons();
   const badge = (key: string) => shortcutBadge(key, theme);
@@ -167,7 +174,12 @@ export async function mountTui(renderer: CliRenderer, options: TuiOptions = {}, 
     truncate: true,
     wrapMode: "none",
   });
+  header.backgroundColor = theme.barBackground;
   header.add(platform);
+  const identity = new TextRenderable(renderer,{content:"",wrapMode:"none",truncate:true,flexShrink:1});
+  header.add(identity);
+  clickable(renderer,identity,{onClick: () => runAction(switchAccount)});
+  clickable(renderer,brand,{onClick: () => context.goTo("home")});
   app.add(header);
   // Tab bar: one clickable item per screen, numbered for the 1..9 keys.
   const tabBar = new BoxRenderable(renderer, {
@@ -231,14 +243,16 @@ export async function mountTui(renderer: CliRenderer, options: TuiOptions = {}, 
   bar.add(statusText);
   /** Status text as the screen set it; the bar shows it whole or cut with an ellipsis. */
   let fullStatus = "";
+  let visibleStatusWidth = 0;
   /** Gives status all cells left after the global hints, before screen actions. */
   const fitStatus = () => {
     const globals = globalActions.reduce((sum, action) => sum + actionWidth(action), 0)
       + Math.max(0, globalActions.length - 1) * 2;
     // Outer padding, palette, and the gaps around the action area and status.
-    const max = Math.max(0, renderer.width - spacing(currentLayout).pageX * 2 - paletteHint.width - 4 - globals);
+    const max = Math.max(0, renderer.width - spacing(currentLayout).pageX * 2 - 12 - 4 - globals - (business() ? 3 : 0));
     const shown = fitText(fullStatus, max);
-    statusText.width = Bun.stringWidth(shown);
+    visibleStatusWidth = Bun.stringWidth(shown);
+    statusText.width = visibleStatusWidth;
     statusText.flexShrink = 0;
     statusText.content = shown;
     statusText.visible = shown.length > 0;
@@ -265,7 +279,8 @@ export async function mountTui(renderer: CliRenderer, options: TuiOptions = {}, 
     get space() { return spacing(currentLayout); },
     goTo: (id) => {
       const index = screens.findIndex((s) => s.id === id);
-      if (index >= 0) show(index);
+      if (index === activeIndex && id === "explorer") remount();
+      else if (index >= 0) show(index);
     },
     refresh: () => remount(),
     notify: (message, tone = "info") => overlays.toast(message, tone),
@@ -292,9 +307,29 @@ export async function mountTui(renderer: CliRenderer, options: TuiOptions = {}, 
   };
 
   /** Global commands, shown after the screen actions. */
+  const switchAccount: ScreenAction = {keys:["c"],description:"account",run: async ctx => {
+    const accounts = listAccounts();
+    if (!accounts.length) { ctx.goTo("accounts"); return; }
+    const picked = await ctx.choose({title:"Switch account",items:accounts.map(a => a.name + " · " + a.environment)});
+    if (picked === undefined) return;
+    ctx.accountName = accounts[picked]!.name;
+    ctx.refresh();
+  }};
+  function paintHeader() {
+    let label = "No account";
+    let sandbox = false;
+    try { const info = connection(context); sandbox = info.environment === "sandbox"; label = info.name + " · " + info.environment.toUpperCase(); } catch { /* No usable connection. */ }
+    brand.focusable = business();
+    platform.visible = !business() && renderer.width >= 100;
+    identity.content = t`${badge("c")} ${label}  › ${active()?.title ?? "Home"}`;
+    identity.fg = sandbox ? theme.warn : theme.text;
+    tabBar.visible = !business();
+    tabGap.visible = !business();
+    for (const tab of tabItems) tab.item.visible = utilities.includes(tab.screen);
+  }
   const globalActions: ScreenAction[] = [
     { keys: ["?"], description: "help", icon: "help", run: () => openHelp() },
-    { keys: ["q", "escape"], description: "quit", icon: "quit", run: () => quit() },
+    { keys: ["q"], description: "quit", icon: "quit", run: () => quit() },
   ];
 
   /** Actions of the active screen, legacy key hints included as display-only entries. */
@@ -318,7 +353,7 @@ export async function mountTui(renderer: CliRenderer, options: TuiOptions = {}, 
       const selected = index === activeIndex;
       // Keep every destination readable on narrow terminals.
       const title = currentLayout === "compact" ? screen.title : withIcon(icons, screen.icon ?? "list", screen.title);
-      label.content = index < 9 ? t`${badge(String(index + 1))} ${title}` : title;
+      label.content = index < 9 ? t`${badge("F" + (index + 1))} ${title}` : title;
       label.fg = selected ? theme.keyText : index === hovered ? theme.accent : theme.text;
       label.attributes = selected ? TextAttributes.BOLD : TextAttributes.NONE;
       item.backgroundColor = selected ? theme.accent : theme.background;
@@ -346,10 +381,10 @@ export async function mountTui(renderer: CliRenderer, options: TuiOptions = {}, 
     bar.remove(paletteHint);
     barItems = new BoxRenderable(renderer, { flexDirection: "row", gap: controlSpacing.gap, flexGrow: 1, flexShrink: 1, minWidth: 0 });
     // Compact terminals keep only the global commands; the palette lists the rest.
-    const own = currentLayout === "compact" ? [] : screenActions().filter((action) => !action.hidden);
-    const statusWidth = statusText.visible ? statusText.width + 2 : 0;
-    const paletteWidth = paletteHint.width;
-    const globalWidth = globalActions.reduce((sum, action) => sum + actionWidth(action), 0) + Math.max(0, globalActions.length - 1) * 2;
+    const own = currentLayout === "compact" && !business() ? [] : screenActions().filter((action) => !action.hidden);
+    const statusWidth = statusText.visible ? visibleStatusWidth + 2 : 0;
+    const paletteWidth = 12;
+    const globalWidth = (business() ? 3 : 0) + globalActions.reduce((sum, action) => sum + actionWidth(action), 0) + Math.max(0, globalActions.length - 1) * 2;
     let budget = renderer.width - spacing(currentLayout).pageX * 2 - paletteWidth - 4 - statusWidth - globalWidth;
     for (const action of own) {
       const width = actionWidth(action) + 2;
@@ -357,6 +392,7 @@ export async function mountTui(renderer: CliRenderer, options: TuiOptions = {}, 
       barItems.add(barItem(action));
       budget -= width;
     }
+    if (business()) barItems.add(new TextRenderable(renderer,{content:"│",fg:theme.border}));
     for (const action of globalActions) barItems.add(barItem(action));
     bar.add(barItems);
     bar.add(paletteHint);
@@ -385,6 +421,7 @@ export async function mountTui(renderer: CliRenderer, options: TuiOptions = {}, 
       previous.destroyRecursively();
     }
     stale.delete(screen.id);
+    paintHeader();
     const node = screen.mount(context);
     mounted.set(screen.id, node);
     if (!small) content.add(node);
@@ -403,6 +440,8 @@ export async function mountTui(renderer: CliRenderer, options: TuiOptions = {}, 
     }
     activeIndex = index;
     context.status(screenStatuses.get(screen.id) ?? "");
+    paintHeader();
+    if (business()) stale.add(screen.id);
     let node = mounted.get(screen.id);
     if (node && stale.has(screen.id)) {
       node.destroyRecursively();
@@ -423,7 +462,9 @@ export async function mountTui(renderer: CliRenderer, options: TuiOptions = {}, 
 
   const step = (delta: number) => {
     if (!screens.length) return;
-    show((activeIndex + delta + screens.length) % screens.length);
+    const group = business() ? domain : utilities;
+    const next = group[(group.indexOf(active()!) + delta + group.length) % group.length]!;
+    context.goTo(next.id);
   };
 
   /** Moves the focus to the next (or previous) focusable panel of the screen. */
@@ -444,7 +485,7 @@ export async function mountTui(renderer: CliRenderer, options: TuiOptions = {}, 
       }
     }
     screens.forEach((target, index) => {
-      if (index !== activeIndex) entries.push({ label: `Go to ${target.title}`, hint: index < 9 ? String(index + 1) : undefined, icon: target.icon, run: () => show(index) });
+      if (index !== activeIndex) entries.push({ label: `Go to ${target.title}`, hint: utilities.includes(target) && index < 9 ? "F" + (index + 1) : undefined, icon: target.icon, run: () => show(index) });
     });
     screens.forEach((target, index) => {
       if (index === activeIndex) return;
@@ -459,6 +500,7 @@ export async function mountTui(renderer: CliRenderer, options: TuiOptions = {}, 
         });
       }
     });
+    entries.push({ label: "Switch account", hint:"c", run: () => runAction(switchAccount) });
     entries.push({ label: "Reload this screen", icon: "refresh", run: () => remount() });
     entries.push({ label: "Help: keys and mouse", hint: "?", icon: "help", run: () => openHelp() });
     entries.push({ label: "Quit", hint: "q", icon: "quit", run: () => quit() });
@@ -480,9 +522,11 @@ export async function mountTui(renderer: CliRenderer, options: TuiOptions = {}, 
       rows: [
         { key: "Ctrl+K  :", description: "command palette", icon: "keyboard", run: () => openPalette() },
         { key: "←  →  [  ]", description: "previous / next tab", icon: "tabs", run: () => step(1) },
-        { key: `1 … ${Math.min(9, screens.length)}`, description: "go to the tab with that number" },
+        { key: "1 … 7", description: "open a Home module" },
+        { key: "F1 … F5", description: "open a utility tab" },
         { key: "Tab  Shift+Tab", description: "next / previous control" },
-        { key: "Esc", description: "close a dialog; quit when none is open", icon: "close" },
+        { key:"c", description:"switch account", run:()=>runAction(switchAccount) },
+        { key: "Esc", description: "close dialog or return home", icon: "close" },
         { key: "q  Ctrl+C", description: "quit", icon: "quit", run: () => quit() },
       ],
     });
@@ -498,7 +542,11 @@ export async function mountTui(renderer: CliRenderer, options: TuiOptions = {}, 
   };
 
   // Layout: recompose on width class change; replace the screen when too small.
+  let previousGrid = "";
   const applySize = () => {
+    const grid = String(renderer.width >= 100) + String(renderer.height < 20) + String(renderer.width >= 100 && renderer.height >= 26);
+    const gridChanged = previousGrid !== grid;
+    previousGrid = grid;
     const space = spacing(layoutFor(renderer.width));
     for (const box of [header, content, bar]) {
       box.paddingLeft = space.pageX;
@@ -510,9 +558,9 @@ export async function mountTui(renderer: CliRenderer, options: TuiOptions = {}, 
     tabBar.marginRight = space.pageX;
     tabBar.paddingLeft = 1;
     tabBar.paddingRight = 1;
-    const labelsWidth = screens.reduce((sum, screen, index) => {
+    const labelsWidth = utilities.reduce((sum, screen, index) => {
       const title = renderer.width < 80 ? screen.title : withIcon(icons, screen.icon ?? "list", screen.title);
-      return sum + Bun.stringWidth(title) + (index < 9 ? 2 : 0);
+      return sum + Bun.stringWidth(title) + (index < 9 ? 3 : 0);
     }, 0);
     const available = renderer.width - 4 - 2 * space.pageX - labelsWidth;
     tabBar.gap = Math.max(0, Math.min(3, Math.floor(available / Math.max(1, screens.length - 1))));
@@ -540,6 +588,8 @@ export async function mountTui(renderer: CliRenderer, options: TuiOptions = {}, 
       else remount();
       paintTabs();
       refreshBar();
+    } else if (!small && active()?.id === "home" && gridChanged) {
+      remount();
     } else if (wasSmall && !small && active() && stale.has(active()!.id)) {
       remount();
     }
@@ -633,6 +683,9 @@ export async function mountTui(renderer: CliRenderer, options: TuiOptions = {}, 
       key.preventDefault();
       run();
     };
+    if (name === "c") return consume(() => runAction(switchAccount));
+    if (name === "escape" || name === "backspace") return consume(() => active()?.id === "home" ? quit() : context.goTo("home"));
+    if (/^[1-7]$/.test(name)) return consume(() => openModule(context,Number(name)-1));
     if (name === ":") return consume(openPalette);
     if (name === "tab") return consume(() => cycleFocus(key.shift ? -1 : 1));
     if ((name === "enter" || name === "return") && activateFocused(renderer.currentFocusedRenderable)) return key.preventDefault();
@@ -641,10 +694,10 @@ export async function mountTui(renderer: CliRenderer, options: TuiOptions = {}, 
     if (own) return consume(() => runAction(own));
     if (name === "left" || name === "[") return consume(() => step(-1));
     if (name === "right" || name === "]") return consume(() => step(1));
-    if (/^[1-9]$/.test(name)) {
-      const index = Number(name) - 1;
+    if (/^f[1-9]$/.test(name)) {
+      const index = Number(name.slice(1)) - 1;
       return consume(() => {
-        if (index < screens.length) show(index);
+        if (index < utilities.length) show(index);
       });
     }
     const global = globalActions.find((action) => action.keys.includes(name));

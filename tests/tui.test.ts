@@ -35,23 +35,23 @@ afterAll(async () => {
 });
 
 describe("tui", () => {
-  test("opens on the Overview tab with header, panels and key bar", async () => {
+  test("opens on Home with header, panels and key bar", async () => {
     const frame = setup.captureCharFrame();
     expect(frame).toContain(manifest.title);
     expect(frame).toContain(`v${manifest.version}`);
-    expect(frame).toContain("Overview");
-    expect(frame).toContain("About");
-    expect(frame).toContain("ENVIRONMENT");
-    expect(frame).toContain("STATE");
+    expect(frame).toContain("Home");
+    expect(frame).toContain("Accounts");
+    expect(frame).toContain("Add your first account");
+    expect(frame).toContain("Locked");
     expect(frame).toContain("quit");
   });
 
-  test("key 5 goes to About and ? opens the help", async () => {
-    setup.mockInput.pressKey("5");
+  test("key 2 goes to Accounts and ? opens the help", async () => {
+    setup.mockInput.pressKey("2");
     await setup.renderOnce();
     let frame = setup.captureCharFrame();
-    expect(frame).toContain("CREDITS");
-    expect(frame).toContain("OpenTUI");
+    expect(frame).toContain("Named accounts");
+    expect(frame).toContain("No accounts");
     setup.mockInput.pressKey("?");
     await setup.renderOnce();
     frame = setup.captureCharFrame();

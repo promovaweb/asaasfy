@@ -8,8 +8,8 @@ import { withTui } from "./tui-fixture.ts";
 test("numbered tabs include icons and declared actions appear in the bar", async () => {
   await withTui(async (setup) => {
     const frame = setup.captureCharFrame();
-    expect(frame).toContain("1 ⌂ Overview");
-    expect(frame).toContain("5 ℹ About");
+    expect(frame).toContain("F1 ⌂ Overview");
+    expect(frame).toContain("F5 ℹ About");
     const bar = frame.trimEnd().split("\n").at(-1)!;
     expect(bar).toContain("reload");
     expect(bar).toContain("copy MCP config");
@@ -49,6 +49,9 @@ test("Escape closes help before quitting and reload reports success", async () =
     setup.mockInput.pressEscape();
     // A lone Escape waits for the input parser to rule out an escape sequence.
     await Bun.sleep(50);
+    await setup.renderOnce();
+    expect(setup.captureCharFrame()).toContain("Add your first account");
+    setup.mockInput.pressEscape(); await Bun.sleep(50);
     expect(setup.renderer.isDestroyed).toBe(true);
   });
 });
@@ -82,10 +85,10 @@ test("refresh and shutdown destroy replaced and cached nodes and leave the activ
       expect(nodes[0]!.isDestroyed).toBe(true);
       expect(enters).toBe(2);
       expect(leaves).toBe(1);
-      setup.mockInput.pressKey("1");
+      setup.mockInput.pressKey("F1");
       await setup.renderOnce();
       expect(nodes[1]!.isDestroyed).toBe(false);
-      setup.mockInput.pressKey(String(registry.indexOf(fixture) + 1));
+      setup.mockInput.pressKey("F6");
       setup.mockInput.pressKey("q");
       expect(nodes.every((node) => node.isDestroyed)).toBe(true);
       expect(leaves).toBe(3);
@@ -112,7 +115,7 @@ test("focused lists handle declared actions once and hidden lists stop receiving
       setup.mockInput.pressKey("j");
       await setup.renderOnce();
       expect(items.selected()).toBe(1);
-      setup.mockInput.pressKey("1");
+      setup.mockInput.pressKey("F1");
       await setup.renderOnce();
       expect(items.box.focused).toBe(false);
       setup.mockInput.pressKey("j");
@@ -140,7 +143,7 @@ test("switching tabs destroys the obsolete key bar items", async () => {
     const bar = app.getChildren().at(-1)!;
     const actions = bar.getChildren()[1]!;
     const items = actions.getChildren();
-    setup.mockInput.pressKey("5");
+    setup.mockInput.pressKey("F5");
     await setup.renderOnce();
     expect(actions.isDestroyed).toBe(true);
     expect(items.every((item) => item.isDestroyed)).toBe(true);

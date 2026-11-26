@@ -1,6 +1,7 @@
 # Instruções para agentes
 
-Este repositório é o starter kit do Termfy: um binário em Bun com três modos
+Este repositório é o binário `asaasfy`, criado com o starter kit do
+Termfy: um binário em Bun com três modos
 no mesmo executável. Sem argumentos abre a TUI; com argumentos roda como CLI
 com saída em texto ou `--json`; `<bin> mcp` vira servidor Model Context
 Protocol via stdio. Ele é um template do GitHub; projetos derivados herdam

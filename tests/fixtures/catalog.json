@@ -1,0 +1,200 @@
+{
+  "source": "fixture",
+  "syncedAt": "",
+  "apiVersion": "3",
+  "groups": [
+    {
+      "slug": "customers",
+      "title": "customers",
+      "description": "customers",
+      "docUrl": ""
+    },
+    {
+      "slug": "documents",
+      "title": "documents",
+      "description": "documents",
+      "docUrl": ""
+    }
+  ],
+  "operations": [
+    {
+      "id": "customers-list",
+      "group": "customers",
+      "command": "list",
+      "method": "GET",
+      "path": "/v3/customers",
+      "title": "list",
+      "summary": "list",
+      "description": "list",
+      "docUrl": "",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "offset",
+          "type": "integer",
+          "required": false,
+          "description": "offset"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "description": "limit"
+        }
+      ],
+      "requestBody": null,
+      "responses": [],
+      "relatedGuides": [],
+      "confirm": false,
+      "paginated": true,
+      "deprecated": false
+    },
+    {
+      "id": "customers-get",
+      "group": "customers",
+      "command": "get",
+      "method": "GET",
+      "path": "/v3/customers/{id}",
+      "title": "get",
+      "summary": "get",
+      "description": "get",
+      "docUrl": "",
+      "pathParams": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "description": "id"
+        }
+      ],
+      "queryParams": [
+        {
+          "name": "filter",
+          "type": "string",
+          "required": false,
+          "description": "filter"
+        }
+      ],
+      "requestBody": null,
+      "responses": [],
+      "relatedGuides": [],
+      "confirm": false,
+      "paginated": false,
+      "deprecated": false
+    },
+    {
+      "id": "customers-update",
+      "group": "customers",
+      "command": "update",
+      "method": "POST",
+      "path": "/v3/customers/{id}",
+      "title": "update",
+      "summary": "update",
+      "description": "update",
+      "docUrl": "",
+      "pathParams": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "description": "id"
+        }
+      ],
+      "queryParams": [
+        {
+          "name": "filter",
+          "type": "string",
+          "required": false,
+          "description": "filter"
+        }
+      ],
+      "requestBody": {
+        "contentType": "application/json",
+        "required": [],
+        "fields": [
+          {
+            "name": "firstName",
+            "type": "string",
+            "required": false,
+            "description": "firstName"
+          }
+        ]
+      },
+      "responses": [],
+      "relatedGuides": [],
+      "confirm": false,
+      "paginated": false,
+      "deprecated": false
+    },
+    {
+      "id": "customers-delete",
+      "group": "customers",
+      "command": "delete",
+      "method": "DELETE",
+      "path": "/v3/customers/{id}",
+      "title": "delete",
+      "summary": "delete",
+      "description": "delete",
+      "docUrl": "",
+      "pathParams": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "description": "id"
+        }
+      ],
+      "queryParams": [
+        {
+          "name": "filter",
+          "type": "string",
+          "required": false,
+          "description": "filter"
+        }
+      ],
+      "requestBody": null,
+      "responses": [],
+      "relatedGuides": [],
+      "confirm": true,
+      "paginated": false,
+      "deprecated": false
+    },
+    {
+      "id": "documents-create",
+      "group": "documents",
+      "command": "create",
+      "method": "POST",
+      "path": "/v3/documents",
+      "title": "create",
+      "summary": "create",
+      "description": "create",
+      "docUrl": "",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "filter",
+          "type": "string",
+          "required": false,
+          "description": "filter"
+        }
+      ],
+      "requestBody": {
+        "contentType": "multipart/form-data",
+        "required": [],
+        "fields": [
+          {
+            "name": "file",
+            "type": "string",
+            "required": false,
+            "description": "file"
+          }
+        ]
+      },
+      "responses": [],
+      "relatedGuides": [],
+      "confirm": false,
+      "paginated": false,
+      "deprecated": false
+    }
+  ]
+}

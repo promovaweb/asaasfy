@@ -1,0 +1,4 @@
+# Guides
+- Integração
+  - Clientes
+    - [Cadastro](https://docs.asaas.com/docs/cadastro.md): Guia de integração.

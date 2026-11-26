@@ -70,7 +70,7 @@ test("help is modal, its clickable action executes and Escape closes without qui
   await fixture(async (setup, _ctx, state) => {
     setup.mockInput.pressKey("?"); await setup.renderOnce();
     expect(setup.captureCharFrame()).toContain("Keys");
-    await setup.mockMouse.click(...framePoint(setup, "count")); await setup.renderOnce();
+    await setup.mockMouse.click(...framePoint(setup, " count ")); await setup.renderOnce();
     expect(state.calls).toBe(1); expect(setup.captureCharFrame()).not.toContain("Keys");
     setup.mockInput.pressKey("?"); await setup.renderOnce(); await escape(setup);
     expect(setup.renderer.isDestroyed).toBe(false); expect(setup.captureCharFrame()).not.toContain("Keys");
@@ -171,6 +171,8 @@ test("small-terminal state and resize remount the screen at each layout boundary
 
 test("Tab traverses the menu, active screen and footer, and Enter activates the focused tab", async () => {
   await withTui(async (setup) => {
+    setup.mockInput.pressTab(); // Header account selector
+    const header = setup.renderer.currentFocusedRenderable!;
     setup.mockInput.pressTab();
     const first = setup.renderer.currentFocusedRenderable;
     expect(first).not.toBeNull();
@@ -191,7 +193,7 @@ test("Tab traverses the menu, active screen and footer, and Enter activates the 
     }
     expect(order.has(first)).toBe(true);
     expect(reachedPanel).toBe(true);
-    first!.focus();
+    header.focus();
     setup.mockInput.pressTab({ shift: true });
     setup.mockInput.pressEnter();
     await setup.renderOnce();
@@ -282,7 +284,7 @@ test("Tab includes a focusable root and Shift+Tab starts at the last actual pane
 
 test("cached tabs restore status and modal paste cannot reach a focused editor", async () => {
   await withTui(async (setup) => {
-    setup.mockInput.pressKey("5"); setup.mockInput.pressKey("1"); await setup.renderOnce();
+    setup.mockInput.pressKey("F5"); setup.mockInput.pressKey("F1"); await setup.renderOnce();
     const bar = setup.captureCharFrame().trimEnd().split("\n").at(-1)!;
     expect(bar).toContain("credentials · defaults");
   });
@@ -305,7 +307,7 @@ test("watch discovers a HOME directory created after mounting and closes on shut
     const nested = join(original, "created-later", "data"); process.env[HOME_VARIABLE] = nested;
     // Switching away and back remounts Settings at another width and registers
     // its watches against the nearest existing ancestor of the future HOME.
-    setup.mockInput.pressKey("1"); setup.mockInput.pressKey("2");
+    setup.mockInput.pressKey("F1"); setup.mockInput.pressKey("F2");
     const settings = defaultSettings(); setPath(settings, "custom.marker", "first-write-marker"); writeSettings(settings);
     await Bun.sleep(350); await setup.renderOnce(); expect(setup.captureCharFrame()).toContain("first-write-marker");
     setup.renderer.destroy(); setPath(settings, "custom.marker", "after-shutdown"); writeSettings(settings);

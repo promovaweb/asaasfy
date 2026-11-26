@@ -65,7 +65,7 @@ export function parse(root: Command, argv: readonly string[]): Parsed {
         let value = inlineValue;
         if (value === undefined) {
           const next = argv[i + 1];
-          const nextIsValue = next !== undefined && !next.startsWith("-");
+          const nextIsValue = next !== undefined && (!next.startsWith("-") || next === "-");
           if (nextIsValue) {
             value = next;
             i += 1;
@@ -135,6 +135,7 @@ function validateArguments(command: Command, args: string[], fullName: string): 
         received: args[0],
       });
     }
+    if (fullName === "accounts add") throw error.usage("Read the API key via stdin or the hidden prompt.");
     throw error.usage(`Too many arguments for "${fullName}": ${args.slice(defs.length).join(" ")}.`, {
       command: fullName,
       extra: args.slice(defs.length),

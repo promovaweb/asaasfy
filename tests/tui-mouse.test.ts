@@ -7,16 +7,16 @@ import { framePoint, withTui } from "./tui-fixture.ts";
 
 test("clicking tab 5 opens About and the tab wheel moves in both directions", async () => {
   await withTui(async (setup) => {
-    await setup.mockMouse.click(...framePoint(setup, "5 ℹ About"), 2);
+    await setup.mockMouse.click(...framePoint(setup, "F5 ℹ About"), 2);
     await setup.renderOnce();
     expect(setup.captureCharFrame()).toContain("ENVIRONMENT");
-    await setup.mockMouse.click(...framePoint(setup, "5 ℹ About"));
+    await setup.mockMouse.click(...framePoint(setup, "F5 ℹ About"));
     await setup.renderOnce();
     expect(setup.captureCharFrame()).toContain("CREDITS");
-    await setup.mockMouse.scroll(...framePoint(setup, "5 ℹ About"), "down");
+    await setup.mockMouse.scroll(...framePoint(setup, "F5 ℹ About"), "down");
     await setup.renderOnce();
     expect(setup.captureCharFrame()).toContain("ENVIRONMENT");
-    await setup.mockMouse.scroll(...framePoint(setup, "1 ⌂ Overview"), "down");
+    await setup.mockMouse.scroll(...framePoint(setup, "F1 ⌂ Overview"), "down");
     await setup.renderOnce();
     expect(setup.captureCharFrame()).toContain("SETTING DETAILS");
   });
@@ -94,7 +94,7 @@ test("tabs after the ninth remain reachable by click and wheel", async () => {
   const { BoxRenderable } = await import("@opentui/core");
   const registry = screens as import("../src/tui/screen.ts").Screen[];
   const originalLength = registry.length;
-  for (let index = originalLength; index < 10; index++) {
+  for (let index = 5; index < 10; index++) {
     registry.push({
       id: `extra-${index}`, title: `Extra${index + 1}`, description: "Additional tab fixture",
       mount: ({ renderer, notify }) => {
@@ -108,13 +108,13 @@ test("tabs after the ninth remain reachable by click and wheel", async () => {
       await setup.mockMouse.click(...framePoint(setup, "Extra10"));
       await setup.renderOnce();
       expect(setup.captureCharFrame()).toContain("Opened Extra10");
-      await setup.mockMouse.scroll(...framePoint(setup, "Extra10"), "up");
+      await setup.mockMouse.scroll(...framePoint(setup, "≡ Extra10"), "up");
       await setup.renderOnce();
       expect(setup.captureCharFrame()).toContain("Opened Extra9");
-      setup.mockInput.pressKey("1");
+      setup.mockInput.pressKey("F1");
       await setup.renderOnce();
       expect(setup.captureCharFrame()).toContain("ENVIRONMENT");
-      setup.mockInput.pressKey("9");
+      setup.mockInput.pressKey("F9");
       await setup.renderOnce();
       expect(setup.captureCharFrame()).not.toContain("ENVIRONMENT");
     });
