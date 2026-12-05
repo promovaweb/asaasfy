@@ -1,6 +1,6 @@
 {
   "name": "asaasfy",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "CLI, TUI e servidor MCP para 100% da API do Asaas, com multiconta e cofre cifrado",
   "type": "module",
   "private": true,
