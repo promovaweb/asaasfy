@@ -294,7 +294,7 @@ kit.
 As skills ensinam o agente a operar e a manter o catálogo:
 
 ```bash
-npx skills add promovaweb/asaasfy
+npx skills add promovaweb/asaasfy -a claude-code -a codex -a antigravity-cli -a opencode
 ```
 
 A instalação traz a `asaasfy`, com as referências de cada grupo da API e os

@@ -59,7 +59,7 @@ o argumento `account` de cada tool continua valendo por cima.
 ## Esta skill
 
 ```bash
-npx skills add promovaweb/asaasfy
+npx skills add promovaweb/asaasfy -a claude-code -a codex -a antigravity-cli -a opencode
 ```
 
 A instalação traz as skills `asaasfy` e `asaasfy-sync`.

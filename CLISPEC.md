@@ -166,7 +166,7 @@ MCP e explorador da TUI saem dele.
 | `asaasfy-sync` | sincronizar com a documentação: rodar o sync, revisar o relatório, ajustar `names.json`, regenerar, testar e publicar a versão |
 
 As skills ficam em `skills/` e são instaladas com
-`npx skills add promovaweb/asaasfy`.
+`npx skills add promovaweb/asaasfy -a claude-code -a codex -a antigravity-cli -a opencode`.
 
 ## Specs
 
