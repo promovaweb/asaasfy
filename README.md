@@ -110,6 +110,9 @@ cofre e as preferências em `~/.asaasfy/` continuam como estão.
    asaasfy -a loja-sandbox account info
    ```
 
+O [guia de exemplos](docs/exemplos.md) reúne os comandos mais usados, de
+cobrança Pix à conciliação, com scripts em `jq` e pedidos para agentes.
+
 `asaasfy` sem argumentos abre a TUI. Sem conta cadastrada, a Home destaca o
 cartão Contas e a faixa de próximo passo pede o cadastro.
 
@@ -301,17 +304,41 @@ nunca devolve a chave. Operações que movem dinheiro ou apagam dados exigem
 `asaasfy://operation/{id}` e `asaasfy://guide/{slug}`, além das do starter
 kit.
 
-As skills ensinam o agente a operar e a manter o catálogo:
+## Skill para agentes de IA
+
+A skill `asaasfy` ensina o agente a lidar com o binário e com a API: conferir
+se o `asaasfy` está instalado, instalar ou atualizar pelo npm com o seu
+aceite, diagnosticar com `asaasfy doctor`, escolher a conta pelo nome, mostrar
+o plano antes de mover dinheiro e achar o endpoint certo nas referências de
+cada grupo da API. A `asaasfy-sync` mantém o catálogo igual à documentação do
+Asaas.
+
+O próprio binário instala as duas pelo `npx skills`:
+
+```bash
+asaasfy skills install            # na pasta atual: Claude Code, Codex, Antigravity e OpenCode
+asaasfy skills install --global   # para o seu usuário, em todos os projetos
+asaasfy skills install --agent claude-code,codex
+```
+
+Sem o binário instalado, o comando equivalente é:
 
 ```bash
 npx skills add promovaweb/asaasfy -a claude-code -a codex -a antigravity-cli -a opencode
 ```
 
-A instalação traz a `asaasfy`, com as referências de cada grupo da API e os
-guias em português, e a `asaasfy-sync`, que roda a sincronização com a
-documentação e acompanha a mudança até a release. Peça ao agente, por
-exemplo: "liste as cobranças vencidas da conta loja e me mostre o plano antes
-de negativar".
+Para o agente executar as operações, ligue também o servidor MCP (seção
+anterior) ou deixe o `asaasfy` no `PATH` para ele usar o CLI. Depois, peça em
+linguagem natural:
+
+- "Liste as cobranças vencidas da conta loja e me mostre o plano antes de
+  negativar."
+- "Crie uma cobrança Pix de R$ 129,90 para a Maria Souza na conta
+  loja-sandbox e me mande o copia e cola."
+- "Mostre o saldo e o extrato de novembro da conta loja."
+
+Mais comandos e pedidos prontos estão no
+[guia de exemplos](docs/exemplos.md).
 
 ## Saída para scripts
 
@@ -414,6 +441,8 @@ Preferências em `settings.json`: `accounts.default`, `api.timeoutMs`
 - `asaasfy --skill` imprime a documentação embutida em Markdown. Um tópico
   por vez: `asaasfy --skill cli`, `tui`, `mcp`, `config`, `exit-codes` ou
   `reference`.
+- [docs/exemplos.md](docs/exemplos.md): guia de exemplos, da instalação à
+  conciliação, com scripts e pedidos para agentes.
 - [docs/asaas-commands.md](docs/asaas-commands.md) lista todos os commands
   gerados por grupo.
 - `asaasfy --help`, `<command> --help` e `asaasfy --opencli` descrevem a

@@ -1,27 +1,45 @@
 # Instalação
 
-O repositório `promovaweb/asaasfy` é privado. A instalação exige acesso a ele
-pelo GitHub.
+## Conferir o binário
 
-## Binário
-
-Pela GitHub Release, com o `gh` autenticado:
+Antes de qualquer operação, confira se o binário existe e responde:
 
 ```bash
-gh release download --repo promovaweb/asaasfy --pattern 'asaasfy-linux-x64' -O ~/.local/bin/asaasfy
+command -v asaasfy && asaasfy --version
+asaasfy doctor
+```
+
+`doctor` confere runtime, pasta de dados, settings, chave mestra e cofre, sem
+mudar arquivos. Uma linha com `✗` encerra com exit code 3: leia o detalhe
+antes de seguir.
+
+## Instalar ou atualizar
+
+Pelo npm, com Node.js 18.17 ou superior:
+
+```bash
+npm install -g @promovaweb/asaasfy          # instala
+npm install -g @promovaweb/asaasfy@latest   # atualiza
+npx -y @promovaweb/asaasfy --version        # roda sem instalar
+```
+
+O pacote npm baixa o binário da plataforma na GitHub Release da mesma
+versão, confere o `SHA256SUMS` e guarda a cópia em `~/.asaasfy/bin/`. Sem
+instalação global, troque `asaasfy` por `npx -y @promovaweb/asaasfy` em todos
+os comandos desta skill.
+
+Sem Node.js, baixe o binário da release:
+
+```bash
+curl -fsSL -o ~/.local/bin/asaasfy https://github.com/promovaweb/asaasfy/releases/latest/download/asaasfy-linux-x64
 chmod +x ~/.local/bin/asaasfy
-asaasfy --version
 ```
 
 Os artefatos são `asaasfy-linux-x64`, `asaasfy-linux-arm64`,
 `asaasfy-darwin-x64`, `asaasfy-darwin-arm64` e `asaasfy-windows-x64.exe`.
 
-Pelo código-fonte, com Bun 1.4.4 ou superior:
-
-```bash
-gh repo clone promovaweb/asaasfy && cd asaasfy
-bun install && bun run build      # gera dist/asaasfy
-```
+Instalar ou atualizar o binário muda a máquina da pessoa: peça o aceite
+antes. O cofre e as preferências em `~/.asaasfy/` continuam como estão.
 
 ## Primeira conta
 
@@ -57,6 +75,16 @@ fixar uma conta no servidor, passe `ASAASFY_ACCOUNT` no ambiente do servidor;
 o argumento `account` de cada tool continua valendo por cima.
 
 ## Esta skill
+
+O próprio binário instala as skills pelo `npx skills`:
+
+```bash
+asaasfy skills install            # na pasta atual, nos quatro agentes
+asaasfy skills install --global   # para o usuário, em todos os projetos
+asaasfy skills install --agent claude-code,codex --dry-run
+```
+
+O comando equivalente, sem o binário:
 
 ```bash
 npx skills add promovaweb/asaasfy -a claude-code -a codex -a antigravity-cli -a opencode

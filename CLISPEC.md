@@ -70,6 +70,7 @@ sincronização, então o binário acompanha a API sem escrever endpoint à mão
 | `api describe <operation>` | parâmetros, corpo, respostas, regras e dicas de uma operação |
 | `api call <operation>` | executa uma operação pelo id do catálogo |
 | `api request <METHOD> <path>` | requisição livre para endpoint ainda fora do catálogo |
+| `skills install [--agent <ids>] [--global]` | instala as skills `asaasfy` e `asaasfy-sync` pelo `npx skills` |
 | `tui`, `about`, `config`, `credentials`, `mcp`, `skill`, `doctor`, `completion` | herdados do starter kit |
 
 Regras dos commands gerados:
@@ -180,6 +181,7 @@ As skills ficam em `skills/` e são instaladas com
 | [0006](specs/0006-tui.md) | done | TUI: Home, conta, contas, listas e explorador |
 | [0007](specs/0007-skills.md) | done | skills `asaasfy` e `asaasfy-sync` |
 | [0008](specs/0008-acabamento-0-2-0.md) | done | acabamento da 0.2.0: segurança, saída legível, TUI com dados reais |
+| [0009](specs/0009-npm-e-skills-install.md) | done | pacote npm, `skills install` e guia de exemplos |
 
 ## Notes
 

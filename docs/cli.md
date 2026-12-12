@@ -128,6 +128,7 @@ no `--json` nem no stderr.
 | `credentials set\|get\|list\|remove\|status\|clear\|rotate-key` | Cofre cifrado em credentials.json. |
 | `mcp [--list]` | Servidor MCP via stdio, ou listagem do que ele registra. |
 | `skill [topic]` | Mesmo efeito de `--skill`. |
+| `skills install [--agent <ids>] [--global] [--dry-run]` | Instala as skills `asaasfy` e `asaasfy-sync` pelo `npx skills`. |
 | `doctor` | Confere runtime, TTY, pasta, settings, chave e cofre. |
 | `completion <shell>` | Gera script para `bash`, `zsh` ou `fish`. |
 
@@ -146,6 +147,20 @@ no `--json` nem no stderr.
 Segredos nunca entram por argument de linha de comando. Leia pelo stdin ou
 por `readSecret()`; grave com `setCredential()`; recupere com
 `getCredential()`, que encerra com exit code 4 quando o valor não existe.
+
+## Skills dos agentes
+
+`{{bin}} skills install` roda `npx -y skills add promovaweb/asaasfy` e instala
+as skills `asaasfy` e `asaasfy-sync` nos agentes escolhidos. Sem `--agent`,
+entram `claude-code`, `codex`, `antigravity-cli` e `opencode`; a option aceita
+uma lista separada por vírgulas com os ids do `npx skills`. Sem `--global`, a
+instalação vai para a pasta atual; com `--global` (`-g`), para a pasta do
+usuário de cada agente. `--dry-run` imprime o comando sem rodar.
+
+O progresso do `npx` vai para stderr, e stdout recebe só o resultado. Em
+JSON, `data` contém `{ source, agents, global, command, dryRun }`. Sem
+Node.js no `PATH`, o command encerra com exit code 6 e mostra o comando para
+rodar à mão; falha do próprio `npx skills` encerra com 1.
 
 ## Diagnóstico e completion
 

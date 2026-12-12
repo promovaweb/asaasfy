@@ -15,6 +15,7 @@ import { configCommand } from "./commands/config.ts";
 import { credentialsCommand } from "./commands/credentials.ts";
 import { mcpCommand } from "./commands/mcp.ts";
 import { createSkillCommand } from "./commands/skill.ts";
+import { createSkillsCommand } from "./commands/skills.ts";
 import { tuiCommand } from "./commands/tui.ts";
 import { doctorCommand } from "./commands/doctor.ts";
 import { completeCommand, createCompletionCommand } from "./commands/completion.ts";
@@ -33,7 +34,7 @@ export const root: Command = {
         "Select a saved Asaas account. Defaults to accounts.default, then ASAASFY_ACCOUNT and then the only saved account.",
     },
   ],
-  subcommands: [accountsCommand,accountCommand,apiCommand,...generatedCommands(),tuiCommand, aboutCommand, configCommand, credentialsCommand, mcpCommand, createSkillCommand(() => root), doctorCommand, createCompletionCommand(() => root), completeCommand],
+  subcommands: [accountsCommand,accountCommand,apiCommand,...generatedCommands(),tuiCommand, aboutCommand, configCommand, credentialsCommand, mcpCommand, createSkillCommand(() => root), createSkillsCommand(), doctorCommand, createCompletionCommand(() => root), completeCommand],
   examples: [
     `${manifest.bin} accounts add promovaweb`,
     `${manifest.bin} account info`,

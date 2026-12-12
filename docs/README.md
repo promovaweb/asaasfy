@@ -16,6 +16,7 @@ mesma configuração (`~/.asaasfy/settings.json`), o mesmo cofre de credenciais
 
 - [cli.md](cli.md): commands, opções globais, convenções de saída e a referência gerada do registry.
 - [asaas-commands.md](asaas-commands.md): tabela gerada dos commands do catálogo e os aliases preservados. Arquivo do repositório, fora do binário.
+- [exemplos.md](exemplos.md): guia de exemplos, da instalação à conciliação, com scripts e pedidos a agentes. Arquivo do repositório, fora do binário.
 - [tui.md](tui.md): abas, teclas, tema e como criar uma screen.
 - [mcp.md](mcp.md): tools, resources, prompts e configuração nos clientes.
 - [configuration.md](configuration.md): settings.json, credentials.json, master key e variáveis de ambiente.

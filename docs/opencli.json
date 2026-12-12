@@ -3,7 +3,7 @@
   "opencli": "0.1",
   "info": {
     "title": "Asaasfy",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "summary": "CLI, TUI e servidor MCP para 100% da API do Asaas, com multiconta e cofre cifrado",
     "description": "CLI, TUI e servidor MCP para 100% da API do Asaas, com multiconta e cofre cifrado Without arguments it opens the TUI; \"asaasfy mcp\" starts the MCP server over stdio; any other command runs as a CLI with text or --json output.",
     "contact": {
@@ -29726,6 +29726,83 @@
           "asaasfy skill",
           "asaasfy skill mcp",
           "asaasfy --skill cli"
+        ],
+        "exitCodes": [
+          {
+            "code": 0,
+            "description": "SUCCESS: Operation completed."
+          },
+          {
+            "code": 1,
+            "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+          },
+          {
+            "code": 2,
+            "description": "USAGE: Invalid arguments, options or subcommand."
+          }
+        ]
+      },
+      {
+        "name": "skills",
+        "description": "Install the agent skills that teach AI agents to operate Asaas with this binary.",
+        "commands": [
+          {
+            "name": "install",
+            "description": "Install the asaasfy and asaasfy-sync agent skills with npx skills.",
+            "options": [
+              {
+                "name": "--agent",
+                "description": "Comma-separated agent ids accepted by npx skills. Default: claude-code,codex,antigravity-cli,opencode.",
+                "aliases": [
+                  "-a"
+                ],
+                "arguments": [
+                  {
+                    "name": "agents",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--global",
+                "description": "Install for the user (every project) instead of the current folder.",
+                "aliases": [
+                  "-g"
+                ]
+              },
+              {
+                "name": "--dry-run",
+                "description": "Print the npx command without running it."
+              }
+            ],
+            "examples": [
+              "asaasfy skills install",
+              "asaasfy skills install --global",
+              "asaasfy skills install --agent claude-code,codex --dry-run"
+            ],
+            "exitCodes": [
+              {
+                "code": 0,
+                "description": "SUCCESS: Operation completed."
+              },
+              {
+                "code": 1,
+                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+              },
+              {
+                "code": 2,
+                "description": "USAGE: Invalid arguments, options or subcommand."
+              },
+              {
+                "code": 6,
+                "description": "NOT_FOUND: Requested resource does not exist."
+              }
+            ]
+          }
         ],
         "exitCodes": [
           {

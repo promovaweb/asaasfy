@@ -17,6 +17,15 @@ O catálogo de operações vem da documentação oficial
 (<https://docs.asaas.com>) pelo script de sincronização. Commands, tools e
 as referências desta skill saem dele, e por isso os três dizem a mesma coisa.
 
+## Binário
+
+Antes da primeira operação da sessão, confira o binário com
+`asaasfy --version`. Se o comando não existir, ofereça a instalação pelo npm
+(`npm install -g @promovaweb/asaasfy`) e rode só com o aceite da pessoa; sem
+instalação global, use `npx -y @promovaweb/asaasfy` no lugar de `asaasfy`.
+Quando algo falhar antes de chegar ao Asaas, rode `asaasfy doctor`. Passo a
+passo em `references/instalacao.md`.
+
 ## Contas nomeadas
 
 O Asaasfy é multiconta. Cada chave de API fica cifrada no cofre
@@ -43,7 +52,7 @@ referência não substitui abri-la.
 
 | Tarefa | Referência |
 | --- | --- |
-| instalar o binário, ligar o MCP no cliente, instalar esta skill | `references/instalacao.md` |
+| conferir, instalar ou atualizar o binário (npm ou release), `doctor`, ligar o MCP no cliente, instalar esta skill | `references/instalacao.md` |
 | cadastrar, nomear, listar, testar, trocar e remover contas; chave mascarada; produção e sandbox | `references/contas.md` |
 | forma dos commands, argumentos, options, corpo, paginação, `--dry-run`, `--yes`, `--json`, família `api` | `references/cli.md` |
 | tools MCP, argumentos, `confirm`, resources e forma das respostas | `references/mcp.md` |

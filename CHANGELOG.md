@@ -4,6 +4,19 @@ Formato baseado em Keep a Changelog. Versões seguem SemVer.
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-11
+
+### Adicionado
+
+- Command `skills install`: o binário instala as skills `asaasfy` e `asaasfy-sync` pelo `npx skills`, nos quatro agentes por padrão, com `--agent`, `--global` e `--dry-run`.
+- Guia de exemplos em `docs/exemplos.md`: instalação, contas, cobrança Pix, parcelamento, assinatura, transferência, conciliação, scripts com `jq`, sandbox e pedidos para agentes.
+- A skill `asaasfy` confere o binário antes da primeira operação, oferece a instalação pelo npm e usa `asaasfy doctor` no diagnóstico.
+
+### Alterado
+
+- README com a seção “Skill para agentes de IA” e links para o guia de exemplos.
+- `references/instalacao.md` da skill passa a instalar pelo npm ou pela release pública.
+
 ## [0.3.0] - 2026-12-11
 
 ### Adicionado
