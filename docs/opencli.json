@@ -3,7 +3,7 @@
   "opencli": "0.1",
   "info": {
     "title": "Asaasfy",
-    "version": "0.2.1",
+    "version": "0.3.0",
     "summary": "CLI, TUI e servidor MCP para 100% da API do Asaas, com multiconta e cofre cifrado",
     "description": "CLI, TUI e servidor MCP para 100% da API do Asaas, com multiconta e cofre cifrado Without arguments it opens the TUI; \"asaasfy mcp\" starts the MCP server over stdio; any other command runs as a CLI with text or --json output.",
     "contact": {
@@ -11,7 +11,7 @@
       "url": "https://promovaweb.com"
     },
     "license": {
-      "name": "UNLICENSED"
+      "name": "AGPL-3.0-only"
     }
   },
   "conventions": {

@@ -4,6 +4,19 @@ Formato baseado em Keep a Changelog. Versões seguem SemVer.
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-11
+
+### Adicionado
+
+- Pacote npm `@promovaweb/asaasfy`: `npm install -g @promovaweb/asaasfy` ou `npx @promovaweb/asaasfy`. O invólucro baixa o binário da GitHub Release da mesma versão, confere o `SHA256SUMS` e guarda a cópia em `~/.asaasfy/bin/`.
+- `RELEASING.md` com o passo a passo da tag, da release e da publicação no npm.
+- Licença AGPL 3.0 (`LICENSE`), igual à dos demais projetos públicos da Promovaweb.
+
+### Alterado
+
+- O workflow de release confere a versão do `npm/package.json` e publica só os binários nomeados das cinco plataformas.
+- O README instala pelo npm ou pelo binário da release, sem exigir acesso autenticado ao GitHub.
+
 ## [0.2.1] - 2026-12-05
 
 ### Adicionado

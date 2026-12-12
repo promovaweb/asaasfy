@@ -28,7 +28,7 @@ pull request.
 Requisitos:
 
 - Bun 1.4.4 ou superior. O binário roda sobre Bun, não sobre Node.js.
-- Git e acesso ao repositório privado `promovaweb/asaasfy`.
+- Git e acesso de escrita ao repositório `promovaweb/asaasfy` para publicar.
 
 ```bash
 gh repo clone promovaweb/asaasfy
@@ -300,8 +300,11 @@ A versão vem do `package.json` e o histórico fica no `CHANGELOG.md`, no
 formato Keep a Changelog. A tag `vX.Y.Z` dispara o workflow `release.yml`,
 que valida o projeto, compila os binários das cinco plataformas, gera o
 `SHA256SUMS` e publica a GitHub Release com as notas extraídas do changelog. A
-versão da tag precisa ser igual à do `package.json`.
+versão da tag precisa ser igual à do `package.json` e à do `npm/package.json`.
 
-O repositório é privado e o pacote não vai para o npm: a distribuição é a
-GitHub Release. Uma tag publicada nunca é movida; correção posterior recebe
+O `package.json` da raiz é privado: o que vai para o npm é a pasta `npm/`,
+o invólucro `@promovaweb/asaasfy`, que baixa o binário da GitHub Release.
+Por isso o `npm publish` só acontece depois que a release tem os cinco
+binários e o `SHA256SUMS`, com a conta `contatopromovaweb`. O passo a passo
+completo está em [RELEASING.md](RELEASING.md). Uma tag publicada nunca é movida; correção posterior recebe
 versão nova. O passo a passo está em [docs/release.md](docs/release.md).

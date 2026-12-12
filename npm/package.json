@@ -1,0 +1,40 @@
+{
+  "name": "@promovaweb/asaasfy",
+  "version": "0.3.0",
+  "description": "CLI, TUI and MCP stdio server for 100% of the Asaas API, with named accounts and an encrypted vault.",
+  "license": "AGPL-3.0-only",
+  "author": "Promovaweb",
+  "homepage": "https://github.com/promovaweb/asaasfy#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/promovaweb/asaasfy.git"
+  },
+  "keywords": [
+    "asaas",
+    "payments",
+    "pix",
+    "boleto",
+    "cli",
+    "mcp",
+    "tui",
+    "ai-agents"
+  ],
+  "bin": {
+    "asaasfy": "bin/asaasfy.cjs"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "postinstall": "node lib/binary.cjs"
+  },
+  "engines": {
+    "node": ">=18.17.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

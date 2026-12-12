@@ -1,10 +1,10 @@
 {
   "name": "asaasfy",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "CLI, TUI e servidor MCP para 100% da API do Asaas, com multiconta e cofre cifrado",
   "type": "module",
   "private": true,
-  "license": "UNLICENSED",
+  "license": "AGPL-3.0-only",
   "bin": {
     "asaasfy": "src/main.ts"
   },
@@ -35,7 +35,8 @@
     "validate": "bun run typecheck && bun test && bun run skills:check && bun run opencli:check && bun run docs:check && bun run build",
     "docs:check": "bun run scripts/check-docs.ts",
     "sync:asaas": "bun run scripts/sync-asaas.ts",
-    "sync:asaas:check": "bun run scripts/sync-asaas.ts --check"
+    "sync:asaas:check": "bun run scripts/sync-asaas.ts --check",
+    "npm:readme": "bun run scripts/npm-readme.ts"
   },
   "engines": {
     "bun": ">=1.4.4"

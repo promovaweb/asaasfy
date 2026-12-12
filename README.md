@@ -51,33 +51,43 @@ operações embutido no binário.
 
 ## Instalação
 
-O repositório `promovaweb/asaasfy` é privado, então a instalação exige acesso
-a ele pelo GitHub.
-
-Pela GitHub Release, com o `gh` autenticado:
+Pelo npm, com Node.js 18.17 ou superior:
 
 ```bash
-gh release download --repo promovaweb/asaasfy --pattern 'asaasfy-linux-x64' -O ~/.local/bin/asaasfy
+npm install -g @promovaweb/asaasfy
+asaasfy --version
+```
+
+Para rodar sem instalar, use `npx @promovaweb/asaasfy`. O pacote npm é um
+invólucro: no primeiro uso, ele baixa o binário da plataforma na GitHub
+Release da mesma versão, confere o `SHA256SUMS` e guarda o arquivo em
+`~/.asaasfy/bin/`. As execuções seguintes usam essa cópia.
+
+Pela GitHub Release, sem Node.js:
+
+```bash
+curl -fsSL -o ~/.local/bin/asaasfy https://github.com/promovaweb/asaasfy/releases/latest/download/asaasfy-linux-x64
 chmod +x ~/.local/bin/asaasfy
 asaasfy --version
 ```
 
 Os artefatos são `asaasfy-linux-x64`, `asaasfy-linux-arm64`,
 `asaasfy-darwin-x64`, `asaasfy-darwin-arm64` e `asaasfy-windows-x64.exe`.
-Troque o padrão do `gh release download` pelo alvo da sua máquina.
+Troque o nome do arquivo pelo alvo da sua máquina.
 
 Pelo código-fonte, com [Bun](https://github.com/oven-sh/bun) 1.4.4 ou
 superior:
 
 ```bash
-gh repo clone promovaweb/asaasfy
+git clone https://github.com/promovaweb/asaasfy.git
 cd asaasfy
 bun install
 bun run build      # gera dist/asaasfy
 ```
 
-O binário compilado não exige Bun na máquina de quem usa. Para atualizar,
-baixe o artefato da release nova e substitua o binário que está no `PATH`. O
+O binário compilado não exige Bun na máquina de quem usa. Para atualizar pelo
+npm, rode `npm install -g @promovaweb/asaasfy@latest`; pelo binário, baixe o
+artefato da release nova e substitua o que está no `PATH`. O
 cofre e as preferências em `~/.asaasfy/` continuam como estão.
 
 ## Primeiros passos
@@ -434,9 +444,43 @@ Preferências em `settings.json`: `accounts.default`, `api.timeoutMs`
 
 ## Contribuir
 
-Este README cobre o uso. Para ambiente de desenvolvimento, organização do
-código, sincronização do catálogo, validação e releases, leia o
-[CONTRIBUTING.md](CONTRIBUTING.md).
+O Asaasfy é código aberto sob a AGPL 3.0 e aceita issues e pull requests no
+[repositório](https://github.com/promovaweb/asaasfy). O caminho curto é este:
+
+1. Abra ou escolha uma
+   [issue](https://github.com/promovaweb/asaasfy/issues) que descreva o
+   problema ou o comportamento novo.
+2. Faça um fork, clone e instale as dependências com
+   [Bun](https://github.com/oven-sh/bun) 1.4.4 ou superior:
+
+   ```bash
+   git clone https://github.com/<seu-usuario>/asaasfy.git
+   cd asaasfy
+   bun install
+   bun run dev        # roda o binário a partir do código
+   ```
+
+3. Trabalhe numa branch, com commits em Conventional Commits (`feat:`,
+   `fix:`, `docs:`).
+4. Antes de abrir o pull request, rode a validação completa:
+
+   ```bash
+   bun run validate
+   ```
+
+   Ela roda o typecheck, os testes, a conferência das skills, do OpenCLI e
+   da documentação, e o build. Os testes usam uma API falsa: nunca cole a
+   chave de API nem dados reais de clientes no pull request.
+5. Abra o pull request com a descrição da mudança, a issue relacionada e os
+   comandos que você executou.
+
+O [CONTRIBUTING.md](CONTRIBUTING.md) detalha a organização do código, a
+sincronização do catálogo com a documentação do Asaas, as regras do código e
+o processo de release.
+
+## Licença
+
+Distribuído sob a [GNU AGPL 3.0](LICENSE).
 
 ## Promovaweb
 
