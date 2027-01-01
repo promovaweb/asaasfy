@@ -498,9 +498,21 @@ Preferências em `settings.json`: `accounts.default`, `api.timeoutMs`
 - **Novidades:** acompanhe o [CHANGELOG](CHANGELOG.md) e as
   [releases](https://github.com/promovaweb/asaasfy/releases).
 
+<!-- colaboracao:inicio -->
+## Colabore
+
+Não recebemos pull requests neste repositório. Se você encontrou um erro, teve uma ideia ou quer propor uma melhoria, copie a frase abaixo e cole no seu agente de IA para abrir uma issue:
+
+```text
+Leia https://raw.githubusercontent.com/promovaweb/asaasfy/main/CONTRIBUTING.md e abra para mim uma issue no repositório promovaweb/asaasfy. O que eu quero contar: <escreva aqui o erro, a ideia ou a melhoria, do seu jeito>
+```
+
+Prefere escrever direto pelo navegador? [Abra uma issue no GitHub](https://github.com/promovaweb/asaasfy/issues/new/choose).
+<!-- colaboracao:fim -->
+
 ## Contribuir
 
-O Asaasfy é código aberto sob a AGPL 3.0 e aceita issues e pull requests no
+O Asaasfy é código aberto sob a AGPL 3.0 e aceita colaborações por issue no
 [repositório](https://github.com/promovaweb/asaasfy). O caminho curto é este:
 
 1. Abra ou escolha uma
@@ -518,7 +530,7 @@ O Asaasfy é código aberto sob a AGPL 3.0 e aceita issues e pull requests no
 
 3. Trabalhe numa branch, com commits em Conventional Commits (`feat:`,
    `fix:`, `docs:`).
-4. Antes de abrir o pull request, rode a validação completa:
+4. Antes de publicar ou registrar sua sugestão de ajuste, rode a validação completa:
 
    ```bash
    bun run validate
@@ -526,9 +538,9 @@ O Asaasfy é código aberto sob a AGPL 3.0 e aceita issues e pull requests no
 
    Ela roda o typecheck, os testes, a conferência das skills, do OpenCLI e
    da documentação, e o build. Os testes usam uma API falsa: nunca cole a
-   chave de API nem dados reais de clientes no pull request.
-5. Abra o pull request com a descrição da mudança, a issue relacionada e os
-   comandos que você executou.
+   chave de API nem dados reais de clientes na issue.
+5. Registre a descrição da mudança, a sugestão de ajuste e os comandos
+   executados na issue relacionada.
 
 O [CONTRIBUTING.md](CONTRIBUTING.md) detalha a organização do código, a
 sincronização do catálogo com a documentação do Asaas, as regras do código e
